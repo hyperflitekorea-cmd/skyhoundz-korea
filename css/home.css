@@ -113,6 +113,61 @@
     opacity: .34;
   }
 }
+.home-distributor {
+  background: var(--soft);
+  color: var(--brand-green);
+}
+.distributor-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  padding-block: clamp(26px, 3.2vw, 44px);
+}
+.distributor-inner h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px .5em;
+  font-size: clamp(21px, 2.25vw, 30px);
+}
+.distributor-inner h2 img {
+  width: clamp(125px, 15vw, 184px);
+  height: auto;
+}
+.distributor-inner p {
+  margin-top: 10px;
+  max-width: 42em;
+  color: var(--muted);
+  font-size: 15px;
+}
+.distributor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+}
+/* Inspired by the CSSFX Underline demo. */
+.distributor-link span {
+  padding-bottom: 2px;
+  background: linear-gradient(var(--brand-green), var(--brand-green)) left bottom / 0% 2px no-repeat;
+}
+.distributor-link:focus-visible span {
+  background-size: 100% 2px;
+}
+@media (hover: hover) {
+  .distributor-link:hover span {
+    background-size: 100% 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .distributor-link span {
+    transition: background-size .22s ease-out;
+  }
+}
 .home-reviews {
   padding-block: 70px;
 }
