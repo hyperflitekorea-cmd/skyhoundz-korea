@@ -33,7 +33,7 @@
   line-height: 1.3;
 }
 .brand-welcome h1 span {
-  color: var(--brand-navy);
+  color: var(--brand-green);
 }
 .brand-welcome .brand-value {
   margin-top: 24px;
@@ -188,7 +188,7 @@
   padding-top: 30px;
 }
 .brand-roles h3 {
-  color: var(--brand-navy);
+  color: var(--brand-green);
   font-family: var(--display);
   font-size: clamp(42px, 4vw, 56px);
   font-weight: 700;
@@ -217,7 +217,7 @@
   margin-top: 26px;
   border-radius: 12px;
   background: var(--soft);
-  color: var(--brand-navy);
+  color: var(--brand-green);
   font-size: 14px;
   line-height: 1.8;
 }

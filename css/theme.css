@@ -1,17 +1,13 @@
 /* Shared design settings for Hyperflite Korea. Page layouts live in the section stylesheets. */
 :root {
   /* Brand and dark sections */
-  /* Red and blue sampled from the official horizontal wordmark. */
-  --brand-red: #c13547;
-  --brand-blue: #557bc9;
-  --brand-navy: #102953;
-  --brand-orange: #f47928;
-  --night: var(--brand-navy);
-  --home-deep: #08172f;
-  --home-glow: color-mix(in srgb, var(--brand-blue) 46%, var(--brand-navy));
-  --home-gradient-end: #37598c;
+  --brand-green: #182a0a;
+  --night: var(--brand-green);
+  --home-deep: #0c1607;
+  --home-glow: #334d1c;
+  --home-gradient-end: #48602a;
   --surface-black: #000000;
-  --inverse-muted: #e5eaf3;
+  --inverse-muted: #e4e8e7;
   --home-light-text: var(--inverse-muted);
 
   /* Training guide and disc blueprints */
@@ -19,18 +15,18 @@
   --blueprint-deep: #081a38;
 
   /* Buttons, text and surfaces */
-  --accent: var(--brand-red);
-  --on-accent: #fff;
-  --accent-secondary: #284f96;
-  --accent-secondary-ink: var(--accent-secondary);
-  --accent-secondary-soft: #f1f4f8;
-  --accent-dark: var(--accent-secondary);
+  --accent: #80ff00;
+  --on-accent: #17212c;
+  --accent-secondary: #e3e7e6;
+  --accent-secondary-ink: #17212c;
+  --accent-secondary-soft: #f2f3f3;
+  --accent-dark: var(--accent-secondary-ink);
   --soft: var(--accent-secondary-soft);
   --pale: var(--soft);
-  --soft-open: #dce5f2;
-  --line: #cfd6df;
+  --soft-open: #d9dfde;
+  --line: #cdd5d2;
   --ink: #1a202c;
-  --muted: #526071;
+  --muted: #56615f;
   --paper: #fff;
 
   /* Typography and motion */

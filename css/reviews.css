@@ -53,7 +53,7 @@
 .home-review-stars {
   width: 81px;
   height: 15px;
-  color: #b95112;
+  color: var(--accent);
   fill: currentColor;
   stroke: none;
 }
