@@ -10,13 +10,21 @@
   const materialId = name => name.toLowerCase().replaceAll(' ', '-');
   const href = (family, material) => `#shop/family/${family}${material ? `/${materialId(material)}` : ''}`;
   const shopLink = (family, material, content, label = '') => {
-    const available = window.SHOP_MENU.some(series => series.id === family && (!material || series.items.some(item => item.label === material)));
+    const available = window.SHOP_MENU.some(series => series.id === family && (!material || series.items.some(item => item.id === materialId(material))));
     return available ? `<a href="${href(family, material)}"${label ? ` aria-label="${label}"` : ''}>${content}</a>` : `<span>${content}</span>`;
   };
   const images = window.DISC_OVERVIEW_IMAGES;
   const photo = (family, material) => images.lineup[`${family}/${materialId(material)}`];
   const familiesBySize = [...series].sort((a,b) => parseFloat(a.detail) - parseFloat(b.detail));
-  document.querySelector('#guide-lineup-body').innerHTML = familiesBySize.map(family => `<tr><th scope="row">${shopLink(family.id, null, family.label)}<small>${family.detail}</small></th>${formulations.map(material => `<td>${family.items.some(item => item.label === material) ? shopLink(family.id, material, `<img src="${photo(family.id,material)}" alt="Hyperflite ${family.label} ${material} 원반" width="150" height="150" loading="lazy">`, `${family.label} ${material} SHOP에서 보기`) : '<span aria-label="해당 소재 없음">—</span>'}</td>`).join('')}</tr>`).join('');
+  document.querySelector('#guide-lineup-body').innerHTML = familiesBySize.map(family => {
+    const cells = formulations.map(material => {
+      if (!family.items.some(item => item.label === material)) return '<td><span aria-label="해당 소재 없음">—</span></td>';
+      const name = `${family.label} ${material} 원반`;
+      const image = `<img src="${photo(family.id, material)}" alt="Hyperflite ${name}" width="150" height="150" loading="lazy">`;
+      return `<td>${shopLink(family.id, material, image, `${name} SHOP에서 보기`)}</td>`;
+    });
+    return `<tr><th scope="row">${shopLink(family.id, null, `${family.label} 원반`)}<small>${family.detail}</small></th>${cells.join('')}</tr>`;
+  }).join('');
   const chartButton = document.querySelector('#guide-chart-zoom');
   const chartViewport = document.querySelector('#guide-chart-viewport');
   chartButton.addEventListener('click', () => {
@@ -31,11 +39,14 @@
   const table = document.querySelector('#guide-spec-table-wrap');
   const empty = document.querySelector('#guide-spec-empty');
   const normalize = value => value.toLocaleLowerCase().replace(/[\s-]/g,'');
-  filter.innerHTML += series.map(family => `<option value="${family.id}">${family.label}</option>`).join('');
+  filter.innerHTML += series.map(family => `<option value="${family.id}">${family.label} 원반</option>`).join('');
   function renderSpecs() {
     const query = normalize(search.value.trim());
-    const filtered = specs.filter(row => (filter.value === 'all' || row.family === filter.value) && normalize(`${row.series} ${row.material} ${row.materialKo} ${row.colors}`).includes(query));
-    document.querySelector('#guide-spec-body').innerHTML = filtered.map(row => `<tr><th scope="row">${shopLink(row.family, null, row.series)}</th><td>${shopLink(row.family, row.material, row.material)}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${row.colors}</td></tr>`).join('');
+    const filtered = specs.filter(row => (filter.value === 'all' || row.family === filter.value) && normalize(`${row.series} ${row.material} 원반 ${row.materialKo} ${row.colors}`).includes(query));
+    document.querySelector('#guide-spec-body').innerHTML = filtered.map(row => {
+      const name = `${row.series} ${row.material} 원반`;
+      return `<tr><th scope="row">${shopLink(row.family, row.material, name)}</th><td>${row.material}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${row.colors}</td></tr>`;
+    }).join('');
     document.querySelector('#guide-spec-count').textContent = `${filtered.length} / ${specs.length}개 제품`;
     table.hidden = !filtered.length;
     empty.hidden = Boolean(filtered.length);

@@ -104,7 +104,7 @@ input {
   background: var(--soft);
 }
 ::-webkit-scrollbar-thumb {
-  background: #949e99;
+  background: #8691a0;
   border: 2px solid var(--soft);
   border-radius: 8px;
 }
@@ -251,9 +251,9 @@ input {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,var(--night) 0%,rgba(24,42,10,.28)
-    34%,rgba(24,42,10,0)
-    65%),linear-gradient(0deg,rgba(24,42,10,.48),transparent 35%);
+  background: linear-gradient(90deg,var(--night) 0%,rgba(16,41,83,.28)
+    34%,rgba(16,41,83,0)
+    65%),linear-gradient(0deg,rgba(16,41,83,.48),transparent 35%);
 }
 .hero-content {
   max-width: 1472px;
@@ -321,7 +321,7 @@ input {
   gap: 7px;
   align-items: center;
   font-size: 13px;
-  border-bottom: 1px solid #829078;
+  border-bottom: 1px solid #8192ad;
   padding-block: 9px;
 }
 .hero-guide svg {
@@ -634,7 +634,7 @@ input {
   margin-top: 3px;
 }
 .radio-mark {
-  border: 1px solid #949e99;
+  border: 1px solid #8691a0;
   width: 19px;
   height: 19px;
   border-radius: 50%;
@@ -849,10 +849,10 @@ dialog {
   max-width: calc(100% - 32px);
   color: var(--ink);
   background: white;
-  box-shadow: 0 24px 90px rgba(19,29,20,.24);
+  box-shadow: 0 24px 90px rgba(16,29,51,.24);
 }
 dialog::backdrop {
-  background: rgba(19,29,20,.62);
+  background: rgba(16,29,51,.62);
 }
 .dialog-close {
   position: absolute;
@@ -1091,8 +1091,8 @@ dialog::backdrop {
     left: 20%;
   }
   .hero-photo:after {
-    background: linear-gradient(90deg,var(--night),rgba(24,42,10,.55)
-      45%,rgba(24,42,10,.08)),linear-gradient(0deg,rgba(24,42,10,.5),transparent);
+    background: linear-gradient(90deg,var(--night),rgba(16,41,83,.55)
+      45%,rgba(16,41,83,.08)),linear-gradient(0deg,rgba(16,41,83,.5),transparent);
   }
   .hero-guide {
     display: none;
@@ -1258,7 +1258,7 @@ dialog::backdrop {
   }
   .hero-photo:after {
     background: linear-gradient(180deg,var(--night),transparent
-      23%,rgba(24,42,10,.12) 75%,rgba(24,42,10,.5));
+      23%,rgba(16,41,83,.12) 75%,rgba(16,41,83,.5));
   }
   .hero-content {
     order: 1;
@@ -1589,7 +1589,7 @@ dialog::backdrop {
 }
 @media (hover:hover) and (pointer:fine) {
   .button:is(.button-primary,.button-dark,.button-white):not(:disabled):not([aria-disabled=true]):hover {
-    box-shadow: 0 5px 12px rgba(19,29,20,.14);
+    box-shadow: 0 5px 12px rgba(16,29,51,.14);
   }
 }
 @media (hover:hover) and (pointer:fine) and

@@ -1,4 +1,4 @@
-// Unaltered images used on the official overview, verified 2026-11-02.
+// Product photos and November 2026 size chart from https://hyperflite.com/discs-overview/.
 window.DISC_OVERVIEW_IMAGES = {
   "sizes": {
     "nano": "assets/overview/Nano-Competition-Standard-Blue-150x150.png",
@@ -50,5 +50,5 @@ window.DISC_OVERVIEW_IMAGES = {
     "alpha/competition-standard": "assets/overview/Alpha-Competition-Standard-150x150.png",
     "alpha/jawz": "assets/overview/Alpha-Jawz-Blueberry2-150x150.png"
   },
-  "chart": "assets/overview/Disc-Chart-Brochure.png"
+  "chart": "assets/overview/Hyperflite-Disc-Size-Chart-2026.jpg"
 };

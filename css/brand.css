@@ -33,7 +33,7 @@
   line-height: 1.3;
 }
 .brand-welcome h1 span {
-  color: var(--brand-green);
+  color: var(--brand-navy);
 }
 .brand-welcome .brand-value {
   margin-top: 24px;
@@ -188,7 +188,7 @@
   padding-top: 30px;
 }
 .brand-roles h3 {
-  color: var(--brand-green);
+  color: var(--brand-navy);
   font-family: var(--display);
   font-size: clamp(42px, 4vw, 56px);
   font-weight: 700;
@@ -207,12 +207,17 @@
   font-size: 16px;
   line-height: 1.9;
 }
+.brand-roles p a {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 .brand-roles .brand-disc-rule {
   padding: 20px;
   margin-top: 26px;
   border-radius: 12px;
   background: var(--soft);
-  color: var(--brand-green);
+  color: var(--brand-navy);
   font-size: 14px;
   line-height: 1.8;
 }

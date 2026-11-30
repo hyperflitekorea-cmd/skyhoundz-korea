@@ -25,16 +25,17 @@ window.SHOP_MENU = [
   { id: 'goods', label: '굿즈', formulations: [] },
 ].map(({ formulations, ...series }) => ({
   ...series,
+  name: series.id === 'goods' ? series.label : `${series.label} 원반`,
   items: formulations.map((label) => {
     const id = label.toLowerCase().replaceAll(' ', '-');
-    return { id, label, source: `https://hyperflite.com/${series.id}-${id}-disc/` };
+    return { id, label, name: `${series.label} ${label} 원반`, source: `https://hyperflite.com/${series.id}-${id}-disc/` };
   }),
 }));
 
 // User-confirmed names; photos, specifications and prices are not supplied yet.
 window.GOODS_PRODUCTS = [
-  { id: 'goods-tshirt-2026', name: '스카이하운즈 코리아 2026 티셔츠', material: '티셔츠', keywords: '굿즈 티셔츠 티 T-shirt tshirt 2026 Skyhoundz Korea' },
-  { id: 'goods-keyring', name: '스카이하운즈 코리아 키링', material: '키링', keywords: '굿즈 키링 열쇠고리 keyring keychain Skyhoundz Korea' },
+  { id: 'goods-tshirt-2026', name: 'Skyhoundz Korea 2026 티셔츠', material: '티셔츠', keywords: '굿즈 티셔츠 티 T-shirt tshirt 2026 스카이하운즈 코리아' },
+  { id: 'goods-keyring', name: 'Skyhoundz Korea 키링', material: '키링', keywords: '굿즈 키링 열쇠고리 keyring keychain 스카이하운즈 코리아' },
 ].map((product) => ({
   ...product,
   family: 'goods',

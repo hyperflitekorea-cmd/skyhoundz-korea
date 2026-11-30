@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const source = 'https://hyperflite.com/discs-overview/';
   // All Alpha discs and these individual discs use local-only stock request previews.
   const stockRequestProductIds = new Set(['alpha-competition-standard', 'alpha-jawz', 'z-disc-x-comp', 'k-10-frostbite', 'k-10-x-comp']);
   // Manufacturer formulation descriptions. Model and material remain distinct.
@@ -14,85 +13,65 @@
     sofflite: '부드럽게 무는 반려견에게 적합한 말랑한 소재입니다. 물에 뜨며, 치아에 의한 관통 저항성은 없습니다.',
     'x-comp': '장거리 던지기를 위한 단단한 관통 저항 소재입니다. 물에는 뜨지 않습니다.',
   };
-  const existingProducts = [
+  // Legacy cart IDs and images are also used by the four-product comparison.
+  const comparisonCatalog = [
     {
       id: 'cs',
-      name: 'Competition Standard',
-      ko: '컴피티션 스탠더드',
-      material: '탄탄한 기본형 · K-10',
-      size: '22.23 cm',
-      weight: '110 g',
-      description: '탄탄한 소재의 기본형 원반입니다. 던지고 받는 놀이와 디스크 훈련에 사용할 수 있어요. 반려견과 함께하는 놀이·훈련용 원반이며, 씹는 장난감은 아닙니다.',
       image: 'assets/product-cs.png',
       category: 'standard',
       family: 'k-10',
       formulation: 'competition-standard',
       keywords: '기본 기본형 표준 스탠다드 탄탄함 단단함 입문 연습 cs k-10',
-      source,
     },
     {
       id: 'hyperflex',
-      name: 'HyperFlex',
-      ko: '하이퍼플렉스',
-      material: '유연한 소재 · K-10',
-      size: '22.23 cm',
-      weight: '150 g',
-      description: '잘 휘어지는 유연한 소재의 원반입니다. 탄탄한 원반과 다른 촉감을 원하는 반려견에게 고려할 수 있어요. 반려견과 함께하는 놀이·훈련용 원반이며, 씹는 장난감은 아닙니다.',
       image: 'assets/product-hyperflex.png',
       category: 'flexible',
       family: 'k-10',
       formulation: 'hyperflex',
       keywords: '유연함 유연한 원반 유연한 소재 부드러움 부드러운 원반 잘 휘는 원반 하이퍼 플렉스',
-      source,
     },
     {
       id: 'jawz',
-      name: 'Jawz',
-      ko: '조즈',
-      material: '관통 저항 소재 · K-10',
-      size: '22.23 cm',
-      weight: '150 g',
-      description: '치아에 의한 관통에 저항하도록 설계된 소재와 중간 정도의 유연성을 갖춘 원반입니다. 손상되지 않는 제품은 아니므로 사용 중 상태를 확인해 주세요. 놀이·훈련용 원반이며, 씹는 장난감은 아닙니다.',
       image: 'assets/product-jawz.png',
       category: 'tough',
       family: 'k-10',
       formulation: 'jawz',
       keywords: '내구성 튼튼함 튼튼한 원반 관통 저항 조스 죠스 죠즈',
-      source,
     },
     {
       id: 'pup',
-      name: 'Pup Competition Standard',
-      ko: '펍 컴피티션 스탠더드',
-      material: '작고 가벼운 기본형 · Pup',
-      size: '17.8 cm',
-      weight: '70 g',
-      description: '지름 17.8 cm, 무게 70 g의 작은 기본형 원반입니다. 반려견의 체격과 입 크기에 맞춰 선택해 주세요. 반려견과 함께하는 놀이·훈련용 원반이며, 씹는 장난감은 아닙니다.',
       image: 'assets/product-pup.png',
       category: 'small',
       family: 'pup',
       formulation: 'competition-standard',
       keywords: '작은 원반 작은 사이즈 작은 크기 작음 가벼움 가벼운 원반 소형 소형견 펍',
-      source,
     },
   ];
 
   // One product for each approved series/formulation. Keep the original IDs so
   // saved carts, home links and the existing four-product comparison still work.
   const products = window.SHOP_MENU.flatMap((series) => series.items.map((item) => {
-    const existing = existingProducts.find((product) => product.family === series.id && product.formulation === item.id);
+    const existing = comparisonCatalog.find((product) => product.family === series.id && product.formulation === item.id);
     const spec = window.DISC_OVERVIEW_SPECS.find((row) => row.family === series.id && row.material === item.label);
     const size = spec.diameter.split(' / ')[1];
     return {
       ...existing,
       id: existing?.id || `${series.id}-${item.id}`,
-      name: `${series.label} ${item.label}`,
+      name: item.name,
       ko: spec.materialKo,
-      material: `${item.label} · ${series.label}`,
+      material: item.label,
+      seriesName: series.name,
       size,
       weight: spec.weight,
-      description: `${series.label} 모델의 ${item.label} 원반입니다. ${formulationDescriptions[item.id]} 지름 ${size}, 무게 ${spec.weight}. 놀이·훈련용 원반이며 씹는 장난감이 아닙니다.${['jawz', 'hyperflex', 'x-comp'].includes(item.id) ? ' 관통 저항성이 있어도 손상될 수 있으므로 상태를 확인하며 사용해 주세요.' : ''}`,
-      image: window.SHOP_IMAGES[`${series.id}-${item.id}`],
+      description: [
+        formulationDescriptions[item.id],
+        ['z-disc', 'z-pup'].includes(series.id) && '윗면에는 동심원 모양의 그립이 있고 아랫면에는 손가락이 닿는 부분에 미끄럼을 줄이는 질감이 있습니다.',
+        spec.colors.includes('야광') && '미국 본사 색상 옵션에 Glow(야광)가 있습니다.',
+        '던지고 받는 놀이와 훈련용으로 사용하고, 씹는 장난감으로 주지 마세요.',
+        ['jawz', 'hyperflex', 'x-comp'].includes(item.id) && '관통 저항성이 있는 소재도 손상될 수 있으니 사용 전 원반 상태를 확인하세요.',
+      ].filter(Boolean).join(' '),
+      image: window.SHOP_IMAGES[`${series.id}-${item.id}`] || existing?.image,
       family: series.id,
       formulation: item.id,
       requestOnly: stockRequestProductIds.has(`${series.id}-${item.id}`),
@@ -100,14 +79,14 @@
       source: item.source,
     };
   })).concat(window.GOODS_PRODUCTS || []);
-  const comparisonProducts = existingProducts.map((original) => products.find((product) => product.id === original.id));
+  const comparisonProducts = comparisonCatalog.map((original) => products.find((product) => product.id === original.id));
   window.PRODUCTS = products;
 
   const arrow = '<svg aria-hidden="true"><use href="#arrow-up"/></svg>';
 
   function initialize() {
     const routes = {
-      home: '하이퍼플라이트 코리아 | Hyperflite Korea',
+      home: 'Hyperflite Korea',
       brand: '브랜드 소개 · Hyperflite Korea',
       shop: '디스크 쇼핑 · Hyperflite Korea',
       guide: '원반 가이드 · Hyperflite Korea',
@@ -161,7 +140,7 @@
 
     function productVisual(product, size = 600) {
       return product.image
-        ? `<img src="${product.image}" alt="${product.isGoods ? product.name : `Hyperflite ${product.name} 원반`}" loading="lazy" width="${size}" height="${size}">`
+        ? `<img src="${product.image}" alt="${product.isGoods ? product.name : `Hyperflite ${product.name}`}" loading="lazy" width="${size}" height="${size}">`
         : `<span class="product-photo-placeholder" aria-hidden="true">${product.material}</span>`;
     }
 
@@ -285,17 +264,17 @@
     }
 
     function shopLink(series, item) {
-      return `<a href="${shopHref(series, item)}"><span>${item.label}</span></a>`;
+      return `<a href="${shopHref(series, item)}"><span>${item.name}</span></a>`;
     }
 
     function renderShopNavigation() {
       document.querySelector('#shop-desktop-categories').innerHTML = shopMenu.map((series) => series.id === 'goods' ? '<a class="shop-goods" href="#shop/goods">굿즈</a>' : `
-        <section class="shop-menu-group"><h2><a href="${shopHref(series)}"><span>${series.label}</span><small>${series.detail}</small></a></h2><div>${series.items.map((item) => shopLink(series, item)).join('')}</div></section>
+        <section class="shop-menu-group"><h2><a href="${shopHref(series)}"><span>${series.name}</span><small>${series.detail}</small></a></h2><div>${series.items.map((item) => shopLink(series, item)).join('')}</div></section>
       `).join('');
       document.querySelector('#mobile-shop').innerHTML = '<a href="#shop">전체 상품 보기</a>' + shopMenu.map((series) => series.id === 'goods' ? '<a href="#shop/goods">굿즈</a>' : `
-        <details class="shop-mobile-group" name="mobile-shop-groups"><summary><span>${series.label}</span><small>${series.detail}</small><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div><a href="${shopHref(series)}">${series.label} 전체 보기</a>${series.items.map((item) => shopLink(series, item)).join('')}</div></details>
+        <details class="shop-mobile-group" name="mobile-shop-groups"><summary><span>${series.name}</span><small>${series.detail}</small><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div><a href="${shopHref(series)}">${series.name} 전체 보기</a>${series.items.map((item) => shopLink(series, item)).join('')}</div></details>
       `).join('');
-      document.querySelector('#shop-browse-groups').innerHTML = '<a href="#shop" data-shop-series="all">전체</a>' + shopMenu.map((series) => `<a href="${shopHref(series)}" data-shop-series="${series.id}">${series.label}</a>`).join('');
+      document.querySelector('#shop-browse-groups').innerHTML = '<a href="#shop" data-shop-series="all">전체</a>' + shopMenu.map((series) => `<a href="${shopHref(series)}" data-shop-series="${series.id}">${series.name}</a>`).join('');
     }
 
     function renderProducts(category = '') {
@@ -303,7 +282,7 @@
       const selected = series?.items.find((item) => category === `family-${series.id}-${item.id}`);
       const filteredProducts = products.filter((product) => !series || (product.family === series.id && (!selected || product.formulation === selected.id)));
       const activeHash = series ? shopHref(series, selected) : '#shop';
-      document.querySelector('#shop-category-title').textContent = series ? `${series.label}${selected ? ` · ${selected.label}` : ''}` : '전체 상품';
+      document.querySelector('#shop-category-title').textContent = selected?.name || series?.name || '전체 상품';
       const subnav = document.querySelector('#shop-browse-items');
       subnav.hidden = !series?.items.length;
       subnav.innerHTML = series?.items.length ? `<a href="${shopHref(series)}">전체 보기</a>` + series.items.map((item) => shopLink(series, item)).join('') : '';
@@ -450,7 +429,7 @@
     function renderCompareControls() {
       if (!compareControls) return;
       compareControls.innerHTML = comparisonProducts.map((product) => `
-        <label class="compare-choice"><img src="${product.image}" alt="" width="80" height="80"><span><strong>${product.name}</strong><small>${product.family === 'pup' ? 'Pup' : 'K-10'} · ${product.size}</small></span><input type="checkbox" data-compare="${product.id}" value="${product.id}" aria-label="${product.name} 비교 선택" ${selectedComparison.has(product.id) ? 'checked' : ''}></label>
+        <label class="compare-choice"><img src="${product.image}" alt="" width="80" height="80"><span><strong>${product.name}</strong><small>${product.size}</small></span><input type="checkbox" data-compare="${product.id}" value="${product.id}" aria-label="${product.name} 비교 선택" ${selectedComparison.has(product.id) ? 'checked' : ''}></label>
       `).join('');
     }
 
@@ -469,10 +448,10 @@
         return;
       }
       const rows = [
-        ['시리즈', (product) => product.family === 'pup' ? 'Pup' : 'K-10'],
+        ['시리즈', (product) => product.seriesName],
         ['지름', (product) => product.size],
         ['무게', (product) => product.weight],
-        ['소재', (product) => product.material.split(' · ')[0]],
+        ['소재', (product) => product.material],
       ].map(([label, value]) => ({ label, values: selected.map(value), different: selected.length > 1 && new Set(selected.map(value)).size > 1 }));
       compareContent.innerHTML = `
         <p class="compare-scroll-hint">좌우로 넘겨 비교하세요. 항목명은 왼쪽에 고정돼요.</p>

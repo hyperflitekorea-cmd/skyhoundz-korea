@@ -4,7 +4,7 @@
 }
 :is([data-page="competition"],[data-page="training"]) .button-primary {
   background: var(--accent-secondary);
-  color: var(--accent-secondary-ink);
+  color: var(--on-accent);
 }
 /* SHOP > Hyperflite series > formulations; Goods is a single sibling link. */
 #mega-shop {
@@ -575,7 +575,7 @@ body.menu-open {
   animation: mobile-menu-enter .22s var(--ease);
 }
 #mobile-menu-dialog::backdrop {
-  background: rgba(24,42,10,.48);
+  background: rgba(16,41,83,.48);
   animation: menu-backdrop-enter .18s ease-out;
 }
 .mobile-menu-shell {
@@ -812,7 +812,7 @@ body.menu-open {
   #mobile-menu-dialog {
     inset: 0 0 0 auto;
     width: 440px;
-    box-shadow: -16px 0 48px rgba(24,42,10,.16);
+    box-shadow: -16px 0 48px rgba(16,41,83,.16);
   }
   #mobile-menu-dialog[open] {
     animation-name: drawer-menu-enter;

@@ -1,8 +1,8 @@
 /* Continuous edge light on hover, one sweep on keyboard focus; resting colors stay fixed. */
 :root {
-  --button-light-base: var(--accent);
-  --button-light: #adff5c;
-  --button-light-soft: #e5ffc9;
+  --button-light-base: var(--brand-orange);
+  --button-light: var(--brand-orange);
+  --button-light-soft: #ffe2bd;
 }
 @property --button-orbit-angle {
   syntax: "<angle>";

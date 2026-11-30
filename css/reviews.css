@@ -53,7 +53,7 @@
 .home-review-stars {
   width: 81px;
   height: 15px;
-  color: var(--accent);
+  color: #b95112;
   fill: currentColor;
   stroke: none;
 }
@@ -117,6 +117,12 @@
 }
 .review-dialog-content .review-rating {
   margin: 12px 0;
+}
+.review-dialog-content .review-rating:empty {
+  display: none;
+}
+.review-dialog-content {
+  margin-top: 12px;
 }
 .review-dialog-content .review-body {
   font-size: 1rem;

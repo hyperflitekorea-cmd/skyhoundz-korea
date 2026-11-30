@@ -1,4 +1,4 @@
-// Official live overview, checked 2026-11-02. Approximate sizes/weights; not Korean inventory.
+// Official live overview, rechecked against hyperflite.com/discs-overview/. Approximate sizes/weights; not Korean inventory.
 window.DISC_OVERVIEW_SPECS = [
   {
     "series": "Alpha",
@@ -59,7 +59,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "검정 · 카모 · 야광 · 주황 · 분홍 · 흰색 · 노랑",
+    "colors": "검정 · 카모 · Glow(야광) · 주황 · 분홍 · 흰색 · 노랑",
     "diameter": "8.75″ / 22.23 cm",
     "weight": "110 g"
   },
@@ -86,7 +86,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "검정 · 파랑 · 야광 · 분홍 · 노랑",
+    "colors": "검정 · 파랑 · Glow(야광) · 분홍 · 노랑",
     "diameter": "8.75″ / 22.23 cm",
     "weight": "150 g"
   },
@@ -167,7 +167,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "검정 · 카모 · 야광 · 주황 · 분홍 · 흰색 · 노랑",
+    "colors": "검정 · 카모 · Glow(야광) · 주황 · 분홍 · 흰색 · 노랑",
     "diameter": "7″ / 17.8 cm",
     "weight": "70 g"
   },
@@ -194,7 +194,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "검정 · 파랑 · 야광 · 분홍 · 노랑",
+    "colors": "검정 · 파랑 · Glow(야광) · 분홍 · 노랑",
     "diameter": "7″ / 17.8 cm",
     "weight": "90 g"
   },

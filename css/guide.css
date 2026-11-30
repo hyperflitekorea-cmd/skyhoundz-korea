@@ -91,7 +91,7 @@
   overscroll-behavior: contain;
 }
 .guide-chart-viewport.is-zoomed > img {
-  width: 1800px;
+  width: 2560px;
 }
 .guide-size-chart figcaption {
   font-size: 12px;
@@ -472,7 +472,7 @@
   white-space: nowrap;
 }
 .guide-specs th:first-child {
-  width: 16%;
+  width: 30%;
 }
 .guide-specs td:last-child {
   max-width: 270px;
