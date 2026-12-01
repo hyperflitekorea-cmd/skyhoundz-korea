@@ -1,184 +1,53 @@
 .field-gallery {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
-  justify-items: center;
-  background: #000;
-  padding: clamp(16px, 2.5vw, 40px) 0;
-  color: white;
+  place-items: center;
+  min-height: 66.667vh;
+  min-height: 66.667svh;
+  padding: clamp(20px, 4vh, 56px) 0;
+  background-color: #17484a;
+  background-image:
+    radial-gradient(ellipse at 94% 100%, rgb(65 126 109 / 42%), transparent 55%),
+    linear-gradient(110deg, #103638, #17484a 54%, #235754);
 }
 
-.field-gallery__track {
-  position: relative;
-  width: min(92%, 1440px);
+.field-gallery__photos {
+  width: min(90%, 132svh, 1400px);
   display: grid;
-  gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.92fr) minmax(0, .84fr);
+  gap: clamp(18px, 3.3vw, 58px);
+  align-items: center;
 }
 
-.field-gallery__pair {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(12px, 2.5vw, 42px);
-  background: #000;
-}
-
-.field-gallery__shot {
-  overflow: hidden;
-  margin: 0;
-  aspect-ratio: 1.58;
-}
-
-.field-gallery__shot:last-child {
-  margin-bottom: clamp(12px, 3vh, 36px);
-  aspect-ratio: 1.4;
-}
-
-.field-gallery__shot img {
+.field-gallery__photos img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
 }
 
-.field-gallery__shot--catch img { object-position: 55% top; }
-.field-gallery__flight { display: none; }
-
-.field-gallery--interactive {
-  min-height: 66.667vh;
-  min-height: 66.667svh;
-  padding: 12px 0 46px;
-  align-content: center;
+.field-gallery__lead {
+  aspect-ratio: 1.56;
 }
 
-.field-gallery--interactive .field-gallery__track {
-  width: min(92%, 132svh, 1440px);
-  gap: 0;
+.field-gallery__companion {
+  aspect-ratio: 1;
+  object-position: 55% 35%;
+  margin-top: clamp(12px, 6vh, 68px);
 }
 
-.field-gallery--interactive .field-gallery__pair { grid-area: 1 / 1; }
-.field-gallery__pair.is-active { z-index: 1; }
-
-.field-gallery__nav {
-  position: absolute;
-  right: 4%;
-  bottom: 0;
-  display: flex;
-  gap: 4px;
-}
-
-.field-gallery__nav button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 44px;
-  background: none;
-  border: 0;
-  color: #848484;
-  cursor: pointer;
-}
-
-.field-gallery__nav button::after {
-  content: "";
-  width: 70%;
-  height: 3px;
-  background: currentColor;
-}
-
-.field-gallery__nav button[aria-pressed="true"] { color: var(--accent); }
-.field-gallery__nav button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
-@media (hover: hover) {
-  .field-gallery__nav button:hover { color: white; }
-}
-
-@media (max-width: 820px) and (orientation: portrait) {
-  .field-gallery__pair {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(8px, 1.4svh, 16px);
+@media (max-width: 660px) and (orientation: portrait) {
+  .field-gallery {
+    padding-block: 28px;
   }
-  .field-gallery__shot:last-child {
-    width: 64%;
+  .field-gallery__photos {
+    width: min(90%, 60svh);
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .field-gallery__photos .field-gallery__companion {
+    width: 59%;
+    aspect-ratio: 1.4;
     justify-self: end;
-    margin: 0;
-    aspect-ratio: 1.7;
-  }
-  .field-gallery--interactive .field-gallery__track { width: min(92%, 55svh); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .field-gallery[data-throw] {
-    --throw-time: 680ms;
-    --throw-curve: cubic-bezier(.42,.04,.26,1);
-  }
-
-  .field-gallery[data-throw="forward"] .is-active {
-    animation: gallery-reveal-right var(--throw-time) var(--throw-curve) both;
-  }
-  .field-gallery[data-throw="back"] .is-active {
-    animation: gallery-reveal-left var(--throw-time) var(--throw-curve) both;
-  }
-
-  .field-gallery--interactive .field-gallery__flight {
-    --rim: clamp(50px, 7.5vw, 112px);
-    position: absolute;
-    display: block;
-    z-index: 2;
-    opacity: 0;
-    pointer-events: none;
-    inset: 44% 0 auto;
-    height: calc(var(--rim) * .24);
-  }
-
-  .field-gallery[data-throw] .field-gallery__flight {
-    animation: gallery-throw-right var(--throw-time) var(--throw-curve) both;
-  }
-
-  .field-gallery__flight::before,
-  .field-gallery__flight::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: var(--rim);
-    transform: translateX(-50%) rotate(-8deg);
-  }
-
-  .field-gallery__flight::after {
-    background: url("../assets/overview/Z-Disc-Jawz-Lemon-Lime2-150x150.png") center / 100% 100% no-repeat;
-  }
-
-  .field-gallery__flight::before {
-    top: 52%;
-    height: 18%;
-    width: calc(var(--rim) * 1.65);
-    border-radius: 50%;
-    background: linear-gradient(90deg, transparent, rgb(194 255 100 / 68%));
-    transform: translateX(-95%) rotate(-8deg);
-    transform-origin: right;
-  }
-
-  .field-gallery[data-throw="back"] .field-gallery__flight { animation-name: gallery-throw-left; }
-  .field-gallery[data-throw="back"] .field-gallery__flight::before { transform: scaleX(-1) rotate(-8deg); transform-origin: center; }
-  .field-gallery[data-throw="back"] .field-gallery__flight::after { transform: translateX(-50%) rotate(8deg); }
-
-  @keyframes gallery-reveal-right {
-    from { clip-path: polygon(0 0, 0 0, -12% 100%, 0 100%); }
-    to { clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%); }
-  }
-  @keyframes gallery-reveal-left {
-    from { clip-path: polygon(100% 0, 112% 100%, 100% 100%, 100% 0); }
-    to { clip-path: polygon(0 0, -12% 100%, 100% 100%, 100% 0); }
-  }
-  @keyframes gallery-throw-right {
-    0% { opacity: 0; transform: translate(-7%, 18px); }
-    17%, 84% { opacity: 1; }
-    55% { transform: translate(57%, -18px); }
-    100% { opacity: 0; transform: translate(108%, 5px); }
-  }
-  @keyframes gallery-throw-left {
-    0% { opacity: 0; transform: translate(107%, 16px); }
-    17%, 84% { opacity: 1; }
-    55% { transform: translate(43%, -18px); }
-    100% { opacity: 0; transform: translate(-8%, 5px); }
+    margin-top: 0;
   }
 }
