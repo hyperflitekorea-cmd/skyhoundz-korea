@@ -127,6 +127,7 @@
     const clubSearch = document.querySelector('#club-search');
     const clubList = document.querySelector('#club-list');
     const clubCount = document.querySelector('#club-count');
+    const clubViews = Array.from(document.querySelectorAll('[data-club-view]'));
     const selectedComparison = new Set(['cs', 'hyperflex', 'jawz']);
     const clubs = Array.isArray(window.CLUBS)
       ? window.CLUBS.filter((club) => club && typeof club.id === 'string' && typeof club.name === 'string' && club.name.trim())
@@ -692,6 +693,12 @@
       const [name, ...segments] = path.split('/');
       if (name === 'guide' && segments[0] === 'compare') return { route: 'compare', sub: '' };
       const route = aliases[name] || name || 'home';
+      if (route === 'clubs') {
+        const sub = segments.join('/');
+        if (clubViews.some((view) => view.dataset.clubView === sub)) return { route, sub };
+        const fallback = segments[0] === 'notices' ? 'notices' : '';
+        return { route, sub: fallback, fallbackHash: fallback ? '#clubs/notices' : '#clubs' };
+      }
       if (route === 'shop' && segments[0] === 'family') {
         const series = shopMenu.find((item) => item.id !== 'goods' && item.id === segments[1]);
         if (!series) return { route, sub: '', fallbackHash: '#shop' };
@@ -708,7 +715,14 @@
       if (route === 'shop') renderProducts(sub);
       document.querySelectorAll('[data-page]').forEach((page) => { page.hidden = page.dataset.page !== route; });
       if (route === 'home') document.dispatchEvent(new Event('home:show'));
-      document.title = routes[route];
+      let clubHeading;
+      if (route === 'clubs') {
+        clubViews.forEach((view) => {
+          view.hidden = view.dataset.clubView !== sub;
+          if (!view.hidden) clubHeading = view.querySelector('h1');
+        });
+      }
+      document.title = clubHeading && sub ? `${clubHeading.textContent} · Hyperflite Korea` : routes[route];
       document.body.dataset.currentPage = route;
       document.querySelectorAll('a[data-route]').forEach((link) => {
         const destination = link.dataset.route.split('/')[0];
@@ -721,7 +735,7 @@
       document.querySelectorAll('dialog[open]').forEach((dialog) => closeDialog(dialog));
       requestAnimationFrame(() => {
         const target = sub ? document.getElementById(`${route}-${sub}`) : null;
-        if (!initial) document.querySelector('#main')?.focus({ preventScroll: true });
+        if (!initial) (clubHeading || document.querySelector('#main'))?.focus({ preventScroll: true });
         if (target && target.closest('[data-page]')?.dataset.page === route) {
           // Resolve product bookmarks at their final position, after the gallery unpins.
           const gallery = target.closest('.home-featured')?.closest('.field-gallery--scroll');

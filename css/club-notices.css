@@ -1,0 +1,132 @@
+.club-board-entry {
+  margin-top: 2rem;
+}
+
+.club-board {
+  max-width: 56rem;
+  min-height: 54vh;
+  padding-block: clamp(2rem, 6vw, 5.5rem) clamp(4rem, 9vw, 8rem);
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.club-board h1 {
+  margin: .8rem 0 clamp(1.6rem, 4vw, 2.8rem);
+  font-size: clamp(1.85rem, 4vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: -.05em;
+}
+
+.club-board-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6rem;
+  color: var(--muted);
+  font-size: .93rem;
+  font-weight: 650;
+}
+
+.club-board-back svg,
+.club-board-list svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.club-board-back svg {
+  transform: rotate(180deg);
+}
+
+.club-board-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.club-board-list a {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: 1.25rem .4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  font-weight: 700;
+}
+
+.club-board-type {
+  display: inline-block;
+  justify-self: start;
+  margin: 0;
+  padding: .23rem .58rem;
+  background: var(--accent-secondary-soft);
+  color: var(--accent-secondary-ink);
+  border-radius: .25rem;
+  font-size: .85rem;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.club-board-type-event {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.club-board-post .club-board-back {
+  display: flex;
+  width: fit-content;
+  margin-bottom: clamp(1.3rem, 4vw, 2.5rem);
+}
+
+.club-board-copy {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.25rem, 4vw, 2.25rem);
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.8;
+}
+
+.club-board-copy p {
+  margin: 0 0 .75rem;
+}
+
+.club-board-copy .text-link {
+  margin-top: 1rem;
+}
+
+.club-application-email {
+  margin: 1.4rem 0 .4rem;
+  padding: 1rem 1.25rem;
+  background: var(--soft);
+}
+
+.club-application-email dt {
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.club-application-email dd {
+  margin: .2rem 0 0;
+}
+
+@media (min-width: 1101px) {
+  #mega-clubs .mega-inner {
+    grid-template-columns: auto minmax(12rem, 20rem);
+    gap: 4rem;
+    min-height: auto;
+    padding-block: 1.1rem;
+  }
+}
+
+@media (hover: hover) {
+  .club-board-list a:hover {
+    background: var(--accent-secondary-soft);
+  }
+  .club-board-back:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .23em;
+  }
+}
