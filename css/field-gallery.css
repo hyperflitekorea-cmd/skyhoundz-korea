@@ -1,17 +1,14 @@
 .field-gallery {
   display: grid;
   place-items: center;
-  min-height: 66.667vh;
-  min-height: 66.667svh;
-  padding: clamp(20px, 4vh, 56px) 0;
-  background-color: #17484a;
-  background-image:
-    radial-gradient(ellipse at 94% 100%, rgb(65 126 109 / 42%), transparent 55%),
-    linear-gradient(110deg, #103638, #17484a 54%, #235754);
+  height: 70vh;
+  height: 70svh;
+  padding: clamp(12px, 2.5svh, 36px) 0;
 }
 
 .field-gallery__photos {
-  width: min(90%, 132svh, 1400px);
+  position: relative;
+  width: min(90%, 146svh, 1440px);
   display: grid;
   grid-template-columns: minmax(0, 1.92fr) minmax(0, .84fr);
   gap: clamp(18px, 3.3vw, 58px);
@@ -35,18 +32,21 @@
   margin-top: clamp(12px, 6vh, 68px);
 }
 
-@media (max-width: 660px) and (orientation: portrait) {
-  .field-gallery {
-    padding-block: 28px;
-  }
+@media (max-width: 1100px) and (orientation: portrait) {
   .field-gallery__photos {
-    width: min(90%, 60svh);
-    grid-template-columns: 1fr;
-    gap: 16px;
+    width: min(90%, 83svh);
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(10px, 1.8svh, 22px);
+  }
+  .field-gallery__photos img {
+    height: 100%;
+    min-height: 0;
   }
   .field-gallery__photos .field-gallery__companion {
-    width: 59%;
-    aspect-ratio: 1.4;
+    width: 72%;
     justify-self: end;
     margin-top: 0;
   }
