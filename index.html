@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="css/competition.css?v=20261123-winter">
   <link rel="stylesheet" href="css/brand.css?v=20261130-kr">
   <link rel="stylesheet" href="css/home.css?v=20261202-title25b">
-  <link rel="stylesheet" href="css/home-notices.css?v=20261203-posters">
+  <link rel="stylesheet" href="css/home-notices.css?v=20261203-pair">
   <link rel="stylesheet" href="css/club-notices.css?v=20261201">
   <link rel="stylesheet" href="css/reviews.css?v=20261202-home">
   <link rel="stylesheet" href="css/field-gallery.css?v=20261203-originals">
@@ -44,7 +44,7 @@
   <script src="shop-images.js?v=20261119-bright2" defer></script>
   <script src="guide.js?v=20261130-brand" defer></script>
   <script src="app.js?v=20261201-flight" defer></script>
-  <script src="home-notices.js?v=20261203-posters" defer></script>
+  <script src="home-notices.js?v=20261203-pair" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
   <script src="reviews.js?v=20261125-compact" defer></script>
   <script src="competition.js?v=20261123-winter" defer></script>
@@ -133,21 +133,18 @@
   </dialog>
   <main id="main" tabindex="-1">
     <aside class="home-notices" aria-label="공지사항 및 이벤트 팝업" hidden>
-      <div class="notice-toolbar">
-        <div class="notice-options" role="group" aria-label="볼 공지 선택">
-          <button type="button" data-notice-select="signup-event" aria-controls="notice-signup" aria-pressed="true">회원가입 이벤트</button>
-          <button type="button" data-notice-select="club-registration" aria-controls="notice-club" aria-pressed="false">클럽 등록</button>
-        </div>
-        <button class="home-notice-close" type="button" aria-label="공지 팝업 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="home-notice" data-home-notice="signup-event" role="group" aria-label="회원가입 이벤트 팝업">
+        <a class="home-notice-link" href="#clubs/notices/signup-event">
+          <img src="assets/home/notices/signup-event.png?v=300x500" width="300" height="500" alt="회원가입 이벤트. 참여 기간과 혜택은 추후 공지합니다. 이벤트 공지 보기." decoding="async">
+        </a>
+        <button class="home-notice-close" type="button" aria-label="회원가입 이벤트 팝업 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
       </div>
-      <a id="notice-signup" class="home-notice-link" data-home-notice="signup-event" href="#clubs/notices/signup-event">
-        <span class="notice-poster"><img src="assets/home/notices/signup-event.png" width="500" height="700" alt="회원가입 이벤트. 참여 기간과 혜택은 추후 공지합니다." decoding="async"></span>
-        <span class="notice-action">이벤트 공지 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
-      <a id="notice-club" class="home-notice-link" data-home-notice="club-registration" href="#clubs/notices/club-registration" hidden>
-        <span class="notice-poster"><img src="assets/home/notices/club-registration.png" width="500" height="700" alt="디스크독 클럽 등록 신청. 팀 이름과 활동 지역, 간단한 팀 소개를 준비해 주세요." decoding="async"></span>
-        <span class="notice-action">클럽 등록 안내 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
+      <div class="home-notice" data-home-notice="club-registration" role="group" aria-label="디스크독 클럽 등록 신청 팝업">
+        <a class="home-notice-link" href="#clubs/notices/club-registration">
+          <img src="assets/home/notices/club-registration.png?v=300x500" width="300" height="500" alt="디스크독 클럽 등록 신청. 팀 이름과 활동 지역, 간단한 팀 소개를 준비해 주세요. 클럽 등록 안내 보기." decoding="async">
+        </a>
+        <button class="home-notice-close" type="button" aria-label="클럽 등록 신청 팝업 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
     </aside>
     <section data-page="home" aria-label="홈">
       <div class="home-opening">

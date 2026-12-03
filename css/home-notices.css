@@ -1,73 +1,56 @@
 .home-notices {
-  --notice-inset: clamp(10px, 2vw, 26px);
-  --notice-top: max(var(--notice-inset), env(safe-area-inset-top));
+  --notice-inset: clamp(8px, 1.6vw, 20px);
+  --notice-gap: clamp(6px, 1vw, 12px);
+  --notice-left: max(var(--notice-inset), env(safe-area-inset-left));
+  --notice-right: max(var(--notice-inset), env(safe-area-inset-right));
+  --notice-top: calc(var(--site-nav-height) + 1px + max(var(--notice-inset), env(safe-area-inset-top)));
   --notice-bottom: max(var(--notice-inset), env(safe-area-inset-bottom));
-  --notice-room: calc(100svh - var(--site-nav-height) - var(--notice-top) - var(--notice-bottom) - 1px);
   position: fixed;
   z-index: 12;
-  right: max(var(--notice-inset), env(safe-area-inset-right));
-  bottom: var(--notice-bottom);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  width: min(500px, calc(100% - 2 * var(--notice-inset)), max(246px, calc((var(--notice-room) - 92px) * 5 / 7)));
-  max-height: var(--notice-room);
-  overflow: hidden;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 7px;
-  box-shadow: 0 10px 34px rgb(0 0 0 / 24%);
-}
-.notice-toolbar, .notice-options, .notice-action {
+  top: var(--notice-top);
+  left: var(--notice-left);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: var(--notice-gap);
 }
-.notice-toolbar, .notice-action { justify-content: space-between; }
-.notice-options { gap: 4px; padding-left: 8px; }
-.notice-toolbar button {
-  min-height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
+.home-notice {
+  position: relative;
+  width: min(300px, calc((100vw - var(--notice-left) - var(--notice-right) - var(--notice-gap)) / 2));
+  max-width: calc((100svh - var(--notice-top) - var(--notice-bottom)) * .6);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 22%);
 }
-.notice-options button { padding: 0 8px; font-size: .87rem; }
-.notice-options button[aria-pressed="true"] {
-  color: var(--ink);
-  font-weight: 750;
-  box-shadow: inset 0 -3px var(--brand-green);
+.home-notice-link,
+.home-notice-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
 }
 .home-notice-close {
-  width: 44px;
-  flex: none;
+  position: absolute;
+  top: 0;
+  right: 0;
   display: grid;
   place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
 }
-.home-notices svg { width: 18px; height: 18px; }
-.home-notice-link {
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-.notice-poster {
-  display: block;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.notice-poster img { display: block; width: 100%; height: auto; }
-.notice-action {
-  min-height: 44px;
-  padding: 6px 16px;
+.home-notice-close svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
   background: var(--paper);
-  font-size: .92rem;
-  font-weight: 650;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 22%);
 }
-.home-notices :focus-visible { outline: 2px solid var(--brand-green); outline-offset: -3px; }
-.home-notice-link:focus-visible .notice-action { text-decoration: underline; }
+.home-notice :focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 @media (hover: hover) {
-  .home-notice-link:hover .notice-action { text-decoration: underline; }
-}
-@media (max-width: 600px) {
-  .home-notices { width: min(86vw, 345px, max(230px, calc((var(--notice-room) - 92px) * 5 / 7))); }
+  .home-notice-close:hover svg { background: var(--soft); }
 }
