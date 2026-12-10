@@ -25,6 +25,10 @@
     });
     return `<tr><th scope="row">${shopLink(family.id, null, `${family.label} 원반`)}<small>${family.detail}</small></th>${cells.join('')}</tr>`;
   }).join('');
+  // The light follows only the filled segment of each native progress bar.
+  for (const track of document.querySelectorAll('.guide-durability-track')) {
+    track.parentElement.style.setProperty('--filled-width', (100 * track.position) + '%');
+  }
   const chartButton = document.querySelector('#guide-chart-zoom');
   const chartViewport = document.querySelector('#guide-chart-viewport');
   chartButton.addEventListener('click', () => {

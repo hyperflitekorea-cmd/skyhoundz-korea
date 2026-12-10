@@ -15,16 +15,20 @@
   --blueprint-deep: #081a38;
 
   /* Buttons, text and surfaces */
-  --accent: #80ff00;
-  --on-accent: #17212c;
-  --accent-secondary: #e3e7e6;
+  --accent: #cb363e;
+  --on-accent: #ffffff;
+  --gold: #d8aa43;
+  --gold-ink: #755b34;
+  --gold-edge: #9a743d;
+  --gold-foil: linear-gradient(112deg, #b48a35 1%, #d9ad4c 21%, #ffedb0 36%, #fffae0 40%, #eac467 44%, #b88d38 61%, #e7c675 80%, #fbecb0 96%);
+  --accent-secondary: #dfe8e5;
   --accent-secondary-ink: #17212c;
-  --accent-secondary-soft: #f2f3f3;
+  --accent-secondary-soft: #eef2f1;
   --accent-dark: var(--accent-secondary-ink);
   --soft: var(--accent-secondary-soft);
   --pale: var(--soft);
-  --soft-open: #d9dfde;
-  --line: #cdd5d2;
+  --soft-open: #dfe8e5;
+  --line: #ccd7d3;
   --ink: #1a202c;
   --muted: #56615f;
   --paper: #fff;

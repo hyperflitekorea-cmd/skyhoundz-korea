@@ -1,0 +1,89 @@
+/* Interactive K-10 cross-section in Brand > Product design. */
+.brand-profile {
+  --profile-canvas: #102339;
+  --profile-outline: #91dcff;
+  margin: clamp(28px, 4vw, 52px) 0 36px;
+}
+.profile-heading,
+.profile-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.profile-heading { margin-bottom: 13px; }
+.profile-heading h3 { font-size: clamp(19px, 2.3vw, 32px); line-height: 1.25; }
+.profile-heading h3 span { font: 700 1.2em/1.1 var(--display); }
+.profile-heading > span { color: #c3d1e4; font-size: 14px; }
+.profile-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(265px, 1fr);
+  border: 1px solid #44607a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.profile-drawing {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: #f4f8fb;
+  background-color: var(--profile-canvas);
+  background-image: linear-gradient(#9db6ca11 1px, transparent 1px), linear-gradient(90deg, #9db6ca11 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.profile-panel-head, .profile-controls { padding-inline: clamp(14px, 2vw, 24px); }
+.profile-panel-head { padding-top: 16px; }
+.profile-workbench h4 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.5; }
+[data-profile-readout] { color: var(--profile-outline); font-size: 14px; }
+.profile-viewport {
+  position: relative;
+  flex: 1 0 auto;
+  width: 100%;
+  aspect-ratio: 100 / 47;
+  overflow: hidden;
+}
+[data-profile-stage] {
+  --hairline-plate: var(--profile-canvas);
+  --hairline-hi: var(--profile-outline);
+  --hairline-edge: #e0ebf0;
+  --hairline-mid: #9eaebd;
+  --hairline-lo: #596f85;
+  --hairline-stroke: 1.25;
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 88%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 5 / 4;
+  cursor: crosshair;
+}
+[data-profile-stage] > svg { width: 100%; height: 100%; }
+[data-profile-stage] .hi.nf { stroke-width: 2.2; }
+.profile-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 16px; }
+.profile-controls > span { margin-right: 4px; color: #c3d1e4; font-size: 13px; }
+.profile-workbench button {
+  min-height: 40px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.profile-controls button { border-color: #647e95; }
+.profile-controls button[aria-pressed="true"] { border-color: var(--profile-outline); background: #26445c; }
+.profile-drawing button:focus-visible { outline-color: var(--profile-outline); }
+.profile-photo {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  background: #282627;
+}
+.profile-photo svg { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) {
+  .profile-workbench { grid-template-columns: minmax(0, 1fr); }
+  .profile-workbench button { min-height: 44px; }
+  .profile-heading { align-items: flex-end; }
+}

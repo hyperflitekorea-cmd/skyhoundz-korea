@@ -293,6 +293,7 @@
 .disc-tools .compare-table thead th:not(:first-child) {
   width: 100cqi;
   min-width: var(--compare-product-width);
+  vertical-align: top;
 }
 .disc-tools .compare-table th,
 .disc-tools .compare-table td {

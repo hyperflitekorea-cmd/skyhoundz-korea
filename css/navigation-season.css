@@ -1,0 +1,62 @@
+/* The title link and its disclosure button share one moving underline. */
+.site-header .desktop-nav a[data-route]::after {
+  content: none;
+}
+.site-header .nav-group-shop::before,
+.site-header .nav-group-shop::after {
+  display: none;
+}
+:is(.site-header :is(.desktop-nav, .mega-panel) a, #mobile-nav :is(a, summary)) {
+  position: relative;
+  --nav-line-opacity: 0;
+  --nav-line-motion: none;
+}
+:is(.site-header :is(.desktop-nav, .mega-panel) a, #mobile-nav :is(a, summary))::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 1px var(--nav-line-bottom, 2px);
+  height: 2px;
+  border-radius: 1px;
+  opacity: var(--nav-line-opacity);
+  background-image:
+    linear-gradient(100deg, transparent 0%, #e5be69 20%, #ffebad 41%, #fffdf3 55%, #ffdf8b 70%, transparent 100%),
+    var(--gold-foil);
+  background-repeat: no-repeat;
+  background-size: 42% 100%, 100% 100%;
+  background-position: -100% center, center;
+}
+.site-header .nav-group-shop > a { --nav-line-bottom: 6px; }
+.site-header .shop-menu-group a:is(:hover, [aria-current="page"]) { text-decoration: none; }
+
+:is(.site-header :is(.desktop-nav, .mega-panel), #mobile-nav) a:is([aria-current="page"], :focus-visible),
+:is(.site-header .nav-group, #mobile-nav .mobile-nav-row):has(> button:is([aria-expanded="true"], :focus-visible)) > a,
+#mobile-nav :is(details[open] > summary, summary:focus-visible) {
+  --nav-line-opacity: 1;
+  --nav-line-motion: nav-gold-pass;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.site-header :is(.desktop-nav, .mega-panel) a, #mobile-nav :is(a, summary)):hover,
+  :is(.site-header .nav-group, #mobile-nav .mobile-nav-row):hover > a {
+    --nav-line-opacity: 1;
+    --nav-line-motion: nav-gold-pass;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.site-header :is(.desktop-nav, .mega-panel) a, #mobile-nav :is(a, summary))::before {
+    animation: var(--nav-line-motion) 2.6s linear infinite;
+  }
+  @keyframes nav-gold-pass {
+    0% { background-position: -100% center, center; }
+    24%, 100% { background-position: 200% center, center; }
+  }
+}
+:is(.desktop-nav, #mobile-nav) a[data-route="notices"] {
+  color: var(--accent);
+}
+@media (forced-colors: active) {
+  :is(.site-header :is(.desktop-nav, .mega-panel) a, #mobile-nav :is(a, summary))::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

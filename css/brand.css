@@ -79,16 +79,6 @@
   font-size: 16px;
   line-height: 1.8;
 }
-.brand-blueprint {
-  margin: 36px 0 32px;
-}
-.brand-blueprint img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1671 / 941;
-  object-fit: contain;
-}
 .brand-feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -329,9 +319,6 @@
   .brand-design-heading p {
     font-size: 14px;
     margin-top: 18px;
-  }
-  .brand-blueprint {
-    margin-block: 26px;
   }
   .brand-feature {
     display: block;

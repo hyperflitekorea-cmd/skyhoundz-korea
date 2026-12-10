@@ -94,6 +94,7 @@
       competition: 'Skyhoundz 대회 · Hyperflite Korea',
       training: '훈련 가이드 · Hyperflite Korea',
       clubs: '국내 클럽 · Hyperflite Korea',
+      notices: '공지사항/이벤트 · Hyperflite Korea',
     };
     const aliases = { discs: 'shop', story: 'brand', learn: 'training' };
     const cartStorageKey = 'skyhoundz-korea-cart-v1';
@@ -101,7 +102,6 @@
     const productGrid = document.querySelector('#product-grid');
     const productCount = document.querySelector('#product-count');
     const shopMenu = window.SHOP_MENU;
-    const reviewDialog = document.querySelector('#review-dialog');
     const productDialog = document.querySelector('#product-dialog');
     const productDialogContent = document.querySelector('#product-dialog-content');
     const searchDialog = document.querySelector('#search-dialog');
@@ -127,7 +127,7 @@
     const clubSearch = document.querySelector('#club-search');
     const clubList = document.querySelector('#club-list');
     const clubCount = document.querySelector('#club-count');
-    const clubViews = Array.from(document.querySelectorAll('[data-club-view]'));
+    const noticeViews = Array.from(document.querySelectorAll('[data-notice-view]'));
     const selectedComparison = new Set(['cs', 'hyperflex', 'jawz']);
     const clubs = Array.isArray(window.CLUBS)
       ? window.CLUBS.filter((club) => club && typeof club.id === 'string' && typeof club.name === 'string' && club.name.trim())
@@ -693,12 +693,14 @@
       const [name, ...segments] = path.split('/');
       if (name === 'guide' && segments[0] === 'compare') return { route: 'compare', sub: '' };
       const route = aliases[name] || name || 'home';
-      if (route === 'clubs') {
-        const sub = segments.join('/');
-        if (clubViews.some((view) => view.dataset.clubView === sub)) return { route, sub };
-        const fallback = segments[0] === 'notices' ? 'notices' : '';
-        return { route, sub: fallback, fallbackHash: fallback ? '#clubs/notices' : '#clubs' };
+      const legacyNotice = route === 'clubs' && segments[0] === 'notices';
+      if (route === 'notices' || legacyNotice) {
+        const path = (legacyNotice ? segments.slice(1) : segments).join('/');
+        const sub = noticeViews.some(view => view.dataset.noticeView === path) ? path : '';
+        const canonical = sub ? '#notices/' + sub : '#notices';
+        return { route: 'notices', sub, fallbackHash: hash === canonical ? null : canonical };
       }
+      if (route === 'clubs' && segments.length) return { route, sub: '', fallbackHash: '#clubs' };
       if (route === 'shop' && segments[0] === 'family') {
         const series = shopMenu.find((item) => item.id !== 'goods' && item.id === segments[1]);
         if (!series) return { route, sub: '', fallbackHash: '#shop' };
@@ -715,14 +717,16 @@
       if (route === 'shop') renderProducts(sub);
       document.querySelectorAll('[data-page]').forEach((page) => { page.hidden = page.dataset.page !== route; });
       if (route === 'home') document.dispatchEvent(new Event('home:show'));
-      let clubHeading;
-      if (route === 'clubs') {
-        clubViews.forEach((view) => {
-          view.hidden = view.dataset.clubView !== sub;
-          if (!view.hidden) clubHeading = view.querySelector('h1');
+      let pageHeading;
+      if (route === 'notices') {
+        noticeViews.forEach((view) => {
+          view.hidden = view.dataset.noticeView !== sub;
+          if (!view.hidden) pageHeading = view.querySelector('h1');
         });
+      } else if (route === 'clubs') {
+        pageHeading = document.getElementById('clubs-title');
       }
-      document.title = clubHeading && sub ? `${clubHeading.textContent} · Hyperflite Korea` : routes[route];
+      document.title = pageHeading && sub ? `${pageHeading.textContent} · Hyperflite Korea` : routes[route];
       document.body.dataset.currentPage = route;
       document.querySelectorAll('a[data-route]').forEach((link) => {
         const destination = link.dataset.route.split('/')[0];
@@ -735,7 +739,7 @@
       document.querySelectorAll('dialog[open]').forEach((dialog) => closeDialog(dialog));
       requestAnimationFrame(() => {
         const target = sub ? document.getElementById(`${route}-${sub}`) : null;
-        if (!initial) (clubHeading || document.querySelector('#main'))?.focus({ preventScroll: true });
+        if (!initial) (pageHeading || document.querySelector('#main'))?.focus({ preventScroll: true });
         if (target && target.closest('[data-page]')?.dataset.page === route) {
           target.scrollIntoView({ behavior: 'instant', block: 'start' });
         } else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -772,11 +776,6 @@
           else window.location.hash = href;
           return;
         }
-      }
-
-      if (target.closest('[data-open-review]')) {
-        openDialog(reviewDialog);
-        return;
       }
 
       const requestButton = target.closest('[data-stock-request]');
@@ -854,7 +853,7 @@
       if (target.closest('[data-reset-search], #search-reset')) resetSearch();
     });
 
-    [reviewDialog, productDialog, searchDialog, cartDialog].forEach((dialog) => {
+    [productDialog, searchDialog, cartDialog].forEach((dialog) => {
       if (!dialog) return;
       dialog.addEventListener('close', updateDialogState);
       dialog.addEventListener('click', (event) => {
