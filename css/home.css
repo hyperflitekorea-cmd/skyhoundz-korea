@@ -253,7 +253,7 @@ html:has([data-page="home"]:not([hidden])) {
   font-size: 21px;
   line-height: 1.4;
   overflow-wrap: anywhere;
-  word-break: normal;
+  word-break: keep-all;
 }
 .home-disc-description {
   min-height: 3.4em;

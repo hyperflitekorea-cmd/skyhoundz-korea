@@ -10,7 +10,9 @@
   const photos = [...collage.querySelectorAll('.review-photo')];
   if (!reviews.length || !photos.length) return;
   const slots = frames.map(frame => ({frame, canvas: frame.querySelector('canvas'), photo: null}));
+  let photoSlots = slots.slice(0, 1);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const wideScreen = matchMedia('(min-width: 1200px)');
   const range = (min, max) => min + Math.random() * (max - min);
   const px = n => n.toFixed(2) + 'px';
   const failedPhotos = new Set();
@@ -20,7 +22,8 @@
   let stage;
   let layoutFrame = 0;
   let sizeKey = '';
-  let review;
+  let activeReviews = [];
+  let cardsOnRight = Math.random() < .5;
   let heldReview;
   let lastReviewPosition;
   let lastPhotoPosition;
@@ -72,12 +75,23 @@
     return distance(a) > distance(b) ? a : b;
   }
 
-  function reviewPath(item) {
+  function reviewPath(item, row) {
     const w = item.offsetWidth;
     const h = item.offsetHeight;
-    const dx = Math.min(stage.w - w, range(.045, .095) * stage.w, 120);
-    const dy = Math.min(stage.h - h, range(.05, .09) * stage.h, stage.w < 500 ? 34 : 75);
-    const place = randomPosition(w + dx, h + dy, lastReviewPosition);
+    const paired = row !== undefined;
+    const halfHeight = (stage.h - 20) / 2;
+    const dx = Math.min(stage.w - w, range(.045, .095) * stage.w, paired ? 46 : 120);
+    const dy = Math.min((paired ? halfHeight : stage.h) - h, range(.05, .09) * stage.h, stage.w < 500 ? 34 : 75);
+    let place;
+    if (paired) {
+      const inset = range(0, stage.w * .025);
+      place = {
+        x: cardsOnRight ? stage.w - w - dx - inset : inset,
+        y: row * (halfHeight + 20) + range(0, Math.max(0, halfHeight - h - dy))
+      };
+    } else {
+      place = randomPosition(w + dx, h + dy, lastReviewPosition);
+    }
     const forwardX = Math.random() < .5;
     const forwardY = Math.random() < .5;
     const driftX = forwardX ? dx : -dx;
@@ -88,15 +102,15 @@
     return {reserve: {...place, w: w + dx, h: h + dy}, driftX, driftY};
   }
 
-  function clearReview() {
-    if (!review) return;
-    const {item, animation} = review;
-    animation.onfinish = null;
-    animation.cancel();
-    item.removeAttribute('tabindex');
-    item.removeAttribute('data-motion-slot');
+  function clearReviews() {
+    for (const {item, animation} of activeReviews) {
+      animation.onfinish = null;
+      animation.cancel();
+      item.removeAttribute('tabindex');
+      item.removeAttribute('data-motion-slot');
+    }
     heldReview = null;
-    review = null;
+    activeReviews = [];
   }
 
   // Adjacent edges stay separate. Only the four corners can tuck behind another item.
@@ -131,27 +145,28 @@
   }
 
   function choosePhotoBox(ratio, otherBox) {
-    let areas = openAreas([stage], review.reserve);
-    if (otherBox) areas = openAreas(areas, otherBox);
-    const lead = !otherBox?.lead;
-    const leadWidth = Math.min(stage.w * (stage.w < 500 ? .99 : .81), stage.h * ratio * .92, 1120);
-    const supportWidth = Math.min(stage.w * (stage.w < 500 ? .76 : .54), stage.h * ratio * .62, 720);
-    const target = lead ? leadWidth : supportWidth;
-    const minimum = Math.min(stage.w * .48, supportWidth * .77);
-    const obstacles = otherBox ? [review.reserve, otherBox] : [review.reserve];
+    const obstacles = activeReviews.map(review => review.reserve);
+    if (otherBox) obstacles.push(otherBox);
+    const areas = obstacles.reduce(openAreas, [stage]);
+    const lead = !otherBox;
+    const large = wideScreen.matches;
+    const target = Math.min(stage.w * (large || stage.w < 500 ? .99 : .81), stage.h * ratio * (large ? .98 : .92));
+    // An extra photograph can use leftover space on a large monitor. Never shrink the lead for it.
+    const minimum = lead ? 2 : Math.max(300, stage.w * .24);
     let best;
     let bestScore = -1;
     for (const area of areas) {
       const maxWidth = Math.min(area.w, area.h * ratio, target);
-      if (maxWidth < 2) continue;
+      if (maxWidth < minimum) continue;
       for (let trial = 0; trial < 16; trial++) {
         const w = maxWidth * range(trial < 8 ? .94 : .72, trial < 8 ? 1 : .94);
+        if (w < minimum) continue;
         const h = w / ratio;
         const fx = trial % 2 ? range(0, .16) : range(.84, 1);
         const fy = trial % 4 < 2 ? range(0, .16) : range(.84, 1);
         const x = area.x + fx * (area.w - w);
         const y = area.y + fy * (area.h - h);
-        const box = {x, y, w, h, lead};
+        const box = {x, y, w, h};
         // Bound the overlap against both items so even the smaller image keeps its centre.
         if (obstacles.some(obstacle => {
           const across = Math.min(x + w, obstacle.x + obstacle.w) - Math.max(x, obstacle.x);
@@ -159,14 +174,9 @@
           return across > 0 && down > 0 && (across > Math.min(w, obstacle.w) * .30 ||
             down > Math.min(h, obstacle.h) * .30);
         })) continue;
-        // Grow the lead image, allowing room for a substantial second photograph.
-        const secondWidth = otherBox ? supportWidth : openAreas(areas, box).reduce(
-          (biggest, room) => Math.max(biggest, Math.min(room.w, room.h * 1.43)), 0);
-        const composition = w / target * .65 + Math.min(1, secondWidth / supportWidth) * .35 -
-          (secondWidth < minimum ? 1 - secondWidth / minimum : 0);
         const distance = lastPhotoPosition ? Math.hypot((x + w / 2) / stage.w - lastPhotoPosition.x,
           (y + h / 2) / stage.h - lastPhotoPosition.y) : 0;
-        const score = composition + range(0, .02) + distance * .025;
+        const score = w / target + range(0, .02) + distance * .025;
         if (score > bestScore) {
           best = box;
           bestScore = score;
@@ -251,7 +261,7 @@
 
   function tick() {
     cancelTick();
-    if (started === null || !review) return;
+    if (started === null || !activeReviews.length) return;
     const now = clock();
     let nextWake = Infinity;
     let transitioning = false;
@@ -282,12 +292,13 @@
       }
     }
     if (sceneClosing && slots.every(slot => !slot.photo)) {
-      showReview(nextReview(review.item));
+      showReviews(nextReview(activeReviews[0].item));
       return;
     }
-    const free = slots.find(slot => !slot.photo);
+    const free = photoSlots.find(slot => !slot.photo);
     if (free && !sceneClosing) {
       if (now >= nextArrival) {
+        const review = activeReviews[0];
         const remaining = review.duration - review.animation.currentTime;
         // Let the current photo finish when a new one would barely start to appear.
         if (slots.some(slot => slot.photo) && review.animation.playState === 'running' && remaining < 3500) {
@@ -297,7 +308,7 @@
         }
       }
       if (renderFailed) return;
-      if (slots.some(slot => !slot.photo)) nextWake = Math.min(nextWake, nextArrival);
+      if (photoSlots.some(slot => !slot.photo)) nextWake = Math.min(nextWake, nextArrival);
     }
     if (transitioning) queueTick();
     else if (Number.isFinite(nextWake)) timer = setTimeout(queueTick, Math.max(16, nextWake - now));
@@ -325,31 +336,30 @@
   }
 
   function syncReview() {
-    if (!review || sceneClosing) return;
-    const {item, animation} = review;
+    if (sceneClosing) return;
     const focus = document.activeElement;
-    const reading = heldReview === item || ((focus === item || focus === viewport) && focus.matches(':focus-visible'));
-    if (reading) {
-      const time = animation.currentTime || 0;
-      // Keep a paused card legible if focus first lands during its fade.
-      if (time < 800) animation.currentTime = 800;
-      else if (time > review.duration - 800) animation.currentTime = review.duration - 800;
+    const reading = heldReview || (viewport.contains(focus) && focus.matches(':focus-visible'));
+    for (const {animation, duration} of activeReviews) {
+      if (reading) {
+        // Keep both cards legible when keyboard focus or a tap pauses the scene.
+        const time = animation.currentTime || 0;
+        animation.currentTime = Math.max(800, Math.min(time, duration - 800));
+      }
+      if (reading || !visible || document.hidden) animation.pause();
+      else if (animation.playState === 'paused') animation.play();
     }
-    if (reading || !visible || document.hidden) animation.pause();
-    else if (animation.playState === 'paused') animation.play();
   }
 
-  function showReview(item) {
-    clearReview();
-    slots.forEach(clearSlot);
-    item.dataset.motionSlot = 'quote-main';
+  function readingTime(item) {
+    return item.querySelector('.review-body').textContent.trim().length < 120 ? 5000 : 10000;
+  }
+
+  function animateReview(item, duration, row) {
+    item.dataset.motionSlot = row === 1 ? 'quote-second' : 'quote-main';
     item.tabIndex = 0;
     item.style.setProperty('--item-width', px(reviewWidth(item)));
-    const {reserve, driftX, driftY} = reviewPath(item);
+    const {reserve, driftX, driftY} = reviewPath(item, row);
     const transform = fraction => 'translate(' + px(driftX * fraction) + ', ' + px(driftY * fraction) + ')';
-    const length = item.querySelector('.review-body').textContent.trim().length;
-    const readingTime = length < 120 ? 5000 : 10000;
-    const duration = readingTime + 1600;
     const fade = 800 / duration;
     const animation = item.animate([
       {offset: 0, opacity: 0, transform: transform(0)},
@@ -357,10 +367,30 @@
       {offset: 1 - fade, opacity: 1, transform: transform(1 - fade)},
       {offset: 1, opacity: 0, transform: transform(1)},
     ], {duration, fill: 'both', easing: 'linear'});
-    review = {item, reserve, animation, duration};
+    return {item, reserve, animation, duration};
+  }
+
+  function showReviews(first) {
+    const previous = activeReviews.map(review => review.item);
+    clearReviews();
+    slots.forEach(clearSlot);
+    const items = [first];
+    const hold = readingTime(first);
+    if (wideScreen.matches && reviews.length > 1) {
+      // Pair pieces of similar length so each keeps its usual reading time.
+      const others = reviews.filter(item => item !== first);
+      const similar = others.filter(item => readingTime(item) === hold);
+      const candidates = similar.length ? similar : others;
+      const fresh = candidates.filter(item => !previous.includes(item));
+      const pool = fresh.length ? fresh : candidates;
+      items.push(pool[Math.floor(Math.random() * pool.length)]);
+      cardsOnRight = !cardsOnRight;
+    }
+    const duration = Math.max(...items.map(readingTime)) + 1600;
+    activeReviews = items.map((item, i) => animateReview(item, duration, items.length > 1 ? i : undefined));
     sceneClosing = false;
     nextArrival = clock();
-    animation.onfinish = closeScene;
+    activeReviews[0].animation.onfinish = closeScene;
     syncReview();
     queueTick();
   }
@@ -370,7 +400,7 @@
     started = null;
     accumulated = 0;
     slots.forEach(clearSlot);
-    clearReview();
+    clearReviews();
     section.removeAttribute('data-review-motion');
     viewport.style.removeProperty('--review-min-stage-height');
     sizeKey = '';
@@ -381,7 +411,7 @@
   }
 
   function syncPlayback() {
-    if (review && visible && !document.hidden) {
+    if (activeReviews.length && visible && !document.hidden) {
       if (started === null) started = performance.now();
       queueTick();
     } else if (started !== null) {
@@ -403,21 +433,25 @@
     stage = {x: 0, y: 0, w: collage.clientWidth, h: collage.clientHeight};
     const key = [stage.w, stage.h].join('/');
     if (key === sizeKey) return;
+    photoSlots = stage.w >= 1600 ? slots : slots.slice(0, 1);
     let tallest = 0;
     for (const item of reviews) {
       item.dataset.motionSlot = 'quote-main';
       item.style.setProperty('--item-width', px(reviewWidth(item)));
       tallest = Math.max(tallest, item.offsetHeight);
-      if (item !== review?.item) item.removeAttribute('data-motion-slot');
+      if (!activeReviews.some(review => review.item === item)) item.removeAttribute('data-motion-slot');
     }
     const padding = viewport.clientHeight - stage.h;
-    const needed = padding + (stage.w < 500 ? tallest + stage.w * 1.25 + 18 :
+    const needed = padding + (wideScreen.matches ? tallest * 2 + 44 :
+      stage.w < 500 ? tallest + stage.w * 1.25 + 18 :
       Math.max(tallest + 95, Math.min(stage.w * .72, 465)));
     viewport.style.setProperty('--review-min-stage-height', Math.ceil(needed) + 'px');
     stage.h = collage.clientHeight;
     if (stage.w < 1 || stage.h < 1) return;
     sizeKey = [stage.w, stage.h].join('/');
-    showReview(review?.item || nextReview());
+    const focused = activeReviews.find(review => review.item === document.activeElement);
+    showReviews(focused?.item || activeReviews[0]?.item || nextReview());
+    if (focused) focused.item.focus({preventScroll: true});
     syncPlayback();
   }
   function queueLayout() {
@@ -425,19 +459,21 @@
   }
 
   viewport.addEventListener('keydown', event => {
-    if (!review || !['ArrowLeft', 'ArrowRight'].includes(event.key) ||
+    if (!activeReviews.length || !['ArrowLeft', 'ArrowRight'].includes(event.key) ||
         event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     const step = event.key === 'ArrowRight' ? 1 : -1;
-    const index = reviews.indexOf(review.item);
-    showReview(reviews[(index + step + reviews.length) % reviews.length]);
-    review.item.focus({preventScroll: true});
+    const focused = activeReviews.find(review => review.item === event.target);
+    const index = reviews.indexOf((focused || activeReviews[0]).item);
+    const next = reviews[(index + step + reviews.length) % reviews.length];
+    showReviews(next);
+    next.focus({preventScroll: true});
     syncReview();
   });
   viewport.addEventListener('focusin', syncReview);
   viewport.addEventListener('focusout', () => requestAnimationFrame(syncReview));
   document.addEventListener('click', event => {
-    if (!review || !event.detail) return;
+    if (!activeReviews.length || !event.detail) return;
     const item = event.target.closest('.review-card[data-motion-slot]');
     heldReview = item && heldReview !== item ? item : null;
     syncReview();

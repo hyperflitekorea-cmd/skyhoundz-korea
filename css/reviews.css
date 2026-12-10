@@ -111,6 +111,11 @@
   columns: auto;
 }
 [data-review-motion] .review-collage > * { margin: 0; }
+@media (min-width: 1200px) {
+  [data-review-motion] .review-collage {
+    inset-inline: clamp(20px, 2vw, 48px);
+  }
+}
 [data-review-motion] .review-collage > :is(.review-card, .review-photo):not([data-motion-slot]) {
   display: none;
 }
