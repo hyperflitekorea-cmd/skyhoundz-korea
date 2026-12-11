@@ -12,6 +12,7 @@
   const slots = frames.map(frame => ({frame, canvas: frame.querySelector('canvas'), photo: null}));
   let photoSlots = slots.slice(0, 1);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reviewFadeMs = 500;
   const wideScreen = matchMedia('(min-width: 1200px)');
   const range = (min, max) => min + Math.random() * (max - min);
   const px = n => n.toFixed(2) + 'px';
@@ -256,7 +257,10 @@
       nextArrival = Math.min(nextArrival, clock());
       queueTick();
     });
-    nextArrival = now + range(5100, 6450);
+    const interval = range(5100, 6450);
+    // Leave room for a second photo to resolve in a longer desktop scene.
+    const delay = photoSlots.length > 1 && !other ? Math.min(interval, activeReviews[0].duration * .45) : interval;
+    nextArrival = now + delay;
   }
 
   function tick() {
@@ -327,10 +331,10 @@
       }
       const age = Math.max(0, now - photo.born);
       const holdEnd = photo.gather + photo.hold;
-      if (age < holdEnd) {
-        const progress = Math.min(1, age / photo.gather);
-        photo.born = now - holdEnd - (1 - progress) * photo.scatter;
-      }
+      const progress = age < holdEnd ? Math.min(1, age / photo.gather) :
+        Math.max(0, 1 - (age - holdEnd) / photo.scatter);
+      photo.scatter = Math.min(photo.scatter, reviewFadeMs);
+      photo.born = now - holdEnd - (1 - progress) * photo.scatter;
     }
     queueTick();
   }
@@ -343,7 +347,7 @@
       if (reading) {
         // Keep both cards legible when keyboard focus or a tap pauses the scene.
         const time = animation.currentTime || 0;
-        animation.currentTime = Math.max(800, Math.min(time, duration - 800));
+        animation.currentTime = Math.max(reviewFadeMs, Math.min(time, duration - reviewFadeMs));
       }
       if (reading || !visible || document.hidden) animation.pause();
       else if (animation.playState === 'paused') animation.play();
@@ -351,7 +355,7 @@
   }
 
   function readingTime(item) {
-    return item.querySelector('.review-body').textContent.trim().length < 120 ? 5000 : 10000;
+    return item.querySelector('.review-body').textContent.trim().length < 120 ? 3000 : 6000;
   }
 
   function animateReview(item, duration, row) {
@@ -360,7 +364,7 @@
     item.style.setProperty('--item-width', px(reviewWidth(item)));
     const {reserve, driftX, driftY} = reviewPath(item, row);
     const transform = fraction => 'translate(' + px(driftX * fraction) + ', ' + px(driftY * fraction) + ')';
-    const fade = 800 / duration;
+    const fade = reviewFadeMs / duration;
     const animation = item.animate([
       {offset: 0, opacity: 0, transform: transform(0)},
       {offset: fade, opacity: 1, transform: transform(fade)},
@@ -386,7 +390,7 @@
       items.push(pool[Math.floor(Math.random() * pool.length)]);
       cardsOnRight = !cardsOnRight;
     }
-    const duration = Math.max(...items.map(readingTime)) + 1600;
+    const duration = Math.max(...items.map(readingTime)) + 2 * reviewFadeMs;
     activeReviews = items.map((item, i) => animateReview(item, duration, items.length > 1 ? i : undefined));
     sceneClosing = false;
     nextArrival = clock();
