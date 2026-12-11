@@ -320,7 +320,7 @@
   overflow: auto;
   max-height: 570px;
   scrollbar-color: var(--muted) var(--soft);
-  overscroll-behavior: contain;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--line);
 }
 .guide-table {
