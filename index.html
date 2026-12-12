@@ -26,8 +26,8 @@
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=0c1edc953e93">
   <link rel="stylesheet" href="css/styles.css?v=4e5eab1f3a82">
-  <link rel="stylesheet" href="css/pages.css?v=ba852c7eb945">
-  <link rel="stylesheet" href="css/tool-pages.css?v=3acea582a095">
+  <link rel="stylesheet" href="css/pages.css?v=265b4d650cc4">
+  <link rel="stylesheet" href="css/tool-pages.css?v=9ae33a349184">
   <link rel="stylesheet" href="css/guide.css?v=581ba0877f89">
   <link rel="stylesheet" href="css/competition.css?v=7464f6f3d7f8">
   <link rel="stylesheet" href="css/brand.css?v=fc1ea249e0ff">
@@ -41,13 +41,14 @@
   <link rel="stylesheet" href="css/button-effects.css?v=04497874eefa">
   <link rel="stylesheet" href="css/footer.css?v=4df617c46244">
   <link rel="stylesheet" href="css/navigation-season.css?v=bb9b1e87752a">
-  <link rel="stylesheet" href="css/commerce-season.css?v=9a4f0eda3ae0">
+  <link rel="stylesheet" href="css/commerce-season.css?v=5fae0752c4b3">
   <script src="guide-data.js?v=20261130-brand" defer></script>
   <script src="site-data.js?v=20261130-brand" defer></script>
   <script src="guide-images.js?v=20261130-brand" defer></script>
   <script src="shop-images.js?v=20261119-bright2" defer></script>
   <script src="guide.js?v=20261208-gold" defer></script>
-  <script src="app.js?v=0a11e9a5bdcf" defer></script>
+  <script src="app.js?v=14925cc4bb2a" defer></script>
+  <script src="compare.js?v=18a40e14c415" defer></script>
   <script src="home-notices.js?v=20261203-pair" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
   <script src="home-sections.js?v=474e99cf2d62" defer></script>
@@ -407,11 +408,29 @@
 
     <section data-page="compare" class="disc-tools" hidden aria-labelledby="compare-title">
       <nav class="container guide-subnav" aria-label="원반 가이드 하위 메뉴"><a href="#guide" >오버뷰</a><a href="#guide/compare" aria-current="page">제품 비교</a></nav>
-      <header class="container tool-intro"><h1 id="compare-title">제품 비교</h1><p>사진을 눌러 비교할 원반을 선택하고, 크기와 소재의 차이를 확인해 보세요.</p></header>
+      <header class="container tool-intro"><h1 id="compare-title">제품 비교</h1><p>K-10, MaxQ, Pup 시리즈에서 원반을 최대 3개 골라 크기와 무게, 소재를 비교하세요.</p></header>
       <section class="container comparison-section" aria-label="원반 선택과 비교">
-        <fieldset class="compare-selector"><legend>비교할 원반 선택</legend><div id="compare-controls"></div></fieldset>
-        <div class="compare-toolbar"><p id="compare-count" role="status"></p><div><label class="compare-difference-toggle"><input type="checkbox" id="compare-differences">차이만 보기</label><button type="button" class="tool-reset" data-clear-comparison>선택 해제</button></div></div>
-        <div id="compare-content"></div>
+        <div class="compare-toolbar">
+          <p id="compare-count" role="status"></p>
+          <div>
+            <label class="compare-difference-toggle"><input type="checkbox" id="compare-differences">차이만 보기</label>
+            <button type="button" class="tool-reset" data-clear-comparison>전체 선택 해제</button>
+          </div>
+        </div>
+        <div id="compare-content">
+          <p class="compare-scroll-hint" hidden>표를 좌우로 밀면 다른 원반을 볼 수 있어요.</p>
+          <div class="compare-scroll" tabindex="0" role="region" aria-label="원반 비교표">
+            <table class="compare-table">
+              <caption class="sr-only">선택한 원반의 시리즈, 지름, 무게, 소재</caption>
+              <thead><tr><th scope="col">비교 항목</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <details class="compare-descriptions">
+            <summary>자세한 제품 소개 <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div></div>
+          </details>
+        </div>
 
       </section>
     </section>

@@ -14,15 +14,12 @@
 
 .shop-browse-items a[aria-current="page"],
 .stock-request-button[data-selected="true"],
-.disc-tools .compare-choice:has(input:checked),
 .guide-chart-toolbar button[aria-pressed="true"],
 :is(#club-region, #guide-spec-series):has(option:checked:not([value="all"])) {
   border-color: transparent;
   background: linear-gradient(var(--soft), var(--soft)) padding-box, var(--gold-foil) border-box;
   color: var(--gold-ink);
 }
-.disc-tools .compare-choice:has(input:checked) strong { color: var(--ink); }
-.compare-choice input:checked,
 .compare-difference-toggle input:checked {
   appearance: none;
   display: grid;
@@ -31,7 +28,6 @@
   border-radius: 3px;
   background: var(--gold-foil);
 }
-.compare-choice input:checked::after,
 .compare-difference-toggle input:checked::after {
   content: "";
   width: 5px;
@@ -57,7 +53,6 @@
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .shop-browse-items a[aria-current="page"],
   .stock-request-button[data-selected="true"],
-  .disc-tools .compare-choice:has(input:checked),
   .guide-chart-toolbar button[aria-pressed="true"],
   :is(#club-region, #guide-spec-series):has(option:checked:not([value="all"])) {
     background: linear-gradient(var(--soft), var(--soft)) padding-box,
@@ -97,13 +92,13 @@
 
 @media (forced-colors: active) {
   .shop-browse-items a[aria-current="page"], .stock-request-button[data-selected="true"],
-  .disc-tools .compare-choice:has(input:checked), .guide-chart-toolbar button[aria-pressed="true"],
+  .guide-chart-toolbar button[aria-pressed="true"],
   :is(#club-region, #guide-spec-series):has(option:checked:not([value="all"])),
   :is(.shop-browse-groups, .guide-subnav) a[aria-current] {
     border-color: Highlight;
     color: ButtonText;
   }
-  .compare-choice input:checked, .compare-difference-toggle input:checked,
+  .compare-difference-toggle input:checked,
   .guide-durability-track { appearance: auto; }
-  .compare-choice input:checked::after, .compare-difference-toggle input:checked::after { content: none; }
+  .compare-difference-toggle input:checked::after { content: none; }
 }

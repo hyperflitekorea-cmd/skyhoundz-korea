@@ -1318,43 +1318,6 @@ button:disabled {
 .comparison-section {
   padding-bottom: 85px;
 }
-.compare-selector {
-  margin: 0 0 30px;
-  padding: 0;
-  border: 0;
-}
-.compare-selector legend {
-  font-size: 14px;
-  font-weight: 650;
-  padding: 0;
-  margin-bottom: 15px;
-}
-#compare-controls {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.compare-choice {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  font-size: 13px;
-  cursor: pointer;
-  min-height: 46px;
-}
-.compare-choice:has(input:checked) {
-  border-color: var(--accent-dark);
-  background: var(--pale);
-  color: var(--accent-dark);
-}
-.compare-choice input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--accent-dark);
-  flex-shrink: 0;
-}
 .compare-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -2221,16 +2184,6 @@ select:focus-visible {
   }
   .comparison-section {
     padding-bottom: 50px;
-  }
-  #compare-controls {
-    gap: 9px;
-  }
-  .compare-choice {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-  .compare-selector {
-    margin-bottom: 22px;
   }
   .compare-table {
     min-width: 620px;

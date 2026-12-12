@@ -13,8 +13,8 @@
     sofflite: '부드럽게 무는 반려견에게 적합한 말랑한 소재입니다. 물에 뜨며, 치아에 의한 관통 저항성은 없습니다.',
     'x-comp': '장거리 던지기를 위한 단단한 관통 저항 소재입니다. 물에는 뜨지 않습니다.',
   };
-  // Legacy cart IDs and images are also used by the four-product comparison.
-  const comparisonCatalog = [
+  // Preserve original product IDs used by saved carts and home links.
+  const legacyProducts = [
     {
       id: 'cs',
       image: 'assets/product-cs.png',
@@ -49,10 +49,9 @@
     },
   ];
 
-  // One product for each approved series/formulation. Keep the original IDs so
-  // saved carts, home links and the existing four-product comparison still work.
+  // One product for each approved series/formulation.
   const products = window.SHOP_MENU.flatMap((series) => series.items.map((item) => {
-    const existing = comparisonCatalog.find((product) => product.family === series.id && product.formulation === item.id);
+    const existing = legacyProducts.find((product) => product.family === series.id && product.formulation === item.id);
     const spec = window.DISC_OVERVIEW_SPECS.find((row) => row.family === series.id && row.material === item.label);
     const size = spec.diameter.split(' / ')[1];
     return {
@@ -79,7 +78,6 @@
       source: item.source,
     };
   })).concat(window.GOODS_PRODUCTS || []);
-  const comparisonProducts = comparisonCatalog.map((original) => products.find((product) => product.id === original.id));
   window.PRODUCTS = products;
 
   const arrow = '<svg aria-hidden="true"><use href="#arrow-up"/></svg>';
@@ -114,21 +112,11 @@
     let menuScrollPosition = 0;
     const cartDialog = document.querySelector('#cart-dialog');
     const cartContent = document.querySelector('#cart-content');
-    const compareControls = document.querySelector('#compare-controls');
-    const compareContent = document.querySelector('#compare-content');
-    const comparisonResizeObserver = new ResizeObserver((entries) => {
-      const scrollArea = entries[0]?.target;
-      const hint = compareContent.querySelector('.compare-scroll-hint');
-      if (scrollArea && hint) {
-        hint.hidden = scrollArea.scrollWidth <= scrollArea.clientWidth + 1;
-      }
-    });
     const clubRegion = document.querySelector('#club-region');
     const clubSearch = document.querySelector('#club-search');
     const clubList = document.querySelector('#club-list');
     const clubCount = document.querySelector('#club-count');
     const noticeViews = Array.from(document.querySelectorAll('[data-notice-view]'));
-    const selectedComparison = new Set(['cs', 'hyperflex', 'jawz']);
     const clubs = Array.isArray(window.CLUBS)
       ? window.CLUBS.filter((club) => club && typeof club.id === 'string' && typeof club.name === 'string' && club.name.trim())
       : [];
@@ -427,48 +415,6 @@
       renderCart(id, corrected ? '수량은 1개부터 99개까지의 정수로 입력해 주세요.' : `${getProduct(id).name} 수량을 ${quantity}개로 변경했어요.`);
     }
 
-    function renderCompareControls() {
-      if (!compareControls) return;
-      compareControls.innerHTML = comparisonProducts.map((product) => `
-        <label class="compare-choice"><img src="${product.image}" alt="" width="80" height="80"><span><strong>${product.name}</strong><small>${product.size}</small></span><input type="checkbox" data-compare="${product.id}" value="${product.id}" aria-label="${product.name} 비교 선택" ${selectedComparison.has(product.id) ? 'checked' : ''}></label>
-      `).join('');
-    }
-
-    function renderComparison() {
-      if (!compareContent) return;
-      comparisonResizeObserver.disconnect();
-      const selected = products.filter((product) => selectedComparison.has(product.id));
-      const count = document.querySelector('#compare-count');
-      const differenceToggle = document.querySelector('#compare-differences');
-      differenceToggle.disabled = selected.length < 2;
-      if (selected.length < 2) differenceToggle.checked = false;
-      const differencesOnly = differenceToggle.checked;
-      if (count) count.textContent = selected.length === 1 ? '1개 선택 · 하나 더 골라 비교해 보세요' : `${selected.length}개 선택`;
-      if (!selected.length) {
-        compareContent.innerHTML = '<div class="compare-empty"><h3>비교할 원반을 선택해 주세요</h3><p>위에서 제품을 선택하면 크기와 무게, 소재를 나란히 볼 수 있어요.</p></div>';
-        return;
-      }
-      const rows = [
-        ['시리즈', (product) => product.seriesName],
-        ['지름', (product) => product.size],
-        ['무게', (product) => product.weight],
-        ['소재', (product) => product.material],
-      ].map(([label, value]) => ({ label, values: selected.map(value), different: selected.length > 1 && new Set(selected.map(value)).size > 1 }));
-      compareContent.innerHTML = `
-        <p class="compare-scroll-hint">좌우로 넘겨 비교하세요. 항목명은 왼쪽에 고정돼요.</p>
-        <div class="compare-scroll" tabindex="0" role="region" aria-label="원반 비교 표, 작은 화면에서는 가로로 스크롤할 수 있습니다">
-          <table class="compare-table"><caption class="sr-only">선택한 Hyperflite 원반의 시리즈, 크기, 무게, 소재 비교${differencesOnly ? ', 차이가 있는 항목만 표시' : ''}</caption>
-            <thead><tr><th scope="col">비교 항목</th>${selected.map((product) => `<th scope="col"><div class="compare-product"><img src="${product.image}" alt="" width="120" height="120"><strong>${product.name}</strong></div></th>`).join('')}</tr></thead>
-            <tbody>${rows.filter((row) => !differencesOnly || row.different).map((row) => `<tr class="${row.different ? 'compare-row-different' : ''}"><th scope="row">${row.label}${row.different ? '<span class="compare-row-note">차이 있음</span>' : ''}</th>${row.values.map((value) => `<td>${value}</td>`).join('')}</tr>`).join('')}
-              <tr class="compare-action-row"><th scope="row">자세히</th>${selected.map((product) => `<td><button class="button button-secondary" type="button" data-product="${product.id}" aria-label="${product.name} 상세 보기">상세 보기</button></td>`).join('')}</tr>
-            </tbody>
-          </table>
-        </div>
-        <details class="compare-descriptions"><summary>자세한 제품 소개 <svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>${selected.map((product) => `<article><h3>${product.name}</h3><p>${product.description}</p></article>`).join('')}</div></details>
-      `;
-      comparisonResizeObserver.observe(compareContent.querySelector('.compare-scroll'));
-    }
-
     function safeUrl(value, allowLocal = false) {
       if (typeof value !== 'string' || !value.trim()) return null;
       try {
@@ -750,13 +696,6 @@
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
 
-      if (target.closest('[data-clear-comparison]')) {
-        selectedComparison.clear();
-        renderCompareControls();
-        renderComparison();
-        return;
-      }
-
       if (!target.closest('[data-mega], [data-mega-panel]')) closeMegaMenus();
 
       const megaButton = target.closest('[data-mega]');
@@ -883,11 +822,6 @@
       if (!(input instanceof HTMLInputElement)) return;
       if (input.id === 'product-quantity') input.value = String(normalizeQuantity(input.value));
       if (input.hasAttribute('data-cart-quantity')) changeCartQuantity(input.dataset.cartQuantity, input.value);
-      if (input.hasAttribute('data-compare') && getProduct(input.dataset.compare)) {
-        if (input.checked) selectedComparison.add(input.dataset.compare);
-        else selectedComparison.delete(input.dataset.compare);
-        renderComparison();
-      }
     });
 
     menuToggle?.addEventListener('click', () => {
@@ -986,16 +920,12 @@
       renderCart();
     });
 
-    document.querySelector('#compare-differences')?.addEventListener('change', renderComparison);
-
     renderShopNavigation();
     setMobileMenu(false);
     renderProducts();
     renderSearch();
     renderCart();
     updateCartCount();
-    renderCompareControls();
-    renderComparison();
     initializeClubRegions();
     renderClubs();
     renderRoute(true);
