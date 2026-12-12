@@ -1391,27 +1391,41 @@ button:disabled {
   margin-top: 24px;
   max-width: 75ch;
 }
-.section-tabs {
+.section-directory {
+  background: var(--accent-secondary-soft);
+  border-block: 1px solid var(--line);
+}
+.section-directory-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 10px;
+}
+.section-directory a {
   display: flex;
-  gap: 30px;
-  border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
+  align-items: center;
+  min-height: 60px;
+  padding: 10px clamp(16px, 2vw, 32px);
+  color: var(--brand-green);
+  font-size: clamp(18px, 1.55vw, 23px);
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
 }
-.section-tabs a {
-  font-size: 14px;
-  padding-block: 16px;
-  min-height: 52px;
-  position: relative;
+.section-directory a + a {
+  border-inline-start: 1px solid var(--line);
 }
-.section-tabs a:hover {
-  color: var(--accent-dark);
+.section-directory a:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: -2px;
 }
-.section-tabs a:hover:after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: currentColor;
+.section-directory a[aria-current] {
+  box-shadow: inset 0 -2px var(--gold-ink);
+}
+@media (hover: hover) {
+  .section-directory a:hover {
+    background: var(--paper);
+    color: var(--gold-ink);
+  }
 }
 .series-list {
   border-top: 1px solid var(--line);
@@ -1569,9 +1583,7 @@ button:disabled {
 }
 .club-hero > img {
   width: 100%;
-  aspect-ratio: 1.4;
-  object-fit: cover;
-  object-position: 53% center;
+  height: auto;
 }
 .club-directory {
   padding-top: 65px;
@@ -1685,14 +1697,6 @@ select:focus-visible {
 .club-card h3 {
   font-size: 23px;
   letter-spacing: -.025em;
-}
-.club-sample-note {
-  margin: 0 0 24px;
-  padding: 14px 18px;
-  background: var(--pale);
-  color: var(--accent-dark);
-  font-size: 13px;
-  line-height: 1.7;
 }
 .club-sample-badge {
   display: inline-block;
@@ -1909,9 +1913,6 @@ select:focus-visible {
   }
   .home-utilities {
     margin-top: 35px;
-  }
-  .club-hero > img {
-    aspect-ratio: 1;
   }
   .club-hero h1 {
     font-size: 40px;
@@ -2209,16 +2210,20 @@ select:focus-visible {
     font-size: 11px;
     padding-inline: 10px;
   }
-  .section-tabs {
-    gap: 20px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+  .section-directory-inner {
+    grid-template-columns: 1fr;
+    padding-block: 3px;
   }
-  .section-tabs a {
-    font-size: 12px;
-    white-space: nowrap;
-    padding-block: 14px;
-    min-height: 46px;
+  .section-directory a {
+    min-height: 50px;
+    padding: 10px 8px;
+  }
+  .section-directory a + a {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .section-directory a[aria-current] {
+    box-shadow: inset 3px 0 var(--gold-ink);
   }
   .series-list article {
     grid-template-columns: 1fr;
@@ -2319,9 +2324,6 @@ select:focus-visible {
     grid-template-columns: 1fr;
     padding-block: 38px 0;
     gap: 27px;
-  }
-  .club-hero > img {
-    aspect-ratio: 1.6;
   }
   .club-directory {
     padding-top: 40px;

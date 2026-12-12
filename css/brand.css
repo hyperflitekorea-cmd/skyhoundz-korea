@@ -51,10 +51,9 @@
 }
 .brand-field-photo {
   display: block;
-  width: 100%;
+  width: min(100%, 420px);
   height: auto;
-  aspect-ratio: 800 / 502;
-  object-fit: contain;
+  justify-self: center;
 }
 .brand-design {
   background: var(--blueprint-deep);
@@ -245,9 +244,6 @@
   }
   .brand-welcome .brand-intro {
     max-width: 46em;
-  }
-  .brand-field-photo {
-    max-width: 800px;
   }
   .brand-design-inner {
     padding-block: 56px;

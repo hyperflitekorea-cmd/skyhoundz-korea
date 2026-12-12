@@ -26,45 +26,130 @@
   line-height: 1.8;
   word-break: keep-all;
 }
-.competition-guide-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: 26px 32px;
-  background: var(--pale);
-}
-.competition-guide-panel h2 {
-  font-size: 24px;
-  line-height: 1.35;
-  letter-spacing: -.025em;
-}
-.competition-guide-panel p {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-.competition-guide-panel .competition-guide-credit {
-  margin-top: 4px;
-  color: var(--accent-secondary-ink);
-}
-.competition-guide-panel .button {
-  flex-shrink: 0;
-  min-height: 48px;
-}
-.competition-tabs {
-  margin-top: 24px;
-  gap: 28px;
-}
-.competition-tabs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-}
 .competition-overview {
   padding-top: 42px;
   padding-bottom: 48px;
+}
+.competition-records {
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+.records-intro {
+  padding-block: clamp(16px, 2vw, 28px);
+}
+.records-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.1;
+  object-fit: cover;
+  object-position: center 72%;
+}
+.record-categories {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 88px;
+}
+.record-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 3px solid transparent;
+  font-weight: 700;
+  color: var(--muted);
+}
+.record-categories a[aria-current] {
+  color: var(--brand-green);
+  border-color: var(--gold-ink);
+}
+.record-categories a:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+[data-record-category] {
+  margin-top: clamp(28px, 4vw, 54px);
+}
+[data-record-category] h2 {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.4;
+}
+#world-result-list {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.competition-record {
+  display: grid;
+  grid-template-columns: minmax(9em, .38fr) 1fr;
+  gap: 24px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.record-event-label {
+  color: var(--gold-ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.record-entries {
+  display: grid;
+  gap: clamp(22px, 3vw, 36px);
+}
+.record-entry-title {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.competition-record p {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 46em;
+  word-break: keep-all;
+}
+.record-photos {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.record-photos h3 {
+  font-size: clamp(20px, 2vw, 26px);
+}
+.record-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+.record-photo-grid figure {
+  margin: 0;
+}
+.record-photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 601px) and (min-height: 500px) {
+  [data-page="competition"] > .section-directory {
+    position: sticky;
+    top: calc(var(--site-nav-height) + 1px);
+    z-index: 2;
+  }
+}
+@media (max-width: 600px) {
+  .records-cover {
+    aspect-ratio: 1.5;
+  }
+  .record-categories {
+    scroll-margin-top: 8px;
+  }
+  .competition-record {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-block: 22px;
+  }
+  .record-photo-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .competition-section-heading {
   margin-bottom: 28px;
@@ -224,19 +309,6 @@
 .competition-rules-inner {
   padding-block: 48px;
 }
-.competition-rules-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 28px;
-}
-.competition-rules-heading > div {
-  max-width: 72ch;
-}
-.competition-rules-heading > a {
-  flex-shrink: 0;
-  min-height: 44px;
-}
 .competition-events {
   display: grid;
   gap: 16px;
@@ -304,13 +376,6 @@
   line-height: 1.8;
 }
 @media (max-width: 1000px) {
-  .competition-guide-panel {
-    padding: 24px;
-  }
-  .competition-guide-panel .button {
-    font-size: 14px;
-    padding-inline: 16px;
-  }
   .competition-series-grid {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -336,32 +401,6 @@
   .competition-intro br {
     display: none;
   }
-  .competition-guide-panel {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    padding: 22px 20px;
-  }
-  .competition-guide-panel h2 {
-    font-size: 22px;
-  }
-  .competition-guide-panel p {
-    font-size: 13px;
-  }
-  .competition-guide-panel .button {
-    width: 100%;
-    justify-content: space-between;
-    padding-inline: 14px;
-    font-size: 13px;
-  }
-  .competition-tabs {
-    gap: 10px 20px;
-    margin-top: 16px;
-  }
-  .competition-tabs a {
-    font-size: 13px;
-    min-height: 48px;
-  }
   .competition-overview,
   .competition-rules-inner {
     padding-block: 32px;
@@ -377,10 +416,6 @@
   }
   .competition-section-heading br {
     display: none;
-  }
-  .competition-rules-heading {
-    flex-direction: column;
-    gap: 12px;
   }
   .competition-events article {
     grid-template-columns: 1fr;

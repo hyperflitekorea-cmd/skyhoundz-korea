@@ -437,8 +437,6 @@
       const matches = clubs.filter((club) => (region === 'all' || club.region === region) && [club.name, club.region, club.description].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query));
       if (clubCount) clubCount.textContent = `${matches.length}개 클럽`;
       clubList.replaceChildren();
-      const sampleNote = document.querySelector('#club-sample-note');
-      if (sampleNote) sampleNote.hidden = !clubs.some((club) => club.isSample === true);
       if (!matches.length) {
         const empty = document.createElement('div');
         empty.className = 'club-empty';
@@ -638,7 +636,14 @@
       try { path = decodeURIComponent(hash.replace(/^#/, '')); } catch { path = ''; }
       const [name, ...segments] = path.split('/');
       if (name === 'guide' && segments[0] === 'compare') return { route: 'compare', sub: '' };
+      if (path === 'competition/guide') return { route: 'training', sub: 'free', fallbackHash: '#training/free' };
       const route = aliases[name] || name || 'home';
+      if (route === 'competition' && segments[0] === 'records') {
+        const category = segments[1];
+        if (!category && segments.length === 1) return { route, sub: 'records' };
+        if (segments.length === 2 && ['world', 'domestic'].includes(category)) return { route, sub: 'records', category };
+        return { route, sub: 'records', fallbackHash: '#competition/records' };
+      }
       const legacyNotice = route === 'clubs' && segments[0] === 'notices';
       if (route === 'notices' || legacyNotice) {
         const path = (legacyNotice ? segments.slice(1) : segments).join('/');
@@ -658,13 +663,29 @@
     }
 
     function renderRoute(initial = false) {
-      const { route, sub, fallbackHash } = parseRoute();
+      const { route, sub, category, fallbackHash } = parseRoute();
       if (fallbackHash) window.history.replaceState(window.history.state, '', fallbackHash);
       if (route === 'shop') renderProducts(sub);
       document.querySelectorAll('[data-page]').forEach((page) => { page.hidden = page.dataset.page !== route; });
       if (route === 'home') document.dispatchEvent(new Event('home:show'));
       let pageHeading;
-      if (route === 'notices') {
+      if (route === 'competition') {
+        const competitionView = sub === 'records' ? 'records' : 'overview';
+        document.querySelectorAll('[data-competition-view]').forEach((view) => {
+          view.hidden = view.dataset.competitionView !== competitionView;
+          if (!view.hidden) pageHeading = view.querySelector('h1');
+        });
+        if (competitionView === 'records') {
+          const selectedCategory = category || 'world';
+          document.querySelectorAll('[data-record-category]').forEach((panel) => {
+            panel.hidden = panel.dataset.recordCategory !== selectedCategory;
+          });
+          document.querySelectorAll('.record-categories a').forEach((link) => {
+            if (link.hash === '#competition/records/' + selectedCategory) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+        }
+      } else if (route === 'notices') {
         noticeViews.forEach((view) => {
           view.hidden = view.dataset.noticeView !== sub;
           if (!view.hidden) pageHeading = view.querySelector('h1');
@@ -680,12 +701,22 @@
         if (current) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
+      document.querySelectorAll('.section-directory a').forEach((link) => {
+        if (link.hash === '#competition/records' && route === 'competition' && sub === 'records') link.setAttribute('aria-current', 'page');
+        else if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
       closeMegaMenus();
       setMobileMenu(false);
       document.querySelectorAll('dialog[open]').forEach((dialog) => closeDialog(dialog));
       requestAnimationFrame(() => {
-        const target = sub ? document.getElementById(`${route}-${sub}`) : null;
-        if (!initial) (pageHeading || document.querySelector('#main'))?.focus({ preventScroll: true });
+        const target = category ? document.querySelector('.record-categories') : sub ? document.getElementById(`${route}-${sub}`) : null;
+        if (!initial) {
+          const sectionHeading = (route === 'competition' || route === 'training') && target?.querySelector('h2');
+          if (sectionHeading) sectionHeading.tabIndex = -1;
+          const categoryLink = category && target?.querySelector('[aria-current]');
+          (categoryLink || sectionHeading || pageHeading || document.querySelector('#main'))?.focus({ preventScroll: true });
+        }
         if (target && target.closest('[data-page]')?.dataset.page === route) {
           target.scrollIntoView({ behavior: 'instant', block: 'start' });
         } else window.scrollTo({ top: 0, behavior: 'instant' });

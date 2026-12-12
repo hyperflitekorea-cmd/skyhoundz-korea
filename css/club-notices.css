@@ -137,6 +137,12 @@
   margin: .2rem 0 0;
 }
 
+.club-application-email a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 @media (hover: hover) {
   .club-board-list a:hover {
     background: var(--accent-secondary-soft);
