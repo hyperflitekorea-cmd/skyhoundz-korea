@@ -845,17 +845,6 @@ body.menu-open {
   margin-top: 26px;
   max-width: 65ch;
 }
-.split-intro {
-  display: flex;
-  justify-content: space-between;
-  gap: 35px;
-  align-items: center;
-}
-.shop-wordmark {
-  width: 225px;
-  max-width: 25%;
-  height: auto;
-}
 .intro-mark {
   font-family: var(--display);
   font-size: 90px;
@@ -1977,12 +1966,6 @@ select:focus-visible {
     font-size: 14px;
     line-height: 1.75;
     margin-top: 20px;
-  }
-  .split-intro {
-    display: block;
-  }
-  .shop-wordmark {
-    display: none;
   }
   .intro-mark {
     display: none;

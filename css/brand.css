@@ -39,15 +39,16 @@
       /* The transparent gap between the disc and lettering is at 36%. */
       --symbol-edge: 36%;
       --logo-art: url("../assets/hyperflite-logo.png");
+      --flight-duration: 2.2s;
     }
-    [data-section-motion] .brand-welcome-copy:not([data-entered]) .brand-intro-logo {
+    [data-section-motion] .brand-intro-logo:not([data-entered]) {
       visibility: hidden;
     }
-    .brand-welcome-copy[data-entered] .brand-intro-logo img {
-      animation: brand-wordmark-reveal 1.05s cubic-bezier(.25,.7,.25,1) .38s both;
+    .brand-intro-logo[data-entered] img {
+      animation: brand-wordmark-reveal 1.2s cubic-bezier(.25,.7,.25,1) .8s both;
     }
-    .brand-welcome-copy[data-entered] .brand-intro-logo::before,
-    .brand-welcome-copy[data-entered] .brand-intro-logo::after {
+    .brand-intro-logo[data-entered]::before,
+    .brand-intro-logo[data-entered]::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -57,14 +58,17 @@
       background: var(--logo-art) left top / 100% 100% no-repeat;
       clip-path: inset(0 calc(100% - var(--symbol-edge)) 0 0);
       transform-origin: 18% 55%;
-      animation: brand-disc-flight 1.15s cubic-bezier(.18,.68,.25,1) both;
+      animation:
+        brand-disc-flight var(--flight-duration) cubic-bezier(.35,.6,.25,1) both,
+        brand-disc-rock 3.6s ease-in-out var(--flight-duration) infinite;
     }
     @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
       .brand-intro-logo::after {
         -webkit-mask: var(--logo-art) center / 100% 100% no-repeat;
         mask: var(--logo-art) center / 100% 100% no-repeat;
+        clip-path: inset(0 0 0 var(--symbol-edge));
         background: linear-gradient(110deg, transparent 42%, rgb(255 255 255 / .38) 47%, white 50%, transparent 56%) 150% 0 / 300% 100% no-repeat;
-        animation: brand-logo-reflection 4.6s ease-in-out 1.2s infinite;
+        animation: brand-logo-reflection 4.6s ease-in-out var(--flight-duration) infinite;
       }
     }
   }
@@ -74,6 +78,11 @@
   30% { opacity: 1; }
   68% { transform: translate(2%, -5%) rotate(5deg) scale(1.06); }
   100% { opacity: 1; transform: none; }
+}
+@keyframes brand-disc-rock {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-2px) rotate(-5deg); }
+  75% { transform: translateY(1px) rotate(4deg); }
 }
 @keyframes brand-wordmark-reveal {
   from { clip-path: inset(0 calc(100% - var(--symbol-edge)) 0 var(--symbol-edge)); }
