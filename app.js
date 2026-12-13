@@ -682,8 +682,8 @@
         const competitionView = sub === 'records' ? 'records' : 'overview';
         document.querySelectorAll('[data-competition-view]').forEach((view) => {
           view.hidden = view.dataset.competitionView !== competitionView;
-          if (!view.hidden) pageHeading = view.querySelector('h1');
         });
+        pageHeading = document.querySelector('[data-competition-view]:not([hidden]) h1');
         if (competitionView === 'records') {
           const selectedCategory = category || 'world';
           document.querySelectorAll('[data-record-category]').forEach((panel) => {

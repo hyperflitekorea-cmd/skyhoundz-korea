@@ -28,9 +28,9 @@
   <link rel="stylesheet" href="css/theme.css?v=0c1edc953e93">
   <link rel="stylesheet" href="css/styles.css?v=4e5eab1f3a82">
   <link rel="stylesheet" href="css/pages.css?v=5da05df5f06d">
-  <link rel="stylesheet" href="css/tool-pages.css?v=9ae33a349184">
+  <link rel="stylesheet" href="css/tool-pages.css?v=904c926a46c5">
   <link rel="stylesheet" href="css/guide.css?v=200100298ab3">
-  <link rel="stylesheet" href="css/competition.css?v=224e4f2311a6">
+  <link rel="stylesheet" href="css/competition.css?v=7a3528b9bbca">
   <link rel="stylesheet" href="css/brand.css?v=78dfb9ae5a6f">
   <link rel="stylesheet" href="css/brand-profile.css?v=829aec635435">
   <link rel="stylesheet" href="css/home.css?v=11b103635618">
@@ -48,7 +48,7 @@
   <script src="guide-images.js?v=20261130-brand" defer></script>
   <script src="shop-images.js?v=20261119-bright2" defer></script>
   <script src="guide.js?v=20261208-gold" defer></script>
-  <script src="app.js?v=323ddbba3afb" defer></script>
+  <script src="app.js?v=c967d0903b8c" defer></script>
   <script src="compare.js?v=18a40e14c415" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
   <script src="review-photo-dots.js?v=691f4bab7d67" defer></script>
@@ -431,6 +431,10 @@
     </section>
 
     <section data-page="competition" hidden aria-label="Skyhoundz 대회">
+      <header class="container tool-intro" data-competition-view="overview">
+        <h1 id="competition-title" tabindex="-1">Skyhoundz 대회 안내</h1>
+        <p>피터 블룸과 제프 페리가 1996년 시작한 디스크독 대회 시리즈입니다.</p>
+      </header>
       <nav class="section-directory" aria-label="대회 하위 메뉴">
         <div class="container section-directory-inner">
           <a href="#competition/series">시리즈·종목 구성</a>
@@ -439,10 +443,6 @@
         </div>
       </nav>
       <div data-competition-view="overview">
-        <header class="container competition-intro">
-          <h1 id="competition-title" tabindex="-1">Skyhoundz 대회 안내</h1>
-          <p>피터 블룸과 제프 페리가 1996년 시작한 디스크독 대회 시리즈입니다.</p>
-        </header>
         <section class="container competition-overview" id="competition-series" aria-labelledby="competition-series-title">
           <div class="competition-section-heading"><h2 id="competition-series-title">세 가지 시리즈, 이렇게 나뉩니다.</h2><p><strong>시리즈</strong>는 대회의 종류, <strong>종목</strong>은 겨루는 경기 방식입니다. <br><span class="competition-hover-help">종목에 마우스를 올리면 설명이 펼쳐지고, 클릭하면 열린 상태를 유지합니다.</span><span class="competition-touch-help">종목을 터치하면 간단한 경기 설명이 펼쳐집니다. 다시 터치하면 닫힙니다.</span></p></div>
           <div class="competition-series-grid">
@@ -529,7 +529,10 @@
     </section>
 
     <section data-page="training" hidden aria-labelledby="training-title">
-      <header class="page-intro container"><h1 id="training-title">디스크독 교육 자료</h1></header>
+      <header class="container tool-intro">
+        <h1 id="training-title">디스크독 교육 자료</h1>
+        <p>Disc Dogs Rock! 한국어판에서 원반 선택과 던지기, 캐치 훈련을 살펴보세요.</p>
+      </header>
       <nav class="section-directory" aria-label="교육 자료 목차">
         <div class="container section-directory-inner">
           <a href="#training/free">무료 교육 자료</a>

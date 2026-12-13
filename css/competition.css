@@ -9,23 +9,6 @@
   border-left: 0;
   padding-left: 0;
 }
-.competition-intro {
-  padding-top: 48px;
-  padding-bottom: 28px;
-}
-.competition-intro h1 {
-  font-size: clamp(32px, 3.2vw, 46px);
-  line-height: 1.2;
-  letter-spacing: -.035em;
-}
-.competition-intro > p {
-  margin-top: 18px;
-  max-width: 75ch;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
-  word-break: keep-all;
-}
 .competition-overview {
   padding-top: 42px;
   padding-bottom: 48px;
@@ -390,17 +373,6 @@
   }
 }
 @media (max-width: 600px) {
-  .competition-intro {
-    padding-top: 30px;
-    padding-bottom: 24px;
-  }
-  .competition-intro > p {
-    font-size: 15px;
-    margin-top: 14px;
-  }
-  .competition-intro br {
-    display: none;
-  }
   .competition-overview,
   .competition-rules-inner {
     padding-block: 32px;
