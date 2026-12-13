@@ -75,7 +75,6 @@
       formulation: item.id,
       requestOnly: stockRequestProductIds.has(`${series.id}-${item.id}`),
       keywords: `${existing?.keywords || ''} ${series.label} ${spec.materialKo}`,
-      source: item.source,
     };
   })).concat(window.GOODS_PRODUCTS || []);
   window.PRODUCTS = products;

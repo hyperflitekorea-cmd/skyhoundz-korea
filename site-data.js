@@ -30,7 +30,7 @@ window.SHOP_MENU = [
   name: formulations.length ? `${series.label} 원반` : series.label,
   items: formulations.map((label) => {
     const id = label.toLowerCase().replaceAll(' ', '-');
-    return { id, label, name: `${series.label} ${label} 원반`, source: `https://hyperflite.com/${series.id}-${id}-disc/` };
+    return { id, label, name: `${series.label} ${label} 원반` };
   }),
 }));
 
