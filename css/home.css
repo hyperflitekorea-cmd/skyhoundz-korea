@@ -91,34 +91,6 @@ html:has([data-page="home"]:not([hidden])) {
   min-height: 54px;
   padding-inline: 26px;
 }
-@media (prefers-reduced-motion:no-preference) {
-  .home-hero h1 {
-    animation: home-title-arrive 2.5s cubic-bezier(.32,.46,.24,1) backwards;
-  }
-  .home-hero-copy p {
-    animation: home-intro-arrive 1.35s cubic-bezier(.14,.91,.24,1) backwards;
-  }
-}
-/* Let the descending copy clear the title's path on smaller screens. */
-@media (max-width:1100px) and (prefers-reduced-motion:no-preference) {
-  .home-hero h1 { animation-delay: .62s; }
-}
-@keyframes home-title-arrive {
-  from {
-    transform: translateX(100vw);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-@keyframes home-intro-arrive {
-  from {
-    transform: translateY(calc(0px - max(380px, 70svh) - 100%));
-  }
-  to {
-    transform: translateY(0);
-  }
-}
 .home-distributor {
   flex: 1 0 auto;
   display: grid;

@@ -56,39 +56,3 @@
   .home-featured .section-heading { margin-bottom: clamp(14px, 2.6svh, 26px); }
   .home-featured .section-heading p { margin-top: 4px; }
 }
-
-/* Hover stays on the disc image; the entrance moves the surrounding product button. */
-@media (prefers-reduced-motion: no-preference) {
-  .home-disc-grid[data-home-enter] .home-disc {
-    animation: home-disc-arrive 550ms cubic-bezier(.2,.72,.22,1) backwards;
-  }
-  .home-disc-grid[data-home-enter] .home-disc:nth-child(2) { animation-delay: 55ms; }
-  .home-disc-grid[data-home-enter] .home-disc:nth-child(3) { animation-delay: 110ms; }
-  .home-disc-grid[data-home-enter] .home-disc:nth-child(4) { animation-delay: 165ms; }
-  .home-disc-grid[data-home-enter] .home-disc:nth-child(5) { animation-delay: 220ms; }
-  .home-guide-copy[data-home-enter] h2 {
-    animation: home-guide-title-arrive 760ms cubic-bezier(.16,.8,.21,1) backwards;
-  }
-  .home-guide-copy[data-home-enter] p {
-    animation: home-guide-body-arrive 610ms 110ms ease-out backwards;
-  }
-  .home-club-content[data-home-enter] h2 {
-    animation: home-club-title-arrive 850ms cubic-bezier(.16,.8,.21,1) backwards;
-  }
-}
-@keyframes home-disc-arrive {
-  from { opacity: .15; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes home-guide-title-arrive {
-  from { opacity: .12; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes home-guide-body-arrive {
-  from { opacity: .12; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes home-club-title-arrive {
-  from { opacity: .14; transform: translateX(-44px); }
-  to { opacity: 1; transform: translateX(0); }
-}

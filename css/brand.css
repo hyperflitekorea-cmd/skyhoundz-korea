@@ -1,10 +1,10 @@
 /* Hyperflite brand: comfort, product engineering, and shared sporting roots. */
-[data-page="brand"] h1,
-[data-page="brand"] h2,
-[data-page="brand"] h3 {
+[data-page="brand"] :is(h1, h2, h3),
+.brand-design :is(h2, h3) {
   letter-spacing: -.03em;
 }
-[data-page="brand"] p {
+[data-page="brand"] p,
+.brand-design p {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -49,11 +49,24 @@
   font-size: 16px;
   line-height: 1.9;
 }
+.brand-field-frame {
+  width: min(100%, 420px);
+  justify-self: center;
+  overflow: hidden;
+}
 .brand-field-photo {
   display: block;
-  width: min(100%, 420px);
+  width: 100%;
   height: auto;
-  justify-self: center;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand-field-photo {
+    transform-origin: 50% 40%;
+    transition: scale .65s cubic-bezier(.2,.7,.25,1);
+  }
+  .brand-field-frame:hover .brand-field-photo {
+    scale: 1.045;
+  }
 }
 .brand-design {
   background: var(--blueprint-deep);
@@ -195,11 +208,6 @@
   margin-top: 18px;
   font-size: 16px;
   line-height: 1.9;
-}
-.brand-roles p a {
-  color: var(--accent-dark);
-  text-decoration: underline;
-  text-underline-offset: .18em;
 }
 .brand-roles .brand-disc-rule {
   padding: 20px;
@@ -378,4 +386,33 @@
   .brand-posters a:hover {
     transform: none;
   }
+}
+
+.brand-official-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.brand-official-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--brand-green);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.brand-official-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.brand-official-links svg {
+  width: 16px;
+  height: 16px;
 }

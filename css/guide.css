@@ -124,6 +124,9 @@
 }
 .guide-section {
   padding-block: 56px;
+}
+.guide-section,
+#guide-design {
   scroll-margin-top: 112px;
 }
 .guide-section + .guide-section {
@@ -415,22 +418,6 @@
   font-size: 12px;
   margin-top: 12px;
 }
-.guide-technology {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 48px;
-  margin-top: 28px;
-}
-.guide-technology h3 {
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-.guide-technology p {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.8;
-  max-width: 65ch;
-}
 .guide-spec-filters {
   display: grid;
   grid-template-columns: 220px minmax(0,1fr) auto;
@@ -569,6 +556,9 @@
   }
   .guide-section {
     padding-block: 36px;
+  }
+  .guide-section,
+  #guide-design {
     scroll-margin-top: 90px;
   }
   .guide-section h2 {
@@ -587,8 +577,7 @@
   .guide-size-model {
     padding: 14px;
   }
-  .guide-material-groups,
-  .guide-technology {
+  .guide-material-groups {
     grid-template-columns: 1fr;
     gap: 32px;
   }

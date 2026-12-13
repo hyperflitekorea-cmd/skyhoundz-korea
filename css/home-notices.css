@@ -32,6 +32,27 @@
   position: relative;
   container-type: inline-size;
 }
+.club-notice-poster {
+  aspect-ratio: 3 / 5;
+  background: var(--brand-green);
+}
+.club-notice-poster img {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 75.2%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px 6px 0 0;
+}
+.club-notice-requirements {
+  position: absolute;
+  inset: 75.2% 5.33% 9%;
+  align-content: center;
+  color: var(--paper);
+  font-size: min(5cqi, 15px);
+  font-weight: 650;
+  line-height: 1.32;
+}
 .home-notice-action {
   position: absolute;
   inset: auto 0 0;

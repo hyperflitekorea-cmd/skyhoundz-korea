@@ -95,6 +95,8 @@
       notices: '공지사항/이벤트 · Hyperflite Korea',
     };
     const aliases = { discs: 'shop', story: 'brand', learn: 'training' };
+    const designContent = document.querySelector('.brand-design-inner');
+    const designHeading = document.getElementById('brand-design-title');
     const cartStorageKey = 'skyhoundz-korea-cart-v1';
     const requestStorageKey = 'skyhoundz-korea-stock-request-preview-v1';
     const productGrid = document.querySelector('#product-grid');
@@ -665,6 +667,13 @@
     function renderRoute(initial = false) {
       const { route, sub, category, fallbackHash } = parseRoute();
       if (fallbackHash) window.history.replaceState(window.history.state, '', fallbackHash);
+      if (route === 'brand' || route === 'guide') {
+        const destination = document.getElementById(`${route}-design`);
+        if (designContent.parentElement !== destination) {
+          designHeading.id = destination.getAttribute('aria-labelledby');
+          destination.append(designContent);
+        }
+      }
       if (route === 'shop') renderProducts(sub);
       document.querySelectorAll('[data-page]').forEach((page) => { page.hidden = page.dataset.page !== route; });
       if (route === 'home') document.dispatchEvent(new Event('home:show'));

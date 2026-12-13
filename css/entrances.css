@@ -13,6 +13,42 @@
     opacity: 1;
     animation: none;
   }
+  .home-hero-copy h1 {
+    --arrival-x: 100vw;
+    --arrival-y: 0px;
+    --arrival-duration: 2.5s;
+    --arrival-delay: 1.3s;
+    --arrival-ease: cubic-bezier(.18,.68,.23,1);
+  }
+  .home-hero-copy p {
+    --arrival-y: calc(0px - max(380px, 70svh) - 100%);
+    --arrival-duration: 1.8s;
+    --arrival-delay: 1.45s;
+    --arrival-ease: cubic-bezier(.16,.8,.24,1);
+  }
+  .review-viewport, .field-contours {
+    --arrival-frames: section-fade;
+    --arrival-duration: .8s;
+  }
+  .home-disc { --arrival-duration: .85s; }
+  .home-disc:nth-child(2) { --arrival-delay: 1.06s; }
+  .home-disc:nth-child(3) { --arrival-delay: 1.12s; }
+  .home-disc:nth-child(4) { --arrival-delay: 1.18s; }
+  .home-disc:nth-child(5) { --arrival-delay: 1.24s; }
+  .home-guide-copy h2 {
+    --arrival-x: clamp(36px, 5vw, 74px);
+    --arrival-y: 0px;
+    --arrival-duration: 2.1s;
+    --arrival-ease: cubic-bezier(.27,.48,.2,1);
+  }
+  .home-guide-copy p { --arrival-duration: 1.7s; --arrival-delay: 1.15s; }
+  .home-club-content h2 { --arrival-x: -42px; --arrival-y: 0px; --arrival-duration: 1.4s; }
+
+  .brand-welcome h1 { --arrival-y: 26px; --arrival-delay: .65s; --arrival-duration: 1.4s; }
+  .brand-value { --arrival-delay: .9s; }
+  .brand-intro { --arrival-delay: 1.12s; }
+  .brand-field-photo { --arrival-frames: field-photo-arrival; --arrival-duration: 1.6s; }
+
   .club-hero h1 {
     --arrival-x: -.24em;
     --arrival-y: 0px;
@@ -68,4 +104,33 @@
 @keyframes section-arrival {
   from { opacity: 0; transform: translate(var(--arrival-x, 0px), var(--arrival-y, 16px)); }
   to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes section-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes field-photo-arrival {
+  from { opacity: 0; transform: scale(1.055); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* A narrow reflection crosses the lettering against the blueprint background. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .brand-design-heading[data-entered] h2 {
+      --sheen-width: 5.5em;
+      width: fit-content;
+      color: transparent;
+      background-image: linear-gradient(106deg, #abc7dc 28%, #def3ff 43%, #fff 50%, #b7e4ff 56%, #abc7dc 72%);
+      background-size: var(--sheen-width) 100%;
+      background-repeat: repeat-x;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: blueprint-reflection 2.4s linear infinite;
+    }
+  }
+}
+@keyframes blueprint-reflection {
+  from { background-position: 0 50%; }
+  to { background-position: var(--sheen-width) 50%; }
 }

@@ -8,11 +8,17 @@
 
 .footer-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 24px 40px;
   padding-bottom: 40px;
+}
+
+.footer-identity {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
 }
 
 .footer-brand img {
@@ -41,14 +47,38 @@
   border-top: 1px solid var(--line);
 }
 
-.footer-instagram {
+.footer-official-links {
+  display: grid;
+  justify-items: start;
+  align-self: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.footer-official-links a {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.footer-official-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.footer-contact-icons {
+  display: flex;
+  gap: 4px;
+}
+
+.footer-contact-icons a {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
 }
 
-.footer-instagram svg {
+.footer-contact-icons svg {
   width: 36px;
   height: 36px;
 }
@@ -81,11 +111,6 @@
   overflow-wrap: anywhere;
 }
 
-.footer-seller a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-
 @media (max-width: 600px) {
   .site-footer {
     padding-top: 35px;
@@ -104,8 +129,11 @@
   }
 
   .footer-details {
-    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 20px 28px;
   }
 
+  .footer-official-links {
+    justify-self: start;
+  }
 }
