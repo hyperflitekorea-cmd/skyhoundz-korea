@@ -1,0 +1,32 @@
+/* Shared header for information pages. The description is optional. */
+.page-heading {
+  --page-title-size: 42px;
+  --page-description-size: 16px;
+  --page-description-gap: 14px;
+  padding-block: 48px 32px;
+}
+
+.page-heading > h1 {
+  margin: 0;
+  font-size: var(--page-title-size);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.page-heading > p {
+  max-width: 65ch;
+  margin: var(--page-description-gap) 0 0;
+  color: var(--muted);
+  font-size: var(--page-description-size);
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .page-heading {
+    --page-title-size: 32px;
+    --page-description-size: 14px;
+    --page-description-gap: 12px;
+    padding-block: 30px 24px;
+  }
+}

@@ -22,10 +22,10 @@
 .guide-subnav a:hover {
   color: var(--accent-dark);
 }
-.disc-guide .tool-intro {
+.disc-guide .page-heading {
   padding-bottom: 0;
 }
-.disc-tools .guide-subnav + .tool-intro {
+.disc-tools .guide-subnav + .page-heading {
   padding-top: 32px;
 }
 .guide-opening {

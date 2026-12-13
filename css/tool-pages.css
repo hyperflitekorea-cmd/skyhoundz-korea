@@ -1,20 +1,4 @@
 /* Selection tools keep the established Field / Studio identity. */
-.tool-intro {
-  padding-block: 48px 32px;
-}
-.tool-intro h1 {
-  font-size: 42px;
-  line-height: 1.2;
-  letter-spacing: -.035em;
-  font-weight: 750;
-}
-.tool-intro p {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 65ch;
-}
 .tool-reset {
   border: 0;
   background: transparent;
@@ -422,16 +406,6 @@
   }
 }
 @media (max-width:600px) {
-  .tool-intro {
-    padding-block: 30px 24px;
-  }
-  .tool-intro h1 {
-    font-size: 32px;
-  }
-  .tool-intro p {
-    font-size: 14px;
-    margin-top: 12px;
-  }
   .finder-preferences legend,
   .finder-preview > h2 {
     font-size: 16px;
