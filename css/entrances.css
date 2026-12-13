@@ -1,0 +1,71 @@
+/* Observe the still container; animate the content inside it. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-section-motion] [data-entrance]:not([data-entered]) [data-arrive] {
+    opacity: 0;
+  }
+  [data-section-motion] [data-entrance][data-entered] [data-arrive] {
+    animation: var(--arrival-frames, section-arrival) var(--arrival-duration, 1.1s)
+      var(--arrival-ease, cubic-bezier(.22,.67,.23,1)) var(--arrival-delay, 1s) backwards;
+  }
+  /* Keyboard users can act immediately, including during the initial delay. */
+  [data-section-motion] [data-entrance] [data-arrive]:is(button, a, [tabindex="0"]):focus-visible,
+  [data-section-motion] [data-entrance] [data-arrive]:has(:focus-visible) {
+    opacity: 1;
+    animation: none;
+  }
+  .club-hero h1 {
+    --arrival-x: -.24em;
+    --arrival-y: 0px;
+    --arrival-delay: .12s;
+    --arrival-duration: .8s;
+  }
+  .club-hero p {
+    --arrival-y: .65em;
+    --arrival-delay: .32s;
+    --arrival-duration: .72s;
+  }
+  .club-hero-photo {
+    --arrival-frames: club-photo-reveal;
+    --arrival-delay: .06s;
+    --arrival-duration: 1.05s;
+    --arrival-ease: var(--ease);
+  }
+}
+
+@keyframes club-photo-reveal {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  32% { clip-path: polygon(0 0, 55% 0, 40% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .club-hero-photo img { transition: transform .65s var(--ease); }
+  .club-hero-photo:hover img { transform: scale(1.025); }
+}
+
+@media (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .club-title-foil {
+      color: transparent;
+      background-image: linear-gradient(108deg, transparent 44%, #fff9dc 50%, transparent 56%), var(--gold-foil);
+      background-size: 260% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      background-position: 100% 0, center;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .club-hero[data-entered] .club-title-foil {
+        animation: club-title-glint 3.4s ease-in-out .5s infinite;
+      }
+    }
+  }
+}
+@keyframes club-title-glint {
+  0% { background-position: 100% 0, center; }
+  54%, 100% { background-position: 0% 0, center; }
+}
+
+@keyframes section-arrival {
+  from { opacity: 0; transform: translate(var(--arrival-x, 0px), var(--arrival-y, 16px)); }
+  to { opacity: 1; transform: translate(0, 0); }
+}

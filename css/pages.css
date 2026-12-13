@@ -832,15 +832,13 @@ body.menu-open {
   padding-top: 72px;
   padding-bottom: 48px;
 }
-.page-intro h1,
-.club-hero h1 {
+.page-intro h1 {
   font-size: clamp(42px,4.3vw,64px);
   line-height: 1.14;
   letter-spacing: -.04em;
   font-weight: 750;
 }
-.page-intro p,
-.club-hero p {
+.page-intro p {
   font-size: 16px;
   line-height: 1.8;
   color: var(--muted);
@@ -1576,12 +1574,36 @@ button:disabled {
 }
 .club-hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  padding-block: 60px 20px;
-  align-items: center;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  margin-top: clamp(1rem, 3vw, 3rem);
+  background: var(--brand-green);
 }
-.club-hero > img {
+.club-hero-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 3.8vw, 4rem);
+}
+.club-hero h1 {
+  font: 800 clamp(4rem, 7.2vw, 7rem)/.91 var(--display);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.club-title-foil {
+  display: inline-block;
+}
+.club-title-foil > span {
+  display: block;
+}
+.club-hero p {
+  margin-top: clamp(1rem, 2vw, 1.6rem);
+  line-height: 1.55;
+  color: var(--inverse-muted);
+}
+.club-hero-photo {
+  overflow: hidden;
+  align-self: center;
+}
+.club-hero-photo img {
   width: 100%;
   height: auto;
 }
@@ -1823,8 +1845,7 @@ select:focus-visible {
   .community-split h2 {
     font-size: 34px;
   }
-  .page-intro h1,
-  .club-hero h1 {
+  .page-intro h1 {
     font-size: 48px;
   }
   .series-list article {
@@ -1842,9 +1863,6 @@ select:focus-visible {
   }
   .guide-visual strong {
     font-size: 66px;
-  }
-  .club-hero {
-    gap: 40px;
   }
   .brand-identities {
     gap: 40px;
@@ -1914,12 +1932,6 @@ select:focus-visible {
   .home-utilities {
     margin-top: 35px;
   }
-  .club-hero h1 {
-    font-size: 40px;
-  }
-  .club-hero p {
-    font-size: 14px;
-  }
   .resource-list {
     gap: 35px;
   }
@@ -1957,13 +1969,11 @@ select:focus-visible {
   .page-intro {
     padding-block: 38px 29px;
   }
-  .page-intro h1,
-  .club-hero h1 {
+  .page-intro h1 {
     font-size: 39px;
     line-height: 1.17;
   }
-  .page-intro p,
-  .club-hero p {
+  .page-intro p {
     font-size: 14px;
     line-height: 1.75;
     margin-top: 20px;
@@ -2322,8 +2332,18 @@ select:focus-visible {
   }
   .club-hero {
     grid-template-columns: 1fr;
-    padding-block: 38px 0;
-    gap: 27px;
+  }
+  .club-hero-copy {
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+  .club-hero h1 {
+    font-size: clamp(2.85rem, 10.8vw, 5rem);
+  }
+  .club-title-foil > span {
+    display: inline;
+  }
+  .club-hero p {
+    margin-top: .8rem;
   }
   .club-directory {
     padding-top: 40px;

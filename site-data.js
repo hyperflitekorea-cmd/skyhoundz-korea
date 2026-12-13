@@ -34,7 +34,7 @@ window.SHOP_MENU = [
 
 // User-confirmed names; photos, specifications and prices are not supplied yet.
 window.GOODS_PRODUCTS = [
-  { id: 'goods-tshirt-2026', name: 'Skyhoundz Korea 2026 티셔츠', material: '티셔츠', keywords: '굿즈 티셔츠 티 T-shirt tshirt 2026 스카이하운즈 코리아' },
+  { id: 'goods-tshirt-2026', name: 'Skyhoundz Korea 2027 티셔츠', material: '티셔츠', keywords: '굿즈 티셔츠 티 T-shirt tshirt 스카이하운즈 코리아' },
   { id: 'goods-keyring', name: 'Skyhoundz Korea 키링', material: '키링', keywords: '굿즈 키링 열쇠고리 keyring keychain 스카이하운즈 코리아' },
 ].map((product) => ({
   ...product,
