@@ -367,7 +367,7 @@
 }
 .desktop-nav > a,
 .nav-group > a {
-  font-size: 13px;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -1766,10 +1766,6 @@ select:focus-visible {
   }
   .desktop-nav {
     gap: 15px;
-  }
-  .desktop-nav > a,
-  .nav-group > a {
-    font-size: 12px;
   }
   .nav-expand {
     min-width: 22px;

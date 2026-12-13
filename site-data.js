@@ -1,13 +1,14 @@
 // User-requested preview data. Replace these samples with verified clubs before launch.
-// Schema: { id, name, region, description, url, logo?, image?, isSample? }
+// Schema: { id, name, regionGroup, city, description, url, logo?, image?, isSample? }
+// Choose one of the six directory regions and enter the city as it should appear on the card.
 // Set logo to a local image path (e.g. assets/clubs/team-a.png) or an official HTTPS URL. Empty logos show a placeholder. Samples have no real team logos or channels.
 window.CLUBS = [
-  { id: 'sample-a', name: '팀 A', region: '서울', url: '', logo: '', isSample: true },
-  { id: 'sample-b', name: '팀 B', region: '경기', url: '', logo: '', isSample: true },
-  { id: 'sample-c', name: '팀 C', region: '인천', url: '', logo: '', isSample: true },
-  { id: 'sample-d', name: '팀 D', region: '부산', url: '', logo: '', isSample: true },
-  { id: 'sample-e', name: '팀 E', region: '대구', url: '', logo: '', isSample: true },
-  { id: 'sample-f', name: '팀 F', region: '대전', url: '', logo: '', isSample: true }
+  { id: 'sample-a', name: '팀 A', regionGroup: '서울', city: '서울특별시', url: '', logo: '', isSample: true },
+  { id: 'sample-b', name: '팀 B', regionGroup: '경기', city: '고양시', url: '', logo: '', isSample: true },
+  { id: 'sample-c', name: '팀 C', regionGroup: '경기', city: '인천광역시', url: '', logo: '', isSample: true },
+  { id: 'sample-d', name: '팀 D', regionGroup: '경상', city: '부산광역시', url: '', logo: '', isSample: true },
+  { id: 'sample-e', name: '팀 E', regionGroup: '경상', city: '대구광역시', url: '', logo: '', isSample: true },
+  { id: 'sample-f', name: '팀 F', regionGroup: '충청', city: '대전광역시', url: '', logo: '', isSample: true }
 ];
 
 // SHOP groups disc models by formulation. Goods and Custom are direct links.

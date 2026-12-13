@@ -115,13 +115,34 @@
     const cartDialog = document.querySelector('#cart-dialog');
     const cartContent = document.querySelector('#cart-content');
     const clubRegion = document.querySelector('#club-region');
+    const clubLocality = document.querySelector('#club-locality');
     const clubSearch = document.querySelector('#club-search');
     const clubList = document.querySelector('#club-list');
     const clubCount = document.querySelector('#club-count');
+    const clubRegionGroups = {
+      서울: /^서울/,
+      경기: /^(경기|인천)/,
+      충청: /^(충청|충북|충남|대전|세종)/,
+      전라: /^(전라|전북|전남|광주)/,
+      경상: /^(경상|경북|경남|부산|대구|울산)/,
+      제주: /^제주/,
+    };
     const noticeViews = Array.from(document.querySelectorAll('[data-notice-view]'));
-    const clubs = Array.isArray(window.CLUBS)
-      ? window.CLUBS.filter((club) => club && typeof club.id === 'string' && typeof club.name === 'string' && club.name.trim())
-      : [];
+    // Older club entries stored the full activity area in a single region string.
+    const metroCityNames = new Map([
+      ['서울', '서울특별시'], ['인천', '인천광역시'], ['부산', '부산광역시'], ['대구', '대구광역시'],
+      ['대전', '대전광역시'], ['광주', '광주광역시'], ['울산', '울산광역시'], ['세종', '세종특별자치시'],
+    ]);
+    const clubs = (Array.isArray(window.CLUBS) ? window.CLUBS : [])
+      .filter((club) => club && typeof club.id === 'string' && typeof club.name === 'string' && club.name.trim())
+      .map((club) => {
+        const region = typeof club.region === 'string' ? club.region.trim() : '';
+        const places = region.split(/\s+/);
+        const listedCity = typeof club.city === 'string' ? club.city.trim() : '';
+        const city = listedCity || places.find((place) => place.endsWith('시')) || metroCityNames.get(places[0]) || '';
+        const regionGroup = club.regionGroup || Object.keys(clubRegionGroups).find((name) => clubRegionGroups[name].test(region || city));
+        return { ...club, city, regionGroup };
+      });
     let cart = readCart();
     let stockRequests = readStockRequests();
 
@@ -437,15 +458,30 @@
 
     function initializeClubRegions() {
       if (!clubRegion) return;
-      const regions = Array.from(new Set(clubs.map((club) => typeof club.region === 'string' ? club.region.trim() : '').filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ko'));
+      const regions = Object.keys(clubRegionGroups);
       clubRegion.replaceChildren(new Option('전체 지역', 'all'), ...regions.map((region) => new Option(region, region)));
+      updateClubLocalities();
+    }
+
+    function updateClubLocalities() {
+      if (!clubLocality) return;
+      const places = clubs
+        .filter((club) => club.regionGroup === clubRegion.value && club.city)
+        .map((club) => club.city);
+      const options = [...new Set(places)].sort((a, b) => a.localeCompare(b, 'ko'));
+      clubLocality.replaceChildren(new Option('전체 도시', 'all'), ...options.map((place) => new Option(place, place)));
+      clubLocality.parentElement.hidden = !options.length;
     }
 
     function renderClubs() {
       if (!clubList) return;
       const region = clubRegion?.value || 'all';
       const query = (clubSearch?.value || '').trim().toLocaleLowerCase('ko-KR');
-      const matches = clubs.filter((club) => (region === 'all' || club.region === region) && [club.name, club.region, club.description].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query));
+      const matches = clubs.filter((club) => {
+        if (region !== 'all' && club.regionGroup !== region) return false;
+        if (clubLocality && clubLocality.value !== 'all' && club.city !== clubLocality.value) return false;
+        return [club.name, club.city, club.regionGroup, club.description].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query);
+      });
       if (clubCount) clubCount.textContent = `${matches.length}개 클럽`;
       clubList.replaceChildren();
       if (!matches.length) {
@@ -513,10 +549,10 @@
           name.append(badge);
         }
         body.append(name);
-        if (typeof club.region === 'string' && club.region.trim()) {
+        if (club.city) {
           const location = document.createElement('p');
           location.className = 'club-region';
-          location.textContent = club.region;
+          location.textContent = club.city;
           body.append(location);
         }
         if (typeof club.description === 'string' && club.description.trim()) {
@@ -826,6 +862,7 @@
 
       if (target.closest('[data-reset-clubs]')) {
         if (clubRegion) clubRegion.value = 'all';
+        updateClubLocalities();
         if (clubSearch) clubSearch.value = '';
         renderClubs();
         clubSearch?.focus();
@@ -855,7 +892,11 @@
 
     searchInput?.addEventListener('input', renderSearch);
     searchInput?.closest('form')?.addEventListener('submit', (event) => event.preventDefault());
-    clubRegion?.addEventListener('change', renderClubs);
+    clubRegion?.addEventListener('change', () => {
+      updateClubLocalities();
+      renderClubs();
+    });
+    clubLocality?.addEventListener('change', renderClubs);
     clubSearch?.addEventListener('input', renderClubs);
     clubSearch?.closest('form')?.addEventListener('submit', (event) => event.preventDefault());
 

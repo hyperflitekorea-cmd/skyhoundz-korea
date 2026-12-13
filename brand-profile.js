@@ -1,4 +1,9 @@
 (() => {
+  for (const photo of document.querySelectorAll('.brand-founder img')) {
+    photo.addEventListener('error', () => { photo.hidden = true; }, { once: true });
+    if (photo.complete && !photo.naturalWidth) photo.hidden = true;
+  }
+
   window.mountBrandDiscProfile = (figure) => {
     const root = document.querySelector('[data-disc-profile]');
     if (!root) return;

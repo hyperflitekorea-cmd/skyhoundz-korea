@@ -2,6 +2,15 @@
   box-shadow: inset 0 1px rgb(255 246 206 / 70%), inset 0 -1px rgb(103 71 22 / 45%);
 }
 
+@media (max-width: 700px) {
+  .club-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .club-filters select { width: 100%; }
+  .club-filters > div:not([hidden]):has(#club-locality) + .club-search { grid-column: 1 / -1; }
+}
+
 .club-board {
   max-width: 56rem;
   min-height: 54vh;
