@@ -6,7 +6,7 @@
   background: var(--accent-secondary);
   color: var(--accent-secondary-ink);
 }
-/* SHOP > Hyperflite series > formulations; Goods is a single sibling link. */
+/* SHOP > Hyperflite series > formulations, followed by direct category links. */
 #mega-shop {
   max-height: calc(100dvh - 92px);
   overflow-y: auto;
@@ -64,7 +64,7 @@
   min-height: 40px;
   padding: 8px 0;
 }
-.shop-goods {
+.shop-category-link {
   grid-column: 1/-1;
   display: flex;
   align-items: center;
@@ -74,8 +74,8 @@
   font-size: 16px;
   font-weight: 650;
 }
-.shop-goods:hover,
-.shop-goods[aria-current=page] {
+.shop-category-link:hover,
+.shop-category-link[aria-current=page] {
   color: var(--accent-dark);
 }
 .shop-mobile-group {

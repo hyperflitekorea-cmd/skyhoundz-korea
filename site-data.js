@@ -10,7 +10,7 @@ window.CLUBS = [
   { id: 'sample-f', name: '팀 F', region: '대전', url: '', logo: '', isSample: true }
 ];
 
-// User-approved hierarchy: SHOP > Hyperflite series > formulation, plus Goods.
+// SHOP groups disc models by formulation. Goods and Custom are direct links.
 // Formulations verified in https://hyperflite.com/ Discs menu on 2026-11-01.
 // Korean SHOP selection updated 2026-11-21: no Macro; Nano Competition Standard only.
 // The full manufacturer lineup remains in DISC_OVERVIEW_SPECS for the guide.
@@ -23,9 +23,10 @@ window.SHOP_MENU = [
   { id: 'pup', label: 'Pup', detail: '7″', formulations: ['Competition Standard', 'FrostBite', 'HyperFlex', 'Jawz', 'SofFlite', 'X-Comp'] },
   { id: 'nano', label: 'Nano', detail: '4″', formulations: ['Competition Standard'] },
   { id: 'goods', label: '굿즈', formulations: [] },
+  { id: 'custom', label: '커스텀', formulations: [] },
 ].map(({ formulations, ...series }) => ({
   ...series,
-  name: series.id === 'goods' ? series.label : `${series.label} 원반`,
+  name: formulations.length ? `${series.label} 원반` : series.label,
   items: formulations.map((label) => {
     const id = label.toLowerCase().replaceAll(' ', '-');
     return { id, label, name: `${series.label} ${label} 원반`, source: `https://hyperflite.com/${series.id}-${id}-disc/` };

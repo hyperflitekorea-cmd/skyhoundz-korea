@@ -250,7 +250,7 @@
     }
 
     function shopHref(series, item) {
-      const base = series.id === 'goods' ? '#shop/goods' : `#shop/family/${series.id}`;
+      const base = series.items.length ? `#shop/family/${series.id}` : `#shop/${series.id}`;
       return item ? `${base}/${item.id}` : base;
     }
 
@@ -259,17 +259,19 @@
     }
 
     function renderShopNavigation() {
-      document.querySelector('#shop-desktop-categories').innerHTML = shopMenu.map((series) => series.id === 'goods' ? '<a class="shop-goods" href="#shop/goods">굿즈</a>' : `
+      document.querySelector('#shop-desktop-categories').innerHTML = shopMenu.map((series) => !series.items.length ? `<a class="shop-category-link" href="${shopHref(series)}">${series.name}</a>` : `
         <section class="shop-menu-group"><h2><a href="${shopHref(series)}"><span>${series.name}</span><small>${series.detail}</small></a></h2><div>${series.items.map((item) => shopLink(series, item)).join('')}</div></section>
       `).join('');
-      document.querySelector('#mobile-shop').innerHTML = '<a href="#shop">전체 상품 보기</a>' + shopMenu.map((series) => series.id === 'goods' ? '<a href="#shop/goods">굿즈</a>' : `
+      document.querySelector('#mobile-shop').innerHTML = '<a href="#shop">전체 상품 보기</a>' + shopMenu.map((series) => !series.items.length ? `<a href="${shopHref(series)}">${series.name}</a>` : `
         <details class="shop-mobile-group" name="mobile-shop-groups"><summary><span>${series.name}</span><small>${series.detail}</small><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div><a href="${shopHref(series)}">${series.name} 전체 보기</a>${series.items.map((item) => shopLink(series, item)).join('')}</div></details>
       `).join('');
       document.querySelector('#shop-browse-groups').innerHTML = '<a href="#shop" data-shop-series="all">전체</a>' + shopMenu.map((series) => `<a href="${shopHref(series)}" data-shop-series="${series.id}">${series.name}</a>`).join('');
     }
 
     function renderProducts(category = '') {
-      const series = shopMenu.find((item) => item.id === 'goods' ? category === 'goods' : category === `family-${item.id}` || category.startsWith(`family-${item.id}-`));
+      const series = shopMenu.find((item) => item.items.length
+        ? category === `family-${item.id}` || category.startsWith(`family-${item.id}-`)
+        : category === item.id);
       const selected = series?.items.find((item) => category === `family-${series.id}-${item.id}`);
       const filteredProducts = products.filter((product) => !series || (product.family === series.id && (!selected || product.formulation === selected.id)));
       const activeHash = series ? shopHref(series, selected) : '#shop';
@@ -286,6 +288,13 @@
         else link.removeAttribute('aria-current');
       });
 
+      const isCustom = series?.id === 'custom';
+      document.querySelector('.shop-help').hidden = isCustom;
+      if (isCustom) {
+        productGrid?.replaceChildren();
+        if (productCount) productCount.textContent = '';
+        return;
+      }
       if (productGrid) {
         productGrid.innerHTML = filteredProducts.length
           ? filteredProducts.map((product) => `
@@ -655,7 +664,7 @@
       }
       if (route === 'clubs' && segments.length) return { route, sub: '', fallbackHash: '#clubs' };
       if (route === 'shop' && segments[0] === 'family') {
-        const series = shopMenu.find((item) => item.id !== 'goods' && item.id === segments[1]);
+        const series = shopMenu.find((item) => item.items.length && item.id === segments[1]);
         if (!series) return { route, sub: '', fallbackHash: '#shop' };
         if (segments.length > 2 && (!series.items.some((item) => item.id === segments[2]) || segments.length > 3)) {
           return { route, sub: `family-${series.id}`, fallbackHash: shopHref(series) };
