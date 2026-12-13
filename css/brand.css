@@ -23,9 +23,65 @@
   min-width: 0;
 }
 .brand-intro-logo {
+  display: block;
+  position: relative;
   width: min(260px, 100%);
-  height: auto;
   margin-bottom: 30px;
+}
+.brand-intro-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (clip-path: inset(0)) {
+    .brand-intro-logo {
+      /* The transparent gap between the disc and lettering is at 36%. */
+      --symbol-edge: 36%;
+      --logo-art: url("../assets/hyperflite-logo.png");
+    }
+    [data-section-motion] .brand-welcome-copy:not([data-entered]) .brand-intro-logo {
+      visibility: hidden;
+    }
+    .brand-welcome-copy[data-entered] .brand-intro-logo img {
+      animation: brand-wordmark-reveal 1.05s cubic-bezier(.25,.7,.25,1) .38s both;
+    }
+    .brand-welcome-copy[data-entered] .brand-intro-logo::before,
+    .brand-welcome-copy[data-entered] .brand-intro-logo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .brand-intro-logo::before {
+      background: var(--logo-art) left top / 100% 100% no-repeat;
+      clip-path: inset(0 calc(100% - var(--symbol-edge)) 0 0);
+      transform-origin: 18% 55%;
+      animation: brand-disc-flight 1.15s cubic-bezier(.18,.68,.25,1) both;
+    }
+    @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+      .brand-intro-logo::after {
+        -webkit-mask: var(--logo-art) center / 100% 100% no-repeat;
+        mask: var(--logo-art) center / 100% 100% no-repeat;
+        background: linear-gradient(110deg, transparent 42%, rgb(255 255 255 / .38) 47%, white 50%, transparent 56%) 150% 0 / 300% 100% no-repeat;
+        animation: brand-logo-reflection 4.6s ease-in-out 1.2s infinite;
+      }
+    }
+  }
+}
+@keyframes brand-disc-flight {
+  0% { opacity: 0; transform: translate(-30%, 34%) rotate(-24deg) scale(.58); }
+  30% { opacity: 1; }
+  68% { transform: translate(2%, -5%) rotate(5deg) scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes brand-wordmark-reveal {
+  from { clip-path: inset(0 calc(100% - var(--symbol-edge)) 0 var(--symbol-edge)); }
+  to { clip-path: inset(0 0 0 var(--symbol-edge)); }
+}
+@keyframes brand-logo-reflection {
+  0% { background-position: 150% 0; }
+  32%, 100% { background-position: -50% 0; }
 }
 .brand-welcome h1 {
   font-size: clamp(36px, 3.7vw, 54px);
