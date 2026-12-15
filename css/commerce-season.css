@@ -26,11 +26,41 @@
   background: var(--gold-foil);
 }
 
+.product-card[data-family="specials"],
+#product-title:has(.product-title-lines) {
+  container-type: inline-size;
+}
+.product-card[data-family="specials"] {
+  --edition-height: clamp(26px, 15cqi, 36px);
+}
 .product-card[data-family="specials"] .product-image-button {
   border: 2px solid var(--gold-edge);
 }
-.product-card[data-family="specials"] .product-meta h3 button {
-  text-wrap: balance;
+.product-title-lines {
+  display: block;
+  font-size: min(1em, max(13px, 10cqi));
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.product-dialog-image:has(.product-edition-band) {
+  position: relative;
+}
+.product-edition-band {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--edition-height, 36px);
+  display: grid;
+  place-items: center;
+  background: var(--gold-foil);
+  color: #000;
+  font-size: clamp(10px, 5.6cqi, 13px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .1em;
+  pointer-events: none;
+}
+.product-edition-band + .product-open-icon {
+  bottom: calc(var(--edition-height) + 9px);
 }
 .product-event-tag {
   position: absolute;
@@ -103,6 +133,7 @@
   }
 
   :is(.shop-browse-groups, .guide-subnav) a[aria-current]::after,
+  .product-edition-band,
   .guide-durability::after {
     background-image: linear-gradient(102deg, transparent 38%, #fff5cba8 47%, #fffdf1 51%, transparent 64%), var(--gold-foil);
     background-size: 240% 100%, 100% 100%;

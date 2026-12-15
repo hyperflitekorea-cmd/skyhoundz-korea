@@ -63,9 +63,16 @@ window.SHOP_MENU = [
 // User-confirmed names; photos, specifications and prices are not supplied yet.
 window.EVENT_PRODUCTS = [
   { id: 'event-winter-package', name: '겨울 패키지', material: '패키지', keywords: '이벤트 겨울 패키지 세트 winter package' },
-  { id: 'event-cs-2027', name: '2027 붉은양띠 해 LIMITED EDITION 하이퍼플라이트 CS 원반', material: 'CS 원반', keywords: '이벤트 2027 Hyperflite CS Competition Standard' },
+  {
+    id: 'event-cs-2027',
+    nameLines: ['2027 붉은양띠 해', '한정판', '하이퍼플라이트 CS 원반'],
+    editionLabel: 'LIMITED EDITION',
+    material: 'CS 원반',
+    keywords: '이벤트 2027 Hyperflite CS Competition Standard',
+  },
 ].map((product) => ({
   ...product,
+  name: product.nameLines?.join(' ') ?? product.name,
   family: 'specials',
   catalogOnly: true,
 }));

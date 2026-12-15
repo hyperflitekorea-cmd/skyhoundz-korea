@@ -147,6 +147,18 @@
       return products.find((product) => product.id === id);
     }
 
+    function productTitle(product) {
+      return product.nameLines
+        ? `<span class="product-title-lines">${product.nameLines.join('<br>')}</span>`
+        : product.name;
+    }
+
+    function editionBand(product) {
+      return product.editionLabel
+        ? `<span class="product-edition-band" lang="en">${product.editionLabel}</span>`
+        : '';
+    }
+
     function productVisual(product, size = 600) {
       return product.image
         ? `<img src="${product.image}" alt="${product.catalogOnly ? product.name : `Hyperflite ${product.name}`}" loading="lazy" width="${size}" height="${size}">`
@@ -321,11 +333,12 @@
                 <button class="product-image-button" type="button" data-product="${product.id}" aria-label="${product.name} 상세 보기">
                   ${productVisual(product)}
                   ${product.family === 'specials' ? '<span class="product-event-tag" lang="en">EVENT</span>' : ''}
+                  ${editionBand(product)}
                   <span class="product-open-icon">${arrow}</span>
                 </button>
                 <div class="product-meta">
                   <p class="product-series">${product.material}</p>
-                  <h3><button type="button" data-product="${product.id}">${product.name}</button></h3>
+                  <h3><button type="button" data-product="${product.id}">${productTitle(product)}</button></h3>
                   ${product.catalogOnly ? '' : `<p class="product-spec">${product.size}<span aria-hidden="true"> / </span>${product.weight}</p>`}
                   ${product.requestOnly ? renderStockRequest(product) : `<button class="button button-secondary product-buy" type="button" data-product="${product.id}">상품 상세 ${arrow}</button>`}
                 </div>
@@ -345,9 +358,10 @@
       productDialogContent.innerHTML = `
         <div class="product-dialog-image">
           ${productVisual(product)}
+          ${editionBand(product)}
         </div>
         <div class="product-dialog-info">
-          <h2 id="product-title">${product.name}</h2>
+          <h2 id="product-title">${productTitle(product)}</h2>
           <p class="product-material">${product.family === 'goods' ? 'SKYHOUNDZ KOREA' : 'HYPERFLITE'} / ${product.material}</p>
           ${product.description ? `<p class="product-dialog-description">${product.description}</p>` : ''}
           ${product.catalogOnly ? '' : `<dl class="product-dialog-specs">
@@ -585,7 +599,7 @@
       if (!searchInput || !searchResults) return;
       const query = searchInput.value.trim().toLocaleLowerCase('ko-KR');
       const matches = products.filter((product) =>
-        [product.name, product.ko, product.material, product.description, product.size, product.weight, product.keywords]
+        [product.name, product.editionLabel, product.ko, product.material, product.description, product.size, product.weight, product.keywords]
           .join(' ')
           .toLocaleLowerCase('ko-KR')
           .includes(query)
