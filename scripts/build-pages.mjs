@@ -9,6 +9,7 @@ files.add('assets/brand/k10-profile/Hairline-LICENSE.txt');
 // Keep earlier shared images and cached page logos accessible after the rebrand.
 files.add('assets/social/skyhoundz-korea-share-v1.jpg');
 files.add('assets/skyhoundz-wordmark-flat.png');
+files.add('assets/home/clubs/handlers-and-dog.webp');
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 for (const match of html.matchAll(/(?:src|href)="([^"?#]+\.(?:js|css))(?:\?[^"#]*)?"/g)) {
   if (!/^https?:/.test(match[1])) files.add(match[1]);

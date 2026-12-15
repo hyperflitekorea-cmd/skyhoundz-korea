@@ -379,11 +379,16 @@ html:has([data-page="home"]:not([hidden])) {
   background: var(--surface-black);
   color: var(--paper);
 }
-.home-club-banner > img {
+.home-club-banner > picture {
   grid-area: 1 / 1;
+  z-index: 0;
+}
+.home-club-banner img {
+  display: block;
   width: 100%;
   height: auto;
-  z-index: 0;
+  min-height: 330px;
+  object-fit: cover;
 }
 .home-club-banner::before {
   content: "";
@@ -391,7 +396,7 @@ html:has([data-page="home"]:not([hidden])) {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(0 0 0 / 80%), rgb(0 0 0 / 62%) 17%, transparent 48%);
+  background: linear-gradient(90deg, rgb(1 14 14 / 86%), rgb(2 17 16 / 70%) 18%, rgb(3 21 18 / 42%) 32%, transparent 49%);
 }
 .home-club-content {
   grid-area: 1 / 1 / 2 / -1;
@@ -479,20 +484,34 @@ html:has([data-page="home"]:not([hidden])) {
   .home-guide-discs {
     padding-top: 0;
   }
+}
+@media (max-width:600px) {
+  /* The mobile crop leaves the sky above the team free for both controls. */
+  .home-club-banner img {
+    min-height: 0;
+    aspect-ratio: 1056 / 1200;
+  }
   .home-club-banner::before {
-    background: linear-gradient(90deg, rgb(0 0 0 / 80%), rgb(0 0 0 / 55%) 24%, transparent 59%);
+    background: linear-gradient(180deg, rgb(2 19 20 / 87%), rgb(2 19 20 / 65%) 10%, transparent 22%);
   }
   .home-club-content {
-    align-self: end;
-    padding: clamp(14px, 4.4vw, 28px);
+    align-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: clamp(12px, 4.4vw, 24px);
   }
   .home-club-content h2 {
-    font-size: clamp(22px, 4.6vw, 32px);
+    font-size: clamp(18px, 5.65vw, 28px);
   }
   .home-club-content .button {
     min-height: 44px;
-    padding-inline: 14px;
-    margin-top: 10px;
+    padding: 10px clamp(10px, 3vw, 16px);
+    margin-top: 0;
+    font-size: clamp(13px, 3.4vw, 15px);
+    gap: 6px;
   }
 }
 @media (max-width:420px) {
