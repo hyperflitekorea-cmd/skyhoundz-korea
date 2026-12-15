@@ -30,9 +30,6 @@
 #product-title:has(.product-title-lines) {
   container-type: inline-size;
 }
-.product-card[data-family="specials"] {
-  --edition-height: clamp(26px, 15cqi, 36px);
-}
 .product-card[data-family="specials"] .product-image-button {
   border: 2px solid var(--gold-edge);
 }
@@ -59,8 +56,8 @@
   letter-spacing: .1em;
   pointer-events: none;
 }
-.product-edition-band + .product-open-icon {
-  bottom: calc(var(--edition-height) + 9px);
+.product-image-button .product-edition-band {
+  --edition-height: clamp(20px, 11.5cqi, 28px);
 }
 .product-event-tag {
   position: absolute;

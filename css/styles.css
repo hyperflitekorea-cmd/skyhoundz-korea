@@ -481,6 +481,10 @@ input {
   position: absolute;
   right: 15px;
   bottom: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-3px, 3px) scale(.92);
+  transition: opacity .16s ease, transform .24s var(--ease);
   display: flex;
   width: 32px;
   height: 32px;
@@ -488,6 +492,16 @@ input {
   justify-content: center;
   border-radius: 50%;
   background: white;
+}
+.product-image-button:focus-visible .product-open-icon {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-image-button:enabled:not([aria-disabled=true]):hover .product-open-icon {
+    opacity: 1;
+    transform: none;
+  }
 }
 .product-open-icon svg {
   width: 18px;
@@ -1352,7 +1366,6 @@ dialog::backdrop {
   }
   .product-open-icon {
     right: 9px;
-    bottom: 9px;
     width: 25px;
     height: 25px;
   }
@@ -1583,8 +1596,7 @@ dialog::backdrop {
   }
 }
 /* Button feedback keeps the resting palette and uses depth or directional motion. */
-.button > svg,
-.product-open-icon svg {
+.button > svg {
   transition: transform .25s var(--ease);
 }
 @media (hover:hover) and (pointer:fine) {
@@ -1605,8 +1617,5 @@ dialog::backdrop {
   }
   .product-image-button:not(:disabled):not([aria-disabled=true]):hover img {
     transform: rotate(-7deg) scale(1.05);
-  }
-  .product-image-button:not(:disabled):not([aria-disabled=true]):hover .product-open-icon svg {
-    transform: translateX(3px);
   }
 }
