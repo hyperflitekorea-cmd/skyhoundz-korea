@@ -6,7 +6,7 @@
   background: var(--accent-secondary);
   color: var(--accent-secondary-ink);
 }
-/* SHOP > Hyperflite series > formulations, followed by direct category links. */
+/* SHOP direct categories and model/formulation groups. */
 #mega-shop {
   max-height: calc(100dvh - 92px);
   overflow-y: auto;
@@ -14,7 +14,7 @@
 }
 .shop-mega-grid {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 20px 42px;
   padding-block: 20px 24px;
 }
@@ -65,14 +65,27 @@
   padding: 8px 0;
 }
 .shop-category-link {
-  grid-column: 1/-1;
   display: flex;
   align-items: center;
   min-height: 48px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 16px;
-  font-weight: 650;
+  font-size: 18px;
+}
+.shop-category-link:first-child {
+  grid-column: 1 / -1;
+  border-top: 0;
+  padding-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.shop-category-link,
+#mobile-nav #mobile-shop > .shop-direct-link,
+.shop-browse-groups a:is([data-shop-series="goods"], [data-shop-series="custom"], [data-shop-series="specials"]) {
+  font-weight: 800;
+}
+#mobile-nav #mobile-shop > .shop-direct-link {
+  min-height: 48px;
+  border-top: 1px solid var(--line);
 }
 .shop-category-link:hover,
 .shop-category-link[aria-current=page] {
@@ -138,7 +151,7 @@
 .shop-browse-groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  gap: 0 clamp(10px, 1.7vw, 24px);
 }
 .shop-browse-groups a {
   display: flex;
@@ -250,17 +263,21 @@
   background: var(--soft);
   font-size: 10px;
 }
-.product-card--goods {
+.product-card--catalog {
   display: flex;
   flex-direction: column;
 }
-.product-card--goods .product-meta {
+.product-card--catalog .product-meta {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-.product-card--goods .product-meta h3 {
+.product-card--catalog .product-meta h3 {
   flex: 1;
+}
+#shop-catalog .product-meta h3 button {
+  display: flex;
+  align-items: flex-start;
 }
 .stock-request-button {
   width: 100%;
@@ -280,6 +297,17 @@
 }
 .product-dialog-info .stock-request {
   margin-block: 24px;
+}
+@media (min-width: 601px) and (max-width: 950px) {
+  .shop-browse-groups {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 4px;
+  }
+  .shop-browse-groups a {
+    min-height: 48px;
+    padding-inline: 2px;
+  }
 }
 @media (max-width:600px) {
   .shop-browse {

@@ -50,7 +50,7 @@
   ];
 
   // One product for each approved series/formulation.
-  const products = window.SHOP_MENU.flatMap((series) => series.items.map((item) => {
+  const discs = window.SHOP_MENU.flatMap((series) => series.items.map((item) => {
     const existing = legacyProducts.find((product) => product.family === series.id && product.formulation === item.id);
     const spec = window.DISC_OVERVIEW_SPECS.find((row) => row.family === series.id && row.material === item.label);
     const size = spec.diameter.split(' / ')[1];
@@ -66,7 +66,7 @@
       description: [
         formulationDescriptions[item.id],
         ['z-disc', 'z-pup'].includes(series.id) && '윗면에는 동심원 모양의 그립이 있고 아랫면에는 손가락이 닿는 부분에 미끄럼을 줄이는 질감이 있습니다.',
-        spec.colors.includes('야광') && '미국 본사 색상 옵션에 Glow(야광)가 있습니다.',
+        Object.hasOwn(spec.colors, 'Glow(야광)') && '미국 본사 색상 옵션에 Glow(야광)가 있습니다.',
         '던지고 받는 놀이와 훈련용으로 사용하고, 씹는 장난감으로 주지 마세요.',
         ['jawz', 'hyperflex', 'x-comp'].includes(item.id) && '관통 저항성이 있는 소재도 손상될 수 있으니 사용 전 원반 상태를 확인하세요.',
       ].filter(Boolean).join(' '),
@@ -76,7 +76,8 @@
       requestOnly: stockRequestProductIds.has(`${series.id}-${item.id}`),
       keywords: `${existing?.keywords || ''} ${series.label} ${spec.materialKo}`,
     };
-  })).concat(window.GOODS_PRODUCTS || []);
+  }));
+  const products = [...window.EVENT_PRODUCTS, ...discs, ...window.GOODS_PRODUCTS];
   window.PRODUCTS = products;
 
   const arrow = '<svg aria-hidden="true"><use href="#arrow-up"/></svg>';
@@ -112,25 +113,21 @@
     const compactNavigation = window.matchMedia('(max-width: 1100px)');
     let menuScrollPosition = 0;
     const cartDialog = document.querySelector('#cart-dialog');
+    const inquiryDialog = document.querySelector('#inquiry-dialog');
     const cartContent = document.querySelector('#cart-content');
     const clubRegion = document.querySelector('#club-region');
     const clubLocality = document.querySelector('#club-locality');
     const clubSearch = document.querySelector('#club-search');
     const clubList = document.querySelector('#club-list');
     const clubCount = document.querySelector('#club-count');
-    const clubRegionGroups = {
-      서울: /^서울/,
-      경기: /^(경기|인천)/,
-      충청: /^(충청|충북|충남|대전|세종)/,
-      전라: /^(전라|전북|전남|광주)/,
-      경상: /^(경상|경북|경남|부산|대구|울산)/,
-      제주: /^제주/,
-    };
+    const clubRegions = Object.keys(window.CLUB_CITIES);
+    const regionLabel = (region) => region === '경기' ? '경기·인천' : region;
     const noticeViews = Array.from(document.querySelectorAll('[data-notice-view]'));
     // Older club entries stored the full activity area in a single region string.
     const metroCityNames = new Map([
       ['서울', '서울특별시'], ['인천', '인천광역시'], ['부산', '부산광역시'], ['대구', '대구광역시'],
-      ['대전', '대전광역시'], ['광주', '광주광역시'], ['울산', '울산광역시'], ['세종', '세종특별자치시'],
+      ['대전', '대전광역시'], ['광주', '광주특별시'], ['울산', '울산광역시'], ['세종', '세종특별자치시'],
+      ['광주광역시', '광주특별시'], ['전남광주통합특별시', '광주특별시'],
     ]);
     const clubs = (Array.isArray(window.CLUBS) ? window.CLUBS : [])
       .filter((club) => club && typeof club.id === 'string' && typeof club.name === 'string' && club.name.trim())
@@ -138,8 +135,9 @@
         const region = typeof club.region === 'string' ? club.region.trim() : '';
         const places = region.split(/\s+/);
         const listedCity = typeof club.city === 'string' ? club.city.trim() : '';
-        const city = listedCity || places.find((place) => place.endsWith('시')) || metroCityNames.get(places[0]) || '';
-        const regionGroup = club.regionGroup || Object.keys(clubRegionGroups).find((name) => clubRegionGroups[name].test(region || city));
+        const rawCity = listedCity || places.find((place) => place.endsWith('시')) || places[0];
+        const city = metroCityNames.get(rawCity) || rawCity;
+        const regionGroup = club.regionGroup || clubRegions.find((name) => window.CLUB_CITIES[name].includes(city));
         return { ...club, city, regionGroup };
       });
     let cart = readCart();
@@ -151,7 +149,7 @@
 
     function productVisual(product, size = 600) {
       return product.image
-        ? `<img src="${product.image}" alt="${product.isGoods ? product.name : `Hyperflite ${product.name}`}" loading="lazy" width="${size}" height="${size}">`
+        ? `<img src="${product.image}" alt="${product.catalogOnly ? product.name : `Hyperflite ${product.name}`}" loading="lazy" width="${size}" height="${size}">`
         : `<span class="product-photo-placeholder" aria-hidden="true">${product.material}</span>`;
     }
 
@@ -209,7 +207,7 @@
       const valid = new Map();
       items.forEach((item) => {
         const product = item && getProduct(item.id);
-        if (!product || product.requestOnly || !Number.isInteger(item.quantity) || item.quantity < 1) return;
+        if (!product || product.requestOnly || product.catalogOnly || !Number.isInteger(item.quantity) || item.quantity < 1) return;
         valid.set(item.id, Math.min(99, (valid.get(item.id) || 0) + item.quantity));
       });
       return Array.from(valid, ([id, quantity]) => ({ id, quantity }));
@@ -282,7 +280,7 @@
       document.querySelector('#shop-desktop-categories').innerHTML = shopMenu.map((series) => !series.items.length ? `<a class="shop-category-link" href="${shopHref(series)}">${series.name}</a>` : `
         <section class="shop-menu-group"><h2><a href="${shopHref(series)}"><span>${series.name}</span><small>${series.detail}</small></a></h2><div>${series.items.map((item) => shopLink(series, item)).join('')}</div></section>
       `).join('');
-      document.querySelector('#mobile-shop').innerHTML = '<a href="#shop">전체 상품 보기</a>' + shopMenu.map((series) => !series.items.length ? `<a href="${shopHref(series)}">${series.name}</a>` : `
+      document.querySelector('#mobile-shop').innerHTML = '<a href="#shop">전체 상품 보기</a>' + shopMenu.map((series) => !series.items.length ? `<a class="shop-direct-link" href="${shopHref(series)}">${series.name}</a>` : `
         <details class="shop-mobile-group" name="mobile-shop-groups"><summary><span>${series.name}</span><small>${series.detail}</small><svg aria-hidden="true"><use href="#chevron"/></svg></summary><div><a href="${shopHref(series)}">${series.name} 전체 보기</a>${series.items.map((item) => shopLink(series, item)).join('')}</div></details>
       `).join('');
       document.querySelector('#shop-browse-groups').innerHTML = '<a href="#shop" data-shop-series="all">전체</a>' + shopMenu.map((series) => `<a href="${shopHref(series)}" data-shop-series="${series.id}">${series.name}</a>`).join('');
@@ -309,7 +307,8 @@
       });
 
       const isCustom = series?.id === 'custom';
-      document.querySelector('.shop-help').hidden = isCustom;
+      document.getElementById('shop-catalog').hidden = isCustom;
+      document.querySelector('.custom-discs').hidden = !isCustom;
       if (isCustom) {
         productGrid?.replaceChildren();
         if (productCount) productCount.textContent = '';
@@ -318,15 +317,16 @@
       if (productGrid) {
         productGrid.innerHTML = filteredProducts.length
           ? filteredProducts.map((product) => `
-              <article class="product-card${product.isGoods ? ' product-card--goods' : ''}">
+              <article class="product-card${product.catalogOnly ? ' product-card--catalog' : ''}" data-family="${product.family}">
                 <button class="product-image-button" type="button" data-product="${product.id}" aria-label="${product.name} 상세 보기">
                   ${productVisual(product)}
+                  ${product.family === 'specials' ? '<span class="product-event-tag" lang="en">EVENT</span>' : ''}
                   <span class="product-open-icon">${arrow}</span>
                 </button>
                 <div class="product-meta">
                   <p class="product-series">${product.material}</p>
                   <h3><button type="button" data-product="${product.id}">${product.name}</button></h3>
-                  ${product.isGoods ? '' : `<p class="product-spec">${product.size}<span aria-hidden="true"> / </span>${product.weight}</p>`}
+                  ${product.catalogOnly ? '' : `<p class="product-spec">${product.size}<span aria-hidden="true"> / </span>${product.weight}</p>`}
                   ${product.requestOnly ? renderStockRequest(product) : `<button class="button button-secondary product-buy" type="button" data-product="${product.id}">상품 상세 ${arrow}</button>`}
                 </div>
               </article>
@@ -348,9 +348,9 @@
         </div>
         <div class="product-dialog-info">
           <h2 id="product-title">${product.name}</h2>
-          <p class="product-material">${product.isGoods ? 'SKYHOUNDZ KOREA' : 'HYPERFLITE'} / ${product.material}</p>
+          <p class="product-material">${product.family === 'goods' ? 'SKYHOUNDZ KOREA' : 'HYPERFLITE'} / ${product.material}</p>
           ${product.description ? `<p class="product-dialog-description">${product.description}</p>` : ''}
-          ${product.isGoods ? '' : `<dl class="product-dialog-specs">
+          ${product.catalogOnly ? '' : `<dl class="product-dialog-specs">
             <div><dt>지름</dt><dd>${product.size}</dd></div>
             <div><dt>무게</dt><dd>${product.weight}</dd></div>
           </dl>
@@ -378,7 +378,7 @@
     function addProductToCart(form) {
       const product = getProduct(form.dataset.productId);
       const input = form.querySelector('[name="quantity"]');
-      if (!product || product.requestOnly || product.isGoods || !input || !form.reportValidity()) return;
+      if (!product || product.requestOnly || product.catalogOnly || !input || !form.reportValidity()) return;
       const quantity = normalizeQuantity(input.value);
       input.value = String(quantity);
       const existing = cart.find((item) => item.id === product.id);
@@ -457,19 +457,23 @@
 
     function initializeClubRegions() {
       if (!clubRegion) return;
-      const regions = Object.keys(clubRegionGroups);
-      clubRegion.replaceChildren(new Option('전체 지역', 'all'), ...regions.map((region) => new Option(region, region)));
+      clubRegion.replaceChildren(new Option('전체 지역', 'all'), ...clubRegions.map((region) => new Option(regionLabel(region), region)));
       updateClubLocalities();
     }
 
     function updateClubLocalities() {
       if (!clubLocality) return;
-      const places = clubs
-        .filter((club) => club.regionGroup === clubRegion.value && club.city)
-        .map((club) => club.city);
-      const options = [...new Set(places)].sort((a, b) => a.localeCompare(b, 'ko'));
-      clubLocality.replaceChildren(new Option('전체 도시', 'all'), ...options.map((place) => new Option(place, place)));
-      clubLocality.parentElement.hidden = !options.length;
+      const region = clubRegion.value;
+      clubLocality.replaceChildren(new Option('전체 도시', 'all'));
+      for (const name of region === 'all' ? clubRegions : [region]) {
+        const group = region === 'all' ? document.createElement('optgroup') : clubLocality;
+        if (group !== clubLocality) {
+          group.label = regionLabel(name);
+          clubLocality.append(group);
+        }
+        group.append(...window.CLUB_CITIES[name].map((city) => new Option(city, city)));
+      }
+      clubLocality.value = 'all';
     }
 
     function renderClubs() {
@@ -479,7 +483,8 @@
       const matches = clubs.filter((club) => {
         if (region !== 'all' && club.regionGroup !== region) return false;
         if (clubLocality && clubLocality.value !== 'all' && club.city !== clubLocality.value) return false;
-        return [club.name, club.city, club.regionGroup, club.description].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query);
+        const formerName = club.city === '광주특별시' ? '광주광역시 전남광주통합특별시' : '';
+        return [club.name, club.city, formerName, club.regionGroup, club.description].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query);
       });
       if (clubCount) clubCount.textContent = `${matches.length}개 클럽`;
       clubList.replaceChildren();
@@ -605,7 +610,7 @@
       searchResults.innerHTML = matches.map((product) => `
         <button class="search-result" type="button" data-product="${product.id}">
           ${productVisual(product, 80)}
-          <span class="search-result-copy"><strong>${product.name}</strong><span>${product.isGoods ? product.material : `${product.material} · ${product.size} / ${product.weight}`}</span></span>
+          <span class="search-result-copy"><strong>${product.name}</strong><span>${product.catalogOnly ? product.material : `${product.material} · ${product.size} / ${product.weight}`}</span></span>
           <span class="search-result-arrow">${arrow}</span>
         </button>
       `).join('');
@@ -745,6 +750,8 @@
         });
       } else if (route === 'clubs') {
         pageHeading = document.getElementById('clubs-title');
+      } else if (route === 'shop' && sub === 'custom') {
+        pageHeading = document.getElementById('custom-title');
       }
       document.title = pageHeading && sub ? `${pageHeading.textContent} · Hyperflite Korea` : routes[route];
       document.body.dataset.currentPage = route;
@@ -813,6 +820,11 @@
         return;
       }
 
+      if (target.closest('[data-open-inquiry]')) {
+        openDialog(inquiryDialog);
+        return;
+      }
+
       if (target.closest('[data-open-search]')) {
         setMobileMenu(false);
         renderSearch();
@@ -877,7 +889,7 @@
       if (target.closest('[data-reset-search], #search-reset')) resetSearch();
     });
 
-    [productDialog, searchDialog, cartDialog].forEach((dialog) => {
+    [productDialog, searchDialog, cartDialog, inquiryDialog].forEach((dialog) => {
       if (!dialog) return;
       dialog.addEventListener('close', updateDialogState);
       dialog.addEventListener('click', (event) => {

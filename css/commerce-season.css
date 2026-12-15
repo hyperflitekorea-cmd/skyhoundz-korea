@@ -1,4 +1,18 @@
 /* Seasonal gold for the live shop, size guide and product comparison. */
+.shop-browse-groups a[data-shop-series="specials"],
+:is(#mobile-shop, #shop-desktop-categories) > a[href="#shop/specials"] {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .shop-browse-groups a:hover,
+  :is(#mobile-shop, #shop-desktop-categories) > a[href="#shop/specials"]:hover {
+    color: var(--gold-ink);
+  }
+}
+.shop-browse-groups a:focus-visible,
+:is(#mobile-shop, #shop-desktop-categories) > a[href="#shop/specials"]:is(:focus-visible, [aria-current]) {
+  color: var(--gold-ink);
+}
 :is(.shop-browse-groups, .guide-subnav) a[aria-current] {
   position: relative;
   border-bottom-color: transparent;
@@ -12,6 +26,23 @@
   background: var(--gold-foil);
 }
 
+.product-card[data-family="specials"] .product-image-button {
+  border: 2px solid var(--gold-edge);
+}
+.product-event-tag {
+  position: absolute;
+  top: clamp(9px, 1.2vw, 16px);
+  left: clamp(9px, 1.2vw, 16px);
+  padding: 5px 10px;
+  background: var(--gold-foil);
+  color: #302510;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  font-weight: 800;
+  border-radius: 2px;
+}
+.product-card[data-family="specials"] .product-image-button,
 .shop-browse-items a[aria-current="page"],
 .stock-request-button[data-selected="true"],
 .guide-chart-toolbar button[aria-pressed="true"],
@@ -51,6 +82,7 @@
 .guide-durability-track::-moz-progress-bar { background: var(--gold-foil); }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .product-card[data-family="specials"] .product-image-button,
   .shop-browse-items a[aria-current="page"],
   .stock-request-button[data-selected="true"],
   .guide-chart-toolbar button[aria-pressed="true"],
@@ -91,6 +123,7 @@
 }
 
 @media (forced-colors: active) {
+  .product-card[data-family="specials"] .product-image-button,
   .shop-browse-items a[aria-current="page"], .stock-request-button[data-selected="true"],
   .guide-chart-toolbar button[aria-pressed="true"],
   :is(#club-region, #club-locality, #guide-spec-series):has(option:checked:not([value="all"])),

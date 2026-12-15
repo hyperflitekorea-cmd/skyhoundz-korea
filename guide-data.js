@@ -1,11 +1,12 @@
 // Official live overview, rechecked against hyperflite.com/discs-overview/. Approximate sizes/weights; not Korean inventory.
+// Swatch colors approximate the official photos of each model and formulation.
 window.DISC_OVERVIEW_SPECS = [
   {
     "series": "Alpha",
     "family": "alpha",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "노랑",
+    "colors": { "노랑": "#c6d500" },
     "diameter": "10″ / 25.4 cm",
     "weight": "150 g"
   },
@@ -14,7 +15,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "alpha",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "파랑 · 노랑",
+    "colors": { "파랑": "#013877", "노랑": "#acbc00" },
     "diameter": "10″ / 25.4 cm",
     "weight": "225 g"
   },
@@ -23,7 +24,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-disc",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "파랑 · 빨강 · 흰색",
+    "colors": { "파랑": "#007ebe", "빨강": "#d6492c", "흰색": "#dddaea" },
     "diameter": "9.25″ / 23.5 cm",
     "weight": "115 g"
   },
@@ -32,7 +33,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-disc",
     "material": "HyperFlex",
     "materialKo": "하이퍼플렉스",
-    "colors": "보라",
+    "colors": { "보라": "#64488b" },
     "diameter": "9.25″ / 23.5 cm",
     "weight": "155 g"
   },
@@ -41,7 +42,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-disc",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "노랑",
+    "colors": { "노랑": "#b2c220" },
     "diameter": "9.25″ / 23.5 cm",
     "weight": "155 g"
   },
@@ -50,7 +51,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-disc",
     "material": "X-Comp",
     "materialKo": "엑스컴프",
-    "colors": "형광 주황",
+    "colors": { "형광 주황": "#d74a1d" },
     "diameter": "9.25″ / 23.5 cm",
     "weight": "155 g"
   },
@@ -59,7 +60,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "검정 · 카모 · Glow(야광) · 주황 · 분홍 · 흰색 · 노랑",
+    "colors": { "검정": "#2a292e", "카모": "#8a8a74", "Glow(야광)": "#b6b9b8", "주황": "#d0551c", "분홍": "#c72d68", "흰색": "#d0d0d9", "노랑": "#adc230" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "110 g"
   },
@@ -68,7 +69,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "FrostBite",
     "materialKo": "프로스트바이트",
-    "colors": "형광 주황",
+    "colors": { "형광 주황": "#dc4b18" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "105 g"
   },
@@ -77,7 +78,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "HyperFlex",
     "materialKo": "하이퍼플렉스",
-    "colors": "보라",
+    "colors": { "보라": "#453866" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "150 g"
   },
@@ -86,7 +87,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "검정 · 파랑 · Glow(야광) · 분홍 · 노랑",
+    "colors": { "검정": "#171719", "파랑": "#03317b", "Glow(야광)": "#b7b8b9", "분홍": "#f03792", "노랑": "#abbb0d" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "150 g"
   },
@@ -95,7 +96,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "SofFlite",
     "materialKo": "소프플라이트",
-    "colors": "노랑",
+    "colors": { "노랑": "#c4a700" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "115 g"
   },
@@ -104,7 +105,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "X-Comp",
     "materialKo": "엑스컴프",
-    "colors": "형광 주황",
+    "colors": { "형광 주황": "#e94d25" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "150 g"
   },
@@ -113,7 +114,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "maxq",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "파랑 · 주황 · 보라",
+    "colors": { "파랑": "#018ad7", "주황": "#f85100", "보라": "#433172" },
     "diameter": "8.5″ / 21.59 cm",
     "weight": "100 g"
   },
@@ -122,7 +123,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "maxq",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "검정 · 파랑 · 분홍 · 노랑",
+    "colors": { "검정": "#484c4e", "파랑": "#074998", "분홍": "#ff2d79", "노랑": "#bcdf49" },
     "diameter": "8.5″ / 21.59 cm",
     "weight": "150 g"
   },
@@ -131,7 +132,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-pup",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "파랑 · 빨강 · 흰색",
+    "colors": { "파랑": "#006899", "빨강": "#b02d22", "흰색": "#b7b5b3" },
     "diameter": "7.25″ / 18.4 cm",
     "weight": "77 g"
   },
@@ -140,7 +141,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-pup",
     "material": "HyperFlex",
     "materialKo": "하이퍼플렉스",
-    "colors": "보라",
+    "colors": { "보라": "#413058" },
     "diameter": "7.25″ / 18.4 cm",
     "weight": "112 g"
   },
@@ -149,7 +150,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-pup",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "노랑",
+    "colors": { "노랑": "#a1b730" },
     "diameter": "7.25″ / 18.4 cm",
     "weight": "112 g"
   },
@@ -158,7 +159,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "z-pup",
     "material": "SofFlite",
     "materialKo": "소프플라이트",
-    "colors": "노랑",
+    "colors": { "노랑": "#b49a01" },
     "diameter": "7.25″ / 18.4 cm",
     "weight": "80 g"
   },
@@ -167,7 +168,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "검정 · 카모 · Glow(야광) · 주황 · 분홍 · 흰색 · 노랑",
+    "colors": { "검정": "#1f1e20", "카모": "#858068", "Glow(야광)": "#bcbfbc", "주황": "#f85401", "분홍": "#bd0174", "흰색": "#d7d4dc", "노랑": "#ced402" },
     "diameter": "7″ / 17.8 cm",
     "weight": "70 g"
   },
@@ -176,7 +177,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "FrostBite",
     "materialKo": "프로스트바이트",
-    "colors": "형광 주황",
+    "colors": { "형광 주황": "#c33a01" },
     "diameter": "7″ / 17.8 cm",
     "weight": "70 g"
   },
@@ -185,7 +186,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "HyperFlex",
     "materialKo": "하이퍼플렉스",
-    "colors": "보라",
+    "colors": { "보라": "#543f70" },
     "diameter": "7″ / 17.8 cm",
     "weight": "90 g"
   },
@@ -194,7 +195,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "검정 · 파랑 · Glow(야광) · 분홍 · 노랑",
+    "colors": { "검정": "#262a2e", "파랑": "#024e9c", "Glow(야광)": "#c9c5c4", "분홍": "#e20d93", "노랑": "#bfd55f" },
     "diameter": "7″ / 17.8 cm",
     "weight": "90 g"
   },
@@ -203,7 +204,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "SofFlite",
     "materialKo": "소프플라이트",
-    "colors": "노랑",
+    "colors": { "노랑": "#bca200" },
     "diameter": "7″ / 17.8 cm",
     "weight": "70 g"
   },
@@ -212,7 +213,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "X-Comp",
     "materialKo": "엑스컴프",
-    "colors": "형광 주황",
+    "colors": { "형광 주황": "#aa4524" },
     "diameter": "7″ / 17.8 cm",
     "weight": "90 g"
   },
@@ -221,7 +222,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "macro",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "파랑 · 주황 · 분홍 · 노랑",
+    "colors": { "파랑": "#2a60a7", "주황": "#f36521", "분홍": "#f700a0", "노랑": "#c6d92e" },
     "diameter": "5″ / 12.7 cm",
     "weight": "28 g"
   },
@@ -230,7 +231,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "macro",
     "material": "HyperFlex",
     "materialKo": "하이퍼플렉스",
-    "colors": "보라",
+    "colors": { "보라": "#453257" },
     "diameter": "5″ / 12.7 cm",
     "weight": "38 g"
   },
@@ -239,7 +240,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "macro",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "파랑 · 분홍 · 노랑",
+    "colors": { "파랑": "#0049cb", "분홍": "#ff0aa5", "노랑": "#b3bb50" },
     "diameter": "5″ / 12.7 cm",
     "weight": "38 g"
   },
@@ -248,7 +249,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "nano",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": "파랑 · 분홍 · 주황 · 노랑",
+    "colors": { "파랑": "#0093e0", "분홍": "#e7006a", "주황": "#ff5a00", "노랑": "#cad800" },
     "diameter": "4″ / 10.2 cm",
     "weight": "17 g"
   },
@@ -257,7 +258,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "nano",
     "material": "HyperFlex",
     "materialKo": "하이퍼플렉스",
-    "colors": "보라",
+    "colors": { "보라": "#403052" },
     "diameter": "4″ / 10.2 cm",
     "weight": "24 g"
   },
@@ -266,7 +267,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "nano",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": "파랑 · 분홍 · 노랑",
+    "colors": { "파랑": "#1b509a", "분홍": "#ce3c80", "노랑": "#abb240" },
     "diameter": "4″ / 10.2 cm",
     "weight": "24 g"
   }

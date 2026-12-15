@@ -39,27 +39,30 @@
     chartViewport.scrollTo({ top:0, left:0 });
   });
   const filter = document.querySelector('#guide-spec-series');
-  const search = document.querySelector('#guide-spec-search');
   const table = document.querySelector('#guide-spec-table-wrap');
-  const empty = document.querySelector('#guide-spec-empty');
-  const normalize = value => value.toLocaleLowerCase().replace(/[\s-]/g,'');
   filter.innerHTML += series.map(family => `<option value="${family.id}">${family.label} 원반</option>`).join('');
+  function renderColors(colors) {
+    const swatches = Object.entries(colors).map(([name, hex]) =>
+      `<button type="button" class="guide-swatch" style="--swatch:${hex}" aria-label="${name}"></button>`
+    );
+    return `<div class="guide-swatches">${swatches.join('')}</div>`;
+  }
   function renderSpecs() {
-    const query = normalize(search.value.trim());
-    const filtered = specs.filter(row => (filter.value === 'all' || row.family === filter.value) && normalize(`${row.series} ${row.material} 원반 ${row.materialKo} ${row.colors}`).includes(query));
+    const filtered = specs.filter(row => filter.value === 'all' || row.family === filter.value);
     document.querySelector('#guide-spec-body').innerHTML = filtered.map(row => {
       const name = `${row.series} ${row.material} 원반`;
-      return `<tr><th scope="row">${shopLink(row.family, row.material, name)}</th><td>${row.material}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${row.colors}</td></tr>`;
+      return `<tr><th scope="row">${shopLink(row.family, row.material, name)}</th><td>${row.material}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${renderColors(row.colors)}</td></tr>`;
     }).join('');
-    document.querySelector('#guide-spec-count').textContent = `${filtered.length} / ${specs.length}개 제품`;
-    table.hidden = !filtered.length;
-    empty.hidden = Boolean(filtered.length);
+    document.querySelector('#guide-spec-count').textContent = `${filtered.length}개 제품`;
+    table.scrollTo({ top: 0, left: 0 });
   }
   filter.addEventListener('change', renderSpecs);
-  search.addEventListener('input', renderSpecs);
-  document.querySelector('#guide-spec-form').addEventListener('submit', event => event.preventDefault());
-  document.querySelector('[data-reset-specs]').addEventListener('click', () => {
-    filter.value = 'all'; search.value = ''; renderSpecs(); search.focus();
+  // Touch browsers do not consistently focus buttons on tap.
+  table.addEventListener('click', event => {
+    event.target.closest('.guide-swatch')?.focus({ preventScroll: true });
+  });
+  table.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && event.target.matches('.guide-swatch')) event.target.blur();
   });
   renderSpecs();
 })();

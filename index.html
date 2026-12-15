@@ -27,10 +27,10 @@
   <script src="home-sections.js?v=7072a4433f3d"></script>
   <link rel="stylesheet" href="css/theme.css?v=0c1edc953e93">
   <link rel="stylesheet" href="css/styles.css?v=4e5eab1f3a82">
-  <link rel="stylesheet" href="css/pages.css?v=6190868cffe6">
+  <link rel="stylesheet" href="css/pages.css?v=2efeb486b258">
   <link rel="stylesheet" href="css/page-heading.css?v=1f3fe741a5a1">
   <link rel="stylesheet" href="css/tool-pages.css?v=ba2bbea958ec">
-  <link rel="stylesheet" href="css/guide.css?v=dc8c2bb8b4ec">
+  <link rel="stylesheet" href="css/guide.css?v=f30bd4ce82b2">
   <link rel="stylesheet" href="css/competition.css?v=7a3528b9bbca">
   <link rel="stylesheet" href="css/brand.css?v=a4f7d55bcf8b">
   <link rel="stylesheet" href="css/brand-profile.css?v=829aec635435">
@@ -43,13 +43,15 @@
   <link rel="stylesheet" href="css/button-effects.css?v=04497874eefa">
   <link rel="stylesheet" href="css/footer.css?v=4de0c03db608">
   <link rel="stylesheet" href="css/navigation-season.css?v=bb9b1e87752a">
-  <link rel="stylesheet" href="css/commerce-season.css?v=6f4f9fb9dbc9">
-  <script src="guide-data.js?v=20261130-brand" defer></script>
-  <script src="site-data.js?v=6d765e81523a" defer></script>
+  <link rel="stylesheet" href="css/commerce-season.css?v=60ffdb2c73c4">
+  <link rel="stylesheet" href="css/custom-discs.css?v=865501f25134">
+  <script src="guide-data.js?v=ce090e025d57" defer></script>
+  <script src="site-data.js?v=efd3fee678c0" defer></script>
   <script src="guide-images.js?v=20261130-brand" defer></script>
   <script src="shop-images.js?v=20261119-bright2" defer></script>
-  <script src="guide.js?v=20261208-gold" defer></script>
-  <script src="app.js?v=655743f23f97" defer></script>
+  <script src="guide.js?v=6b42dcb24e36" defer></script>
+  <script src="app.js?v=84484db77aae" defer></script>
+  <script src="custom-discs.js?v=eaf2290ec565" defer></script>
   <script src="compare.js?v=18a40e14c415" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
   <script src="review-photo-dots.js?v=691f4bab7d67" defer></script>
@@ -410,13 +412,108 @@
     <section data-page="shop" hidden aria-labelledby="shop-title">
       <header class="page-intro container">
         <h1 id="shop-title">Hyperflite SHOP</h1>
-        <p>Hyperflite 원반과 Skyhoundz Korea 굿즈를 만나보세요.</p>
+        <p>세계 챔피언들이 반려견을 위해 설계한 반려견 전용 원반</p>
       </header>
       <section class="products-section container section compact-section">
         <nav class="shop-browse" aria-label="상품 분류"><div class="shop-browse-groups" id="shop-browse-groups"></div><div class="shop-browse-items" id="shop-browse-items"></div></nav>
-        <div class="shop-results-heading"><h2 id="shop-category-title">전체 상품</h2><span id="product-count" aria-live="polite"></span></div>
-        <div class="product-grid" id="product-grid"></div>
-        <div class="shop-help"><a href="#guide/compare">제품 차이가 궁금하다면, 제품 비교 <svg><use href="#arrow"/></svg></a></div>
+        <div id="shop-catalog">
+          <div class="shop-results-heading"><h2 id="shop-category-title">전체 상품</h2><span id="product-count" aria-live="polite"></span></div>
+          <div class="product-grid" id="product-grid"></div>
+          <div class="shop-help"><a href="#guide/compare">제품 차이가 궁금하다면, 제품 비교 <svg><use href="#arrow"/></svg></a></div>
+        </div>
+        <section class="custom-discs" aria-labelledby="custom-title" hidden>
+          <h2 id="custom-title" tabindex="-1">커스텀 원반 주문 안내</h2>
+          <p>Hyperflite 원반에 클럽 로고나 나만의 로고를 인쇄할 수 있습니다.</p>
+          <div class="custom-config">
+            <figure class="custom-preview">
+              <div class="custom-disc">
+                <img width="1600" height="1600" alt="" loading="lazy">
+                <span class="custom-imprint" aria-hidden="true">Your <b>Logo</b> Here</span>
+              </div>
+              <figcaption aria-live="polite">
+                <strong id="custom-imprint-size"></strong>
+                <span id="custom-disc-size"></span>
+              </figcaption>
+            </figure>
+            <div class="custom-options">
+              <label for="custom-model">원반 모델</label>
+              <select id="custom-model"></select>
+              <fieldset>
+                <legend>원반 색상</legend>
+                <div class="custom-colors" id="custom-colors"></div>
+              </fieldset>
+              <label for="custom-foil">로고 인쇄 색상</label>
+              <div class="custom-foil-field">
+                <select id="custom-foil">
+                  <option value="white">화이트</option>
+                  <option value="black">블랙</option>
+                  <option value="aqua">아쿠아</option>
+                  <option value="blue">블루</option>
+                  <option value="gold">골드</option>
+                  <option value="green">그린</option>
+                  <option value="purple">퍼플</option>
+                  <option value="rainbow">레인보우</option>
+                  <option value="red">레드</option>
+                  <option value="silver">실버</option>
+                </select>
+              </div>
+              <p class="custom-color-note" aria-live="polite">실제 원반과 인쇄 색상은 화면과 다를 수 있습니다.</p>
+              <fieldset class="custom-design">
+                <legend>로고 준비 방법</legend>
+                <div class="custom-design-options">
+                  <label><input type="radio" name="custom-design" value="file" checked>파일 직접 제공</label>
+                  <label><input type="radio" name="custom-design" value="service">디자인 의뢰</label>
+                </div>
+                <p id="custom-design-note" aria-live="polite"></p>
+              </fieldset>
+              <button type="button" class="button button-primary" data-open-inquiry aria-haspopup="dialog" aria-controls="inquiry-dialog">
+                <svg aria-hidden="true"><use href="#mail"/></svg>견적 문의 메일 쓰기
+              </button>
+            </div>
+          </div>
+          <section class="custom-terms" aria-label="주문 수량과 제작 비용 및 일정">
+            <dl class="custom-specs">
+              <div class="custom-minimum"><dt>최소 주문 수량</dt><dd><b>100</b>장</dd></div>
+              <div><dt>제작 기간</dt><dd>시안 승인 후 약 2주</dd></div>
+              <div><dt>국제 배송 기간</dt><dd>약 1~2주<small>통관이나 현지 운송 사정에 따라 더 걸릴 수 있습니다.</small></dd></div>
+            </dl>
+            <div class="custom-price">
+              <p>원반 가격에는 <strong>기본 1색 인쇄</strong>가 포함되며, 인쇄판 제작비 <strong>US$99</strong>가 별도로 듭니다. 인쇄 색상을 하나 더할 때마다 인쇄판 제작비 <strong>US$99</strong>와 원반 한 장당 <strong>US$0.25</strong>가 추가됩니다.</p>
+              <p>원반 가격과 배송비는 모델과 수량, 배송지에 따라 달라집니다. 견적서에는 배송비와 부가세를 포함한 총액을 안내합니다.</p>
+            </div>
+          </section>
+          <div class="custom-guide">
+            <section>
+              <h3>주문 절차</h3>
+              <p>Hyperflite Korea가 주문 상담부터 접수, 미국 본사 발주까지 맡습니다.</p>
+              <ol class="custom-steps">
+                <li><strong>원반과 로고 옵션 선택</strong>원반 모델과 색상, 인쇄 색상을 고른 뒤 로고 파일을 직접 제공할지 디자인을 의뢰할지 선택해 주세요.</li>
+                <li><strong>견적 요청</strong>‘견적 문의 메일 쓰기’를 눌러 선택한 옵션을 확인해 주세요. Gmail이나 메일 앱에서 색상별 수량과 문의 사항을 적어 보내 주세요.</li>
+                <li><strong>견적 확인과 결제</strong>제작 일정과 견적을 확인한 뒤 선결제로 주문을 확정해 주세요. 디자인을 의뢰하시면 작업 범위와 비용도 견적에 포함됩니다.</li>
+                <li><strong>로고 파일 전달과 시안 확인</strong>
+                  인쇄용 로고 파일을 보내 주시면 Hyperflite Korea가 미국 본사에 승인을 요청합니다.<br>
+                  디자인을 의뢰하시면 로고를 제작한 뒤 고객님의 최종 확인을 거쳐 본사 승인을 받습니다.
+                </li>
+                <li><strong>인쇄와 배송</strong>미국 조지아주 본사 승인 후 인쇄판을 만들어 원반에 인쇄합니다. Hyperflite Korea가 통관을 마친 뒤 국내 배송을 진행합니다.</li>
+              </ol>
+            </section>
+            <section>
+              <h3>로고 파일을 직접 준비할 때</h3>
+              <ul class="custom-artwork">
+                <li><strong>AI, EPS, PDF</strong> 형식의 벡터 파일을 보내 주세요. JPG, PNG, GIF, PSD 파일로는 인쇄판을 만들 수 없습니다.</li>
+                <li>회색이나 음영 없이 흑백으로 작업하고 글자는 윤곽선으로 변환해 주세요.</li>
+                <li>선은 <strong>1pt 이상</strong> 두께로 그려 주세요. 여러 색을 쓸 때는 서로 닿지 않도록 색과 색 사이를 <strong>3pt 이상</strong> 띄워 주세요.</li>
+                <li>넓은 면을 한 색으로 채우면 인쇄가 고르지 않을 수 있습니다. 원반 중앙은 동전 크기만큼 비워 두는 것이 좋습니다.</li>
+              </ul>
+              <h3>유의사항</h3>
+              <ul class="custom-artwork">
+                <li>커스텀 원반은 선결제 후 제작합니다.</li>
+                <li>시안 작업과 수정, 국제 배송, 통관에 걸리는 시간은 원반 제작 기간에 포함되지 않습니다.</li>
+                <li>두 가지 이상 색으로 인쇄하면 완성 수량이 주문 수량보다 최대 15% 많거나 적을 수 있습니다.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
       </section>
     </section>
 
@@ -431,14 +528,32 @@
         </figure>
         <div class="guide-opening"><div><h2>크기를 고르고, 소재를 살펴보세요.</h2><p>시리즈는 원반의 크기를, 소재는 촉감과 내구성을 정합니다. 반려견의 입 크기와 무는 습관에 맞춰 선택해 보세요.</p></div></div>
         <nav class="guide-contents" aria-label="오버뷰 목차"><a href="#guide/sizes">크기 선택</a><a href="#guide/materials">소재 선택</a><a href="#guide/lineup">전체 라인업</a><a href="#guide/design">제품 설계와 소재</a><a href="#guide/specs">제품 규격</a></nav>
-        <section class="guide-section" id="guide-sizes" aria-labelledby="guide-sizes-title"><h2 id="guide-sizes-title">크기 선택</h2><div class="guide-size-list"><div class="guide-size-row"><div><h3>아주 작은 반려견</h3><p>어깨높이 13인치(약 33cm) 미만</p></div><div class="guide-size-models"><a href="#shop/family/nano"><img src="assets/overview/Nano-Competition-Standard-Blue-150x150.png" alt="Hyperflite Nano Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Nano 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>4″ · 10.2 cm</span></a><div class="guide-size-model"><img src="assets/overview/Macro-Competition-Standard-Blue-150x150.png" alt="Hyperflite Macro Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Macro 원반</strong><span>5″ · 12.7 cm</span></div></div></div><div class="guide-size-row"><div><h3>소형견 또는 체고가 낮은 반려견</h3><p>어깨높이 13~17인치(약 33~43cm)</p><p>견종 예시 · 푸들, 비숑 프리제, 웰시 코기</p></div><div class="guide-size-models"><a href="#shop/family/pup"><img src="assets/overview/Pup-Competition-Standard-Black-150x150.png" alt="Hyperflite Pup Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Pup 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>7″ · 17.8 cm</span></a><a href="#shop/family/z-pup"><img src="assets/overview/Z-Pup-Competition-Standard-Blue3-150x150.png" alt="Hyperflite Z-Pup Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Z-Pup 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>7.25″ · 18.4 cm</span></a></div></div><div class="guide-size-row"><div><h3>표준 체급</h3><p>어깨높이 17인치(약 43cm) 이상</p><p>견종 예시 · 보더콜리, 오스트레일리안 셰퍼드, 휘핏</p></div><div class="guide-size-models"><a href="#shop/family/maxq"><img src="assets/overview/MaxQ-Competition-Standard-Blue-150x150.png" alt="Hyperflite MaxQ Competition Standard 원반" width="150" height="150" loading="lazy"><strong>MaxQ 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>8.5″ · 21.59 cm</span></a><a href="#shop/family/k-10"><img src="assets/overview/K-10-Competition-Standard-Black-150x150.png" alt="Hyperflite K-10 Competition Standard 원반" width="150" height="150" loading="lazy"><strong>K-10 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>8.75″ · 22.23 cm</span></a><a href="#shop/family/z-disc"><img src="assets/overview/Z-Disc-Competition-Standard-Blue2-150x150.png" alt="Hyperflite Z-Disc Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Z-Disc 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>9.25″ · 23.5 cm</span></a></div></div><div class="guide-size-row"><div><h3>체고가 높은 반려견 또는 사람용</h3><p>어깨높이 28인치(약 71cm) 이상</p><p>Alpha Competition Standard 원반은 사람의 프리스타일 연습에도 쓸 수 있습니다.</p><p>견종 예시 · 저먼 셰퍼드, 벨지안 말리노이즈</p></div><div class="guide-size-models"><a href="#shop/family/alpha"><img src="assets/overview/Alpha-Competition-Standard-150x150.png" alt="Hyperflite Alpha Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Alpha 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>10″ · 25.4 cm</span></a></div></div></div></section>
+        <section class="guide-section" id="guide-sizes" aria-labelledby="guide-sizes-title"><h2 id="guide-sizes-title">크기 선택</h2><div class="guide-size-list"><div class="guide-size-row"><div><h3>아주 작은 반려견</h3><p>어깨높이 13인치(약 33cm) 미만</p></div><div class="guide-size-models"><a href="#shop/family/nano"><img src="assets/overview/Nano-Competition-Standard-Blue-150x150.png" alt="Hyperflite Nano Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Nano 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>4″ · 10.2 cm</span></a><div class="guide-size-model"><img src="assets/overview/Macro-Competition-Standard-Blue-150x150.png" alt="Hyperflite Macro Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Macro 원반</strong><span>5″ · 12.7 cm</span></div></div></div><div class="guide-size-row"><div><h3>소형견 또는 체고가 낮은 반려견</h3><p>어깨높이 13~17인치(약 33~43cm)</p><p>견종 예시 · 푸들, 비숑 프리제, 웰시 코기</p></div><div class="guide-size-models"><a href="#shop/family/pup"><img src="assets/overview/Pup-Competition-Standard-Black-150x150.png" alt="Hyperflite Pup Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Pup 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>7″ · 17.8 cm</span></a><div class="guide-size-model"><img src="assets/overview/Z-Pup-Competition-Standard-Blue3-150x150.png" alt="Hyperflite Z-Pup Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Z-Pup 원반</strong><span>7.25″ · 18.4 cm</span></div></div></div><div class="guide-size-row"><div><h3>표준 체급</h3><p>어깨높이 17인치(약 43cm) 이상</p><p>견종 예시 · 보더콜리, 오스트레일리안 셰퍼드, 휘핏</p></div><div class="guide-size-models"><a href="#shop/family/maxq"><img src="assets/overview/MaxQ-Competition-Standard-Blue-150x150.png" alt="Hyperflite MaxQ Competition Standard 원반" width="150" height="150" loading="lazy"><strong>MaxQ 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>8.5″ · 21.59 cm</span></a><a href="#shop/family/k-10"><img src="assets/overview/K-10-Competition-Standard-Black-150x150.png" alt="Hyperflite K-10 Competition Standard 원반" width="150" height="150" loading="lazy"><strong>K-10 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>8.75″ · 22.23 cm</span></a><a href="#shop/family/z-disc"><img src="assets/overview/Z-Disc-Competition-Standard-Blue2-150x150.png" alt="Hyperflite Z-Disc Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Z-Disc 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>9.25″ · 23.5 cm</span></a></div></div><div class="guide-size-row"><div><h3>체고가 높은 반려견 또는 사람용</h3><p>어깨높이 28인치(약 71cm) 이상</p><p>Alpha Competition Standard 원반은 사람의 프리스타일 연습에도 쓸 수 있습니다.</p><p>견종 예시 · 저먼 셰퍼드, 벨지안 말리노이즈</p></div><div class="guide-size-models"><a href="#shop/family/alpha"><img src="assets/overview/Alpha-Competition-Standard-150x150.png" alt="Hyperflite Alpha Competition Standard 원반" width="150" height="150" loading="lazy"><strong>Alpha 원반<svg aria-hidden="true"><use href="#arrow"/></svg></strong><span>10″ · 25.4 cm</span></a></div></div></div></section>
         <section class="guide-section" id="guide-materials" aria-labelledby="guide-materials-title"><h2 id="guide-materials-title">소재 선택</h2><p class="guide-section-lead">같은 크기라도 소재에 따라 단단함, 내구성, 물에 뜨는 성질이 달라집니다.</p><div class="guide-material-groups"><section class="guide-material-group"><h3>강하게 무는 반려견을 위한 소재</h3><article class="guide-material"><div class="guide-material-heading"><img src="assets/overview/K-10-Jawz-Black-150x150.png" alt="Hyperflite K-10 Jawz 원반" width="150" height="150" loading="lazy"><div><h4>Jawz</h4><p>관통에 강한 놀이·경기용 소재입니다. K-10 Jawz 원반과 Pup Jawz 원반에는 Glow(야광) 색상이 있습니다.</p></div></div><dl><div><dt>단단함</dt><dd>중간 · Medium</dd></div><div><dt>관통 저항성</dt><dd>있음</dd></div><div><dt>물에 뜨나요?</dt><dd>뜨지 않아요</dd></div></dl><div class="guide-durability"><span>상대 내구성</span><strong>100%</strong><progress class="guide-durability-track" aria-hidden="true" max="100" value="100"></progress></div></article><article class="guide-material"><div class="guide-material-heading"><img src="assets/overview/K-10-X-Comp2-150x150.png" alt="Hyperflite K-10 X-Comp 원반" width="150" height="150" loading="lazy"><div><h4>X-Comp</h4><p>더 단단한 촉감과 장거리 던지기를 위한 소재.</p></div></div><dl><div><dt>단단함</dt><dd>매우 단단함 · Stiff</dd></div><div><dt>관통 저항성</dt><dd>있음</dd></div><div><dt>물에 뜨나요?</dt><dd>뜨지 않아요</dd></div></dl><div class="guide-durability"><span>상대 내구성</span><strong>90%</strong><progress class="guide-durability-track" aria-hidden="true" max="100" value="90"></progress></div></article><article class="guide-material"><div class="guide-material-heading"><img src="assets/overview/K-10-HyperFlex-disc-150x150.png" alt="Hyperflite K-10 HyperFlex 원반" width="150" height="150" loading="lazy"><div><h4>HyperFlex</h4><p>잘 휘어지는 소재. 퍼피와 민감한 입을 고려한 선택.</p></div></div><dl><div><dt>단단함</dt><dd>유연함 · Flexible</dd></div><div><dt>관통 저항성</dt><dd>있음</dd></div><div><dt>물에 뜨나요?</dt><dd>뜨지 않아요</dd></div></dl><div class="guide-durability"><span>상대 내구성</span><strong>80%</strong><progress class="guide-durability-track" aria-hidden="true" max="100" value="80"></progress></div></article></section><section class="guide-material-group"><h3>부드럽게 무는 반려견을 위한 소재</h3><article class="guide-material"><div class="guide-material-heading"><img src="assets/overview/K-10-Competition-Standard-Black-150x150.png" alt="Hyperflite K-10 Competition Standard 원반" width="150" height="150" loading="lazy"><div><h4>Competition Standard</h4><p>탄탄한 기본 경기용 소재입니다. K-10 Competition Standard 원반과 Pup Competition Standard 원반에는 Glow(야광) 색상이 있습니다.</p></div></div><dl><div><dt>단단함</dt><dd>단단함 · Rigid</dd></div><div><dt>관통 저항성</dt><dd>없음</dd></div><div><dt>물에 뜨나요?</dt><dd>떠요</dd></div></dl><div class="guide-durability"><span>상대 내구성</span><strong>40%</strong><progress class="guide-durability-track" aria-hidden="true" max="100" value="40"></progress></div></article><article class="guide-material"><div class="guide-material-heading"><img src="assets/overview/K-10-SofFlite2-150x150.png" alt="Hyperflite K-10 SofFlite 원반" width="150" height="150" loading="lazy"><div><h4>SofFlite</h4><p>퍼피·노령견과 부드러운 촉감을 선호하는 반려견을 위한 소재.</p></div></div><dl><div><dt>단단함</dt><dd>부드러움 · Soft</dd></div><div><dt>관통 저항성</dt><dd>없음</dd></div><div><dt>물에 뜨나요?</dt><dd>떠요</dd></div></dl><div class="guide-durability"><span>상대 내구성</span><strong>35%</strong><progress class="guide-durability-track" aria-hidden="true" max="100" value="35"></progress></div></article><article class="guide-material"><div class="guide-material-heading"><img src="assets/overview/K-10-FrostBite2-150x150.png" alt="Hyperflite K-10 FrostBite 원반" width="150" height="150" loading="lazy"><div><h4>FrostBite</h4><p>추운 날의 놀이를 위한 부드러운 소재.</p></div></div><dl><div><dt>단단함</dt><dd>부드러움 · Soft</dd></div><div><dt>관통 저항성</dt><dd>없음</dd></div><div><dt>물에 뜨나요?</dt><dd>떠요</dd></div></dl><div class="guide-durability"><span>상대 내구성</span><strong>40%</strong><progress class="guide-durability-track" aria-hidden="true" max="100" value="40"></progress></div></article></section></div><p class="guide-note">내구성은 Jawz를 100%로 둔 제조사의 상대 지표입니다. 손상되지 않는다는 의미는 아니며 반려견마다 사용 결과가 다릅니다.</p></section>
         <section class="guide-section" id="guide-lineup" aria-labelledby="guide-lineup-title"><h2 id="guide-lineup-title">전체 라인업</h2><p class="guide-section-lead">시리즈와 소재의 조합을 사진으로 확인하세요.</p><div class="guide-table-scroll guide-lineup-scroll" role="region" tabindex="0" aria-label="전체 라인업 표, 좁은 화면에서는 좌우로 스크롤"><table class="guide-table guide-lineup"><caption class="sr-only">시리즈별 제공 소재</caption><thead><tr><th scope="col">시리즈</th><th scope="col">Competition<br>Standard</th><th scope="col">FrostBite</th><th scope="col">HyperFlex</th><th scope="col">Jawz</th><th scope="col">SofFlite</th><th scope="col">X-Comp</th></tr></thead><tbody id="guide-lineup-body"></tbody></table></div><p class="guide-table-hint">좁은 화면에서는 표를 좌우로 밀어 확인하세요.</p></section>
         <p class="guide-note guide-photo-note">개별 제품 사진은 실제 크기 비율이 아닙니다.</p>
       </div>
       <section class="brand-design" id="guide-design" aria-labelledby="guide-design-title"></section>
       <div class="container">
-        <section class="guide-section" id="guide-specs" aria-labelledby="guide-specs-title"><h2 id="guide-specs-title">제품 규격</h2><form class="guide-spec-filters" id="guide-spec-form" role="search" aria-label="제품 규격 검색"><div><label for="guide-spec-series">시리즈</label><select id="guide-spec-series"><option value="all">전체 시리즈</option></select></div><div><label for="guide-spec-search">제품명 또는 색상</label><input id="guide-spec-search" type="search" placeholder="예: Jawz, 하이퍼플렉스, 노랑" autocomplete="off"></div><p id="guide-spec-count" role="status"></p></form><div class="guide-table-scroll" id="guide-spec-table-wrap" role="region" tabindex="0" aria-label="제품 규격 표, 좌우와 아래로 스크롤"><table class="guide-table guide-specs"><caption class="sr-only">Hyperflite 공식 오버뷰 제품 규격</caption><thead><tr><th scope="col">제품명</th><th scope="col">소재</th><th scope="col">지름</th><th scope="col">무게</th><th scope="col">색상</th></tr></thead><tbody id="guide-spec-body"></tbody></table></div><div class="guide-specs-empty" id="guide-spec-empty" hidden><p>조건에 맞는 제품이 없습니다.</p><button class="tool-reset" type="button" data-reset-specs>검색 조건 초기화</button></div><p class="guide-table-hint">좁은 화면에서는 표를 좌우로 밀어 확인하세요.</p><p class="guide-note">지름과 무게는 근삿값입니다. 색상은 미국 공식 라인업 기준이며 국내 판매 구성과 가격은 SHOP에서 안내합니다.</p></section>
+        <section class="guide-section" id="guide-specs" aria-labelledby="guide-specs-title">
+          <h2 id="guide-specs-title">제품 규격</h2>
+          <div class="guide-spec-filters">
+            <div>
+              <label for="guide-spec-series">시리즈</label>
+              <select id="guide-spec-series"><option value="all">전체 시리즈</option></select>
+            </div>
+            <p id="guide-spec-count" role="status"></p>
+          </div>
+          <div class="guide-table-scroll" id="guide-spec-table-wrap" role="region" tabindex="0" aria-label="제품 규격 표, 좌우와 아래로 스크롤">
+            <table class="guide-table guide-specs">
+              <caption class="sr-only">Hyperflite 원반 제품 규격</caption>
+              <thead><tr><th scope="col">제품명</th><th scope="col">소재</th><th scope="col">지름</th><th scope="col">무게</th><th scope="col">색상</th></tr></thead>
+              <tbody id="guide-spec-body"></tbody>
+            </table>
+          </div>
+          <p class="guide-table-hint">좁은 화면에서는 표를 좌우로 밀어 확인하세요.</p>
+          <p class="guide-note">지름과 무게는 근삿값입니다. 색상은 미국 공식 제품 사진을 기준으로 표시해 실물과 다를 수 있습니다. 국내 판매 제품은 SHOP에서 확인하세요.</p>
+        </section>
         <div class="guide-next"><div><h2>관심 있는 제품을 나란히 비교해 보세요.</h2><p>제품을 선택하고 크기·무게·소재의 차이를 확인하세요.</p></div><a class="button button-primary" href="#guide/compare">제품 비교 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 
       </div>
@@ -602,7 +717,7 @@
           <div class="section-heading"><div><h2>클럽 · 팀 둘러보기</h2><p>클럽명이나 활동 지역으로 검색하세요.</p></div><span id="club-count" aria-live="polite"></span></div>
           <div class="club-filters">
             <div><label for="club-region">권역</label><select id="club-region"><option value="all">전체 지역</option></select></div>
-            <div hidden><label for="club-locality">활동 도시</label><select id="club-locality"><option value="all">전체 도시</option></select></div>
+            <div><label for="club-locality">활동 도시</label><select id="club-locality"><option value="all">전체 도시</option></select></div>
             <div class="club-search"><label for="club-search">클럽 검색</label><input id="club-search" type="search" placeholder="클럽명 또는 도시명" autocomplete="off"></div>
           </div>
           <div id="club-list" aria-live="polite"></div>
@@ -680,6 +795,21 @@
       </section>
     </div>
   </footer>
+  <dialog id="inquiry-dialog" aria-labelledby="inquiry-title">
+    <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="메일 미리보기 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="inquiry-title">견적 문의 메일 미리보기</h2>
+    <dl>
+      <dt>받는 사람</dt><dd id="inquiry-to">hyperflitekorea@gmail.com</dd>
+      <dt>제목</dt><dd id="inquiry-subject"></dd>
+    </dl>
+    <div id="inquiry-body"></div>
+    <div class="custom-mail-actions">
+      <a class="button button-primary" id="inquiry-gmail" target="_blank" rel="noopener noreferrer" aria-label="Gmail에서 쓰기 (새 창)">Gmail에서 쓰기 <svg aria-hidden="true"><use href="#arrow-up"/></svg></a>
+      <a class="custom-mail-link" id="inquiry-compose">기본 메일 앱</a>
+      <button type="button" class="custom-mail-link" id="inquiry-copy">본문 복사</button>
+    </div>
+    <p role="status" id="inquiry-status"></p>
+  </dialog>
   <dialog id="product-dialog" aria-labelledby="product-title"><button class="icon-button dialog-close" data-close-dialog aria-label="제품 상세 닫기"><svg><use href="#close"/></svg></button><div id="product-dialog-content"></div></dialog>
   <dialog id="search-dialog" aria-labelledby="search-title"><button class="icon-button dialog-close" data-close-dialog aria-label="검색 닫기"><svg><use href="#close"/></svg></button><h2 id="search-title">어떤 상품을 찾으세요?</h2><label class="search-label" for="search-input">제품명 또는 원하는 특징</label><div class="search-input-wrap"><svg><use href="#search"/></svg><input type="search" id="search-input" placeholder="예: HyperFlex, 티셔츠, 키링" autocomplete="off"></div><div id="search-results" aria-live="polite"></div></dialog>
   <dialog id="cart-dialog" aria-labelledby="cart-title"><button class="icon-button dialog-close" data-close-dialog aria-label="장바구니 닫기"><svg><use href="#close"/></svg></button><h2 id="cart-title">장바구니</h2><div id="cart-content"></div></dialog>
