@@ -396,7 +396,7 @@ html:has([data-page="home"]:not([hidden])) {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(1 14 14 / 86%), rgb(2 17 16 / 70%) 18%, rgb(3 21 18 / 42%) 32%, transparent 49%);
+  background: linear-gradient(90deg, #000, rgb(0 0 0 / 83%) 16%, rgb(0 0 0 / 43%) 32%, transparent 46%);
 }
 .home-club-content {
   grid-area: 1 / 1 / 2 / -1;
