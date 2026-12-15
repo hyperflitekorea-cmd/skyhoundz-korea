@@ -1110,10 +1110,64 @@ button:disabled {
   opacity: .6;
   transform: none!important;
 }
+.product-dialog-info .product-dialog-specs {
+  margin-bottom: 0;
+  padding-block: 15px;
+}
+.product-colors {
+  padding-block: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.product-color-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+.product-color-row + .product-color-row {
+  margin-top: 4px;
+}
+.product-color-row strong {
+  min-width: 3.8em;
+  font-weight: 600;
+}
+.product-colors .guide-swatches {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.product-colors .guide-swatch {
+  width: 33px;
+  height: 36px;
+}
+.product-colors .guide-swatch::before {
+  width: 25px;
+}
+.product-colors p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+@media (max-width: 420px) {
+  .product-color-row {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .product-colors .guide-swatch {
+    position: static;
+    width: min(35px, calc((100% - 12px) / 7));
+  }
+  .product-colors .guide-swatch:is(:hover, :focus)::after {
+    inset: 0 0 auto auto;
+    padding-block: 0;
+  }
+  .product-colors .guide-swatches {
+    width: 100%;
+  }
+}
 .product-options {
-  margin-top: 22px;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
+  margin-top: 18px;
   font-size: 13px;
 }
 .product-options label {

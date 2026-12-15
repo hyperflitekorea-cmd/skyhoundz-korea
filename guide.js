@@ -1,6 +1,27 @@
 (() => {
   'use strict';
   const specs = window.DISC_OVERVIEW_SPECS;
+  const contents = document.querySelector('.guide-contents');
+  const sections = Array.from(contents.querySelectorAll('a'), link => ({
+    link,
+    target: document.getElementById(link.hash.slice(1).replace('/', '-')),
+  }));
+  let current = contents.querySelector('[aria-current]');
+  function updateContents() {
+    if (document.body.dataset.currentPage !== 'guide') return;
+    const threshold = contents.getBoundingClientRect().bottom + 12;
+    let active = sections[0].link;
+    for (const { link, target } of sections) {
+      if (target.getBoundingClientRect().top > threshold) break;
+      active = link;
+    }
+    if (current === active) return;
+    current?.removeAttribute('aria-current');
+    active.setAttribute('aria-current', 'location');
+    current = active;
+  }
+  window.addEventListener('scroll', updateContents, { passive: true });
+  new ResizeObserver(updateContents).observe(contents.closest('.disc-guide'));
   // The manufacturer guide stays complete even when the Korean SHOP selection changes.
   const series = [...new Set(specs.map(row => row.family))].map(id => {
     const rows = specs.filter(row => row.family === id);
@@ -41,27 +62,28 @@
   const filter = document.querySelector('#guide-spec-series');
   const table = document.querySelector('#guide-spec-table-wrap');
   filter.innerHTML += series.map(family => `<option value="${family.id}">${family.label} 원반</option>`).join('');
-  function renderColors(colors) {
+  // Keep the product dialog and the specifications table on the same palette.
+  window.renderDiscSwatches = function (colors) {
     const swatches = Object.entries(colors).map(([name, hex]) =>
       `<button type="button" class="guide-swatch" style="--swatch:${hex}" aria-label="${name}"></button>`
     );
     return `<div class="guide-swatches">${swatches.join('')}</div>`;
-  }
+  };
   function renderSpecs() {
     const filtered = specs.filter(row => filter.value === 'all' || row.family === filter.value);
     document.querySelector('#guide-spec-body').innerHTML = filtered.map(row => {
       const name = `${row.series} ${row.material} 원반`;
-      return `<tr><th scope="row">${shopLink(row.family, row.material, name)}</th><td>${row.material}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${renderColors(row.colors)}</td></tr>`;
+      return `<tr><th scope="row">${shopLink(row.family, row.material, name)}</th><td>${row.material}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${window.renderDiscSwatches(row.colors)}</td></tr>`;
     }).join('');
     document.querySelector('#guide-spec-count').textContent = `${filtered.length}개 제품`;
     table.scrollTo({ top: 0, left: 0 });
   }
   filter.addEventListener('change', renderSpecs);
   // Touch browsers do not consistently focus buttons on tap.
-  table.addEventListener('click', event => {
+  document.addEventListener('click', event => {
     event.target.closest('.guide-swatch')?.focus({ preventScroll: true });
   });
-  table.addEventListener('keydown', event => {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && event.target.matches('.guide-swatch')) event.target.blur();
   });
   renderSpecs();

@@ -63,10 +63,11 @@
       seriesName: series.name,
       size,
       weight: spec.weight,
+      colors: spec.colors,
+      limitedColors: spec.limitedColors,
       description: [
         formulationDescriptions[item.id],
         ['z-disc', 'z-pup'].includes(series.id) && '윗면에는 동심원 모양의 그립이 있고 아랫면에는 손가락이 닿는 부분에 미끄럼을 줄이는 질감이 있습니다.',
-        Object.hasOwn(spec.colors, 'Glow(야광)') && '미국 본사 색상 옵션에 Glow(야광)가 있습니다.',
         '던지고 받는 놀이와 훈련용으로 사용하고, 씹는 장난감으로 주지 마세요.',
         ['jawz', 'hyperflex', 'x-comp'].includes(item.id) && '관통 저항성이 있는 소재도 손상될 수 있으니 사용 전 원반 상태를 확인하세요.',
       ].filter(Boolean).join(' '),
@@ -369,8 +370,17 @@
             <div><dt>무게</dt><dd>${product.weight}</dd></div>
           </dl>
 
+          <div class="product-colors">
+            <div class="product-color-row" role="group" aria-label="색상">
+              <strong>색상</strong>${window.renderDiscSwatches(product.colors)}
+            </div>
+            ${product.limitedColors ? `<div class="product-color-row" role="group" aria-label="한정 색상">
+              <strong>한정 색상</strong>${window.renderDiscSwatches(product.limitedColors)}
+            </div>` : ''}
+            <p>국내 판매 색상은 입고 시 안내합니다.</p>
+          </div>
+
           ${product.requestOnly ? renderStockRequest(product) : `<form class="product-options" id="product-options-form" data-product-id="${product.id}">
-            <p class="product-color-note"><strong>색상</strong> 현재 이미지는 대표 색상입니다. 판매 색상은 입고 시 안내합니다.</p>
             <label for="product-quantity">수량</label>
             <div class="quantity-control">
               <button type="button" data-quantity-step="-1" aria-label="수량 줄이기">−</button>
@@ -786,7 +796,7 @@
       requestAnimationFrame(() => {
         const target = category ? document.querySelector('.record-categories') : sub ? document.getElementById(`${route}-${sub}`) : null;
         if (!initial) {
-          const sectionHeading = (route === 'competition' || route === 'training') && target?.querySelector('h2');
+          const sectionHeading = ['competition', 'training', 'guide'].includes(route) && target?.querySelector('h2');
           if (sectionHeading) sectionHeading.tabIndex = -1;
           const categoryLink = category && target?.querySelector('[aria-current]');
           (categoryLink || sectionHeading || pageHeading || document.querySelector('#main'))?.focus({ preventScroll: true });
