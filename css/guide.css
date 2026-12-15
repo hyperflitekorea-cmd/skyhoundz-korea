@@ -28,36 +28,12 @@
 .disc-tools .guide-subnav + .page-heading {
   padding-top: 32px;
 }
-.guide-opening {
-  padding-block: 36px;
-}
-.guide-opening h2 {
-  font-size: clamp(24px,2.2vw,30px);
-  line-height: 1.35;
-  letter-spacing: -.03em;
-}
-.guide-opening p {
-  margin-top: 16px;
-  color: var(--muted);
-  line-height: 1.8;
-  max-width: 55ch;
-}
 .guide-size-chart {
   margin: 24px 0 0;
 }
-.guide-chart-toolbar {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.guide-chart-toolbar p {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-.guide-chart-toolbar button {
+#guide-chart-zoom {
+  margin-left: auto;
+  align-self: center;
   min-height: 44px;
   padding: 10px 16px;
   border: 1px solid var(--line);
@@ -67,8 +43,8 @@
   font-size: 13px;
   flex-shrink: 0;
 }
-.guide-chart-toolbar button:hover,
-.guide-chart-toolbar button[aria-pressed="true"] {
+#guide-chart-zoom:hover,
+#guide-chart-zoom[aria-pressed="true"] {
   background: var(--pale);
   color: var(--accent-dark);
   border-color: var(--accent-dark);
@@ -93,16 +69,6 @@
 .guide-chart-viewport.is-zoomed > img {
   width: 2560px;
 }
-.guide-size-chart figcaption {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-top: 16px;
-}
-.guide-size-chart figcaption a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 :root {
   --guide-contents-height: 74px;
 }
@@ -118,7 +84,7 @@ html:has(body[data-current-page="guide"]) {
 }
 .guide-contents .container {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr) minmax(0, 1fr);
   height: calc(var(--guide-contents-height) - 20px);
   border-radius: 6px;
   background: var(--soft);
@@ -603,21 +569,8 @@ html:has(body[data-current-page="guide"]) {
     margin-top: 16px;
     gap: 24px;
   }
-  .guide-opening {
-    padding-block: 28px;
-  }
-  .guide-opening h2 {
-    max-width: none;
-  }
-  .guide-chart-toolbar {
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .guide-chart-toolbar p {
-    font-size: 13px;
-  }
-  .guide-chart-toolbar button {
-    padding: 10px 12px;
+  #guide-chart-zoom {
+    padding: 8px;
   }
   :root {
     --guide-contents-height: 108px;
