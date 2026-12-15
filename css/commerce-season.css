@@ -29,6 +29,9 @@
 .product-card[data-family="specials"] .product-image-button {
   border: 2px solid var(--gold-edge);
 }
+.product-card[data-family="specials"] .product-meta h3 button {
+  text-wrap: balance;
+}
 .product-event-tag {
   position: absolute;
   top: clamp(9px, 1.2vw, 16px);
