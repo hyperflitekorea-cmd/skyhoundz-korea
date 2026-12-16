@@ -149,6 +149,140 @@ html:has([data-page="home"]:not([hidden])) {
     transition: background-size .22s ease-out;
   }
 }
+/* Keep the event near the distributor when the hero photo reaches its full height. */
+@media (min-width: 761px) {
+  .home-opening:has(+ .home-events) {
+    max-height: calc(66.6vw + 13rem);
+  }
+}
+.home-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.home-event {
+  container-type: inline-size;
+  position: relative;
+  padding: clamp(28px, 3.25vw, 52px) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.home-event:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -6px;
+}
+.home-event-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  stroke: none;
+}
+.home-event-stars > g {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.45);
+  opacity: .65;
+}
+.home-event-stars > g:nth-of-type(3n + 1) { --star-peak: .63; --star-cycle: 3.6s; }
+.home-event-stars > g:nth-of-type(3n + 2) { --star-peak: .96; --star-cycle: 4.9s; }
+.home-event-stars > g:nth-of-type(3n) { --star-peak: .46; --star-cycle: 2.9s; }
+.home-event-stars > g:nth-of-type(odd) { --star-offset: -1.8s; }
+.home-event-stars > g:nth-of-type(4n) { --star-offset: -3.2s; }
+.home-event-stars > g:nth-of-type(5n) { --star-offset: -.7s; }
+.home-event-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  justify-items: start;
+  align-items: center;
+  gap: 12px 24px;
+}
+.home-event .product-event-tag {
+  position: static;
+  grid-column: 1 / -1;
+}
+.home-event strong {
+  font-size: clamp(27px, 4.5cqi, 56px);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.home-event-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-block: 3px 6px;
+  font-size: clamp(14px, 1.6cqi, 18px);
+  font-weight: 600;
+}
+.home-event-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--gold-foil);
+}
+@container (max-width: 500px) {
+  .home-event-inner { grid-template-columns: 1fr; }
+  .home-event-link { margin-top: 6px; }
+  .home-event-stars > g:nth-of-type(1),
+  .home-event-stars > g:nth-of-type(2),
+  .home-event-stars > g:nth-of-type(4),
+  .home-event-stars > g:nth-of-type(5) { display: none; }
+}
+@media (forced-colors: active) {
+  .home-event-stars { display: none; }
+  .home-event-link { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .home-event-stars > g {
+    animation: event-twinkle var(--star-cycle) ease-in-out var(--star-offset, 0s) infinite;
+  }
+  @keyframes event-twinkle {
+    0%, 62%, 100% { transform: scale(.14); opacity: .24; }
+    26% { transform: scale(var(--star-peak)); opacity: 1; }
+  }
+  .home-event .product-event-tag,
+  .home-event-link::after {
+    background-image: linear-gradient(110deg, transparent 43%, #fffbe3 50%, transparent 57%), var(--gold-foil);
+    background-size: 250% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: event-glint 3.8s ease-in-out infinite;
+  }
+  /* Shine across the label, the lettering and then the action in one cycle. */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .home-event strong {
+      background-image: linear-gradient(106deg,
+        var(--on-accent) 41%, #ffe8a1 45%, #ffd158 48%, #fffce7 50%,
+        #ffda70 51%, #ffedae 55%, var(--on-accent) 59%);
+      background-size: 250% 100%;
+      background-repeat: no-repeat;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: event-title-glint 3.8s linear infinite;
+    }
+  }
+  .home-event-link::after { animation-delay: 1.78s; }
+  @keyframes event-title-glint {
+    0%, 12% { background-position: 100% center; }
+    55%, 100% { background-position: 0 center; }
+  }
+  @keyframes event-glint {
+    0% { background-position: 100% 0, center; }
+    25%, 100% { background-position: 0 0, center; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-event-link svg { transition: transform .45s var(--ease); }
+  .home-event:is(:hover, :focus-visible) .home-event-link svg { transform: translateX(6px); }
+}
 .home-featured {
   display: grid;
   align-content: center;
