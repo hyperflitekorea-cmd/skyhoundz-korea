@@ -58,7 +58,14 @@
 .footer-official-links a {
   display: flex;
   align-items: center;
+  gap: 7px;
   min-height: 28px;
+}
+
+.footer-official-links svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.75;
 }
 
 .footer-official-links a:is(:hover, :focus-visible) {
