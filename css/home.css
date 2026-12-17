@@ -307,7 +307,7 @@ html:has([data-page="home"]:not([hidden])) {
   font-size: 36cqi;
   color: var(--accent);
 }
-.home-disc--winter-package .home-disc-image { background: #edf5ff; }
+.home-disc[data-product="event-winter-package"] .home-disc-image { background: #edf5ff; }
 .home-disc[data-product="event-cs-2027"] .home-disc-image { background: #fff4d9; }
 .home-disc[data-product="k-10-cs-glow"] .home-disc-image { background: #f0f6e7; }
 @media (max-width: 800px) {
