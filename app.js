@@ -49,33 +49,41 @@
     },
   ];
 
-  // One product for each approved series/formulation.
+  // Keep SHOP color selections separate from the complete manufacturer guide.
   const discs = window.SHOP_MENU.flatMap((series) => series.items.map((item) => {
     const existing = legacyProducts.find((product) => product.family === series.id && product.formulation === item.id);
     const spec = window.DISC_OVERVIEW_SPECS.find((row) => row.family === series.id && row.material === item.label);
+    const materialId = item.materialId || item.id;
+    const key = `${series.id}-${item.id}`;
+    const colors = item.color ? { [item.color]: spec.colors[item.color] } : { ...spec.colors };
+    if (item.excludeColor) delete colors[item.excludeColor];
+    const badge = item.lastStock ? 'Last Stock' : key === 'k-10-frostbite' ? '겨울 추천' : '';
     const size = spec.diameter.split(' / ')[1];
     return {
       ...existing,
-      id: existing?.id || `${series.id}-${item.id}`,
+      id: existing?.id || key,
       name: item.name,
       ko: spec.materialKo,
       material: item.label,
       seriesName: series.name,
       size,
       weight: spec.weight,
-      colors: spec.colors,
+      colors,
+      badge,
+      lastStock: item.lastStock,
       limitedColors: spec.limitedColors,
       description: [
-        formulationDescriptions[item.id],
+        formulationDescriptions[materialId],
         ['z-disc', 'z-pup'].includes(series.id) && '윗면에는 동심원 모양의 그립이 있고 아랫면에는 손가락이 닿는 부분에 미끄럼을 줄이는 질감이 있습니다.',
         '던지고 받는 놀이와 훈련용으로 사용하고, 씹는 장난감으로 주지 마세요.',
-        ['jawz', 'hyperflex', 'x-comp'].includes(item.id) && '관통 저항성이 있는 소재도 손상될 수 있으니 사용 전 원반 상태를 확인하세요.',
+        ['jawz', 'hyperflex', 'x-comp'].includes(materialId) && '관통 저항성이 있는 소재도 손상될 수 있으니 사용 전 원반 상태를 확인하세요.',
       ].filter(Boolean).join(' '),
-      image: window.SHOP_IMAGES[`${series.id}-${item.id}`] || existing?.image,
+      image: window.SHOP_IMAGES[key] || existing?.image,
       family: series.id,
       formulation: item.id,
-      requestOnly: stockRequestProductIds.has(`${series.id}-${item.id}`),
-      keywords: `${existing?.keywords || ''} ${series.label} ${spec.materialKo}`,
+      requestOnly: stockRequestProductIds.has(key),
+      keywords: [existing?.keywords, series.label, spec.materialKo, badge, item.color,
+        item.lastStock && 'K-10 Glow K10 CS Glow 글로우 야광 재입고 예정 없음', key === 'k-10-frostbite' && 'K-10 Frost Bite'].filter(Boolean).join(' '),
     };
   }));
   const products = [...window.EVENT_PRODUCTS, ...discs, ...window.GOODS_PRODUCTS];
@@ -159,6 +167,13 @@
       return product.editionLabel
         ? `<span class="product-edition-band" lang="en">${product.editionLabel}</span>`
         : '';
+    }
+
+    function productBadge(product) {
+      if (!product.badge) return '';
+      return product.lastStock
+        ? `<span class="product-badge product-badge--last" lang="en">${product.badge}</span>`
+        : `<span class="product-badge product-badge--winter">${product.badge}</span>`;
     }
 
     function productVisual(product, size = 600) {
@@ -332,14 +347,15 @@
         productGrid.innerHTML = filteredProducts.length
           ? filteredProducts.map((product) => `
               <article class="product-card${product.catalogOnly ? ' product-card--catalog' : ''}" data-family="${product.family}">
-                <button class="product-image-button" type="button" data-product="${product.id}" aria-label="${product.name} 상세 보기">
+                <button class="product-image-button" type="button" data-product="${product.id}" aria-label="${product.name}${product.badge ? ' · ' + product.badge : ''} 상세 보기">
                   ${productVisual(product)}
+                  ${productBadge(product)}
                   ${product.family === 'specials' ? '<span class="product-event-tag" lang="en">EVENT</span>' : ''}
                   ${editionBand(product)}
                   <span class="product-open-icon">${arrow}</span>
                 </button>
                 <div class="product-meta">
-                  <p class="product-series">${product.material}</p>
+                  <p class="product-series">${product.lastStock ? '재입고 예정 없음' : product.material}</p>
                   <h3><button type="button" data-product="${product.id}">${productTitle(product)}</button></h3>
                   ${product.catalogOnly ? '' : `<p class="product-spec">${product.size}<span aria-hidden="true"> / </span>${product.weight}</p>`}
                   ${product.requestOnly ? renderStockRequest(product) : `<button class="button button-secondary product-buy" type="button" data-product="${product.id}">상품 상세 ${arrow}</button>`}
@@ -360,6 +376,7 @@
       productDialogContent.innerHTML = `
         <div class="product-dialog-image">
           ${productVisual(product)}
+          ${productBadge(product)}
           ${editionBand(product)}
         </div>
         <div class="product-dialog-info">
@@ -378,7 +395,7 @@
             ${product.limitedColors ? `<div class="product-color-row" role="group" aria-label="한정 색상">
               <strong>한정 색상</strong>${window.renderDiscSwatches(product.limitedColors)}
             </div>` : ''}
-            <p>국내 판매 색상은 입고 시 안내합니다.</p>
+            <p>${product.lastStock ? 'Glow(야광)는 현재 재고가 소진되면 판매를 종료합니다. 재입고 예정은 없습니다.' : '국내 판매 색상은 입고 시 안내합니다.'}</p>
           </div>
 
           ${product.requestOnly ? renderStockRequest(product) : `<form class="product-options" id="product-options-form" data-product-id="${product.id}">
@@ -437,7 +454,7 @@
               const product = getProduct(item.id);
               return `<article class="cart-item">
                 <button class="cart-item-image" type="button" data-product="${product.id}" aria-label="${product.name} 상품 상세"><img src="${product.image}" alt="" width="130" height="130"></button>
-                <div class="cart-item-info"><h3>${product.name}</h3><p>${product.size} / ${product.weight}</p><p class="cart-color-note">판매 색상 추후 안내</p></div>
+                <div class="cart-item-info"><h3>${product.name}</h3><p>${product.size} / ${product.weight}</p><p class="cart-color-note">${product.lastStock ? 'Glow(야광) · 재입고 예정 없음' : '판매 색상 추후 안내'}</p></div>
                 <div class="cart-item-controls">
                   <label class="sr-only" for="cart-quantity-${product.id}">${product.name} 수량</label>
                   <div class="quantity-control">

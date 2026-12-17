@@ -39,8 +39,55 @@
   font-weight: 700;
   letter-spacing: -.035em;
 }
-.product-dialog-image:has(.product-edition-band) {
+.product-dialog-image:has(.product-edition-band, .product-badge) {
   position: relative;
+}
+.product-badge {
+  position: absolute;
+  z-index: 1;
+  top: clamp(8px, 1.1vw, 15px);
+  left: clamp(8px, 1.1vw, 15px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font: 800 13px/1.15 var(--body);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.product-badge--last {
+  background: linear-gradient(115deg, #182825, #243d35 55%, #14251f);
+  color: #deffbd;
+  box-shadow: inset 0 0 0 1px #c3ec9e33, 0 2px 5px #11221d26;
+  letter-spacing: .025em;
+}
+.product-badge--last::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c3ff86;
+  box-shadow: 0 0 7px #b7ff77;
+}
+.product-badge--winter {
+  --silver-foil: linear-gradient(112deg, #aebac8, #e4ebf1 21%, #fff 36%, #c6d0dc 51%, #acb8c8 66%, #f8fcff 88%, #bbc7d4);
+  background: var(--silver-foil);
+  color: #13263b;
+  box-shadow: inset 0 1px 0 #ffffffd9, inset 0 0 0 1px #6a7f965e, 0 2px 5px #213a561f;
+  text-shadow: 0 1px 0 #ffffff85;
+}
+.product-badge--winter::before {
+  content: "\2744\fe0e";
+  font: 1.25em/0.9 "Segoe UI Symbol", sans-serif;
+}
+.winter-model { display: none; }
+@container catalog (max-width: 65rem) {
+  .home-disc[data-product="k-10-frostbite"] .home-disc-model { display: none; }
+  .winter-model { display: inline; }
+}
+@media (max-width: 720px) {
+  .product-badge { gap: 4px; padding: 5px 8px; font-size: 11px; }
 }
 .product-edition-band {
   position: absolute;
@@ -112,6 +159,12 @@
 .guide-durability-track::-moz-progress-bar { background: var(--gold-foil); }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .product-badge--winter {
+    background-image: linear-gradient(108deg, transparent 40%, #fff 50%, transparent 60%), var(--silver-foil);
+    background-size: 240% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: gauge-gleam 3.6s ease-in-out infinite;
+  }
   .product-card[data-family="specials"] .product-image-button,
   .shop-browse-items a[aria-current="page"],
   .stock-request-button[data-selected="true"],
@@ -154,6 +207,7 @@
 }
 
 @media (forced-colors: active) {
+  .product-badge { border: 1px solid ButtonText; }
   .product-card[data-family="specials"] .product-image-button,
   .shop-browse-items a[aria-current="page"], .stock-request-button[data-selected="true"],
   .guide-chart-toolbar button[aria-pressed="true"],

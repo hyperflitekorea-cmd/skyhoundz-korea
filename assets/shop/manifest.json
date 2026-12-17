@@ -213,6 +213,18 @@
       "sha256": "33f03ddc463f6a577c63fbc99c897a41c52b29d49a7122c723b204c1ea75bf1c"
     },
     {
+      "slug": "k-10-cs-glow",
+      "file": "assets/shop/k-10-cs-glow.png",
+      "page": "https://hyperflite.com/product-images/",
+      "sourceFile": "3-K-10-Competition-Standard-Glow.png",
+      "checkedAt": "2026-12-12",
+      "width": 1600,
+      "height": 1600,
+      "encoding": "PNG",
+      "byteLength": 899669,
+      "sha256": "cbdac1d4c11576801979476489e34c3dc7a282b3aca6747bfb749eafb56298a8"
+    },
+    {
       "slug": "k-10-frostbite",
       "file": "assets/shop/k-10-frostbite.png",
       "page": "https://hyperflite.com/k-10-frostbite-disc/",

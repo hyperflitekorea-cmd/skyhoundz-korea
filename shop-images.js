@@ -19,6 +19,7 @@ window.SHOP_IMAGES = {
   "maxq-competition-standard": "assets/shop/maxq-competition-standard.png",
   "maxq-jawz": "assets/shop/maxq-jawz.png",
   "k-10-competition-standard": "assets/home/bright-k10-cs-pink.png",
+  "k-10-cs-glow": "assets/shop/k-10-cs-glow.png",
   "k-10-frostbite": "assets/shop/k-10-frostbite.png",
   "k-10-hyperflex": "assets/home/bright-k10-hyperflex-purple.png",
   "k-10-jawz": "assets/home/bright-k10-jawz-lemon-lime.png",

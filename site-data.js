@@ -54,9 +54,17 @@ window.SHOP_MENU = [
 ].map(({ formulations, ...series }) => ({
   ...series,
   name: formulations.length ? `${series.label} 원반` : series.label,
-  items: formulations.map((label) => {
+  items: formulations.flatMap((label) => {
     const id = label.toLowerCase().replaceAll(' ', '-');
-    return { id, label, name: `${series.label} ${label} 원반` };
+    const item = { id, label, name: `${series.label} ${label} 원반` };
+    if (series.id !== 'k-10' || id !== 'competition-standard') return item;
+
+    // Glow has its own SHOP listing but shares the Competition Standard specification.
+    const color = 'Glow(야광)';
+    return [
+      { ...item, excludeColor: color },
+      { id: 'cs-glow', materialId: id, label, name: 'K-10 CS Glow 원반', color, lastStock: true },
+    ];
   }),
 }));
 
