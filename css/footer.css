@@ -1,6 +1,7 @@
 /* Shared footer across the home, shop and information pages. */
 .site-footer {
   --line: #404040;
+  --footer-note: #a8a8a8;
   padding-top: 48px;
   background: var(--surface-black);
   color: var(--paper);
@@ -29,12 +30,34 @@
   border-color: currentColor;
 }
 
+.footer-info {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .footer-top nav {
   display: flex;
   flex-wrap: wrap;
   gap: 14px 25px;
   font-size: 12px;
   font-weight: 600;
+}
+
+.footer-notice,
+.footer-copyright {
+  color: var(--footer-note);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.footer-notice {
+  margin-top: 14px;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.footer-copyright {
+  margin-top: 6px;
 }
 
 .footer-details {
@@ -118,6 +141,16 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 900px) {
+  .footer-info {
+    width: 100%;
+  }
+
+  .footer-notice {
+    text-align: left;
+  }
+}
+
 @media (max-width: 600px) {
   .site-footer {
     padding-top: 35px;
@@ -133,6 +166,10 @@
   .footer-top nav {
     column-gap: 22px;
     font-size: 11px;
+  }
+
+  .footer-notice p + p {
+    margin-top: 4px;
   }
 
   .footer-details {
