@@ -31,11 +31,11 @@
   <link rel="stylesheet" href="css/page-heading.css?v=1f3fe741a5a1">
   <link rel="stylesheet" href="css/tool-pages.css?v=ba2bbea958ec">
   <link rel="stylesheet" href="css/guide.css?v=f145e40a8119">
-  <link rel="stylesheet" href="css/competition.css?v=7a3528b9bbca">
+  <link rel="stylesheet" href="css/competition.css?v=619001ecfc3b">
   <link rel="stylesheet" href="css/brand.css?v=a4f7d55bcf8b">
   <link rel="stylesheet" href="css/brand-profile.css?v=829aec635435">
   <link rel="stylesheet" href="css/home.css?v=4257056eb477">
-  <link rel="stylesheet" href="css/entrances.css?v=76fa3b5b9f5a">
+  <link rel="stylesheet" href="css/entrances.css?v=c14fd9bb06e4">
   <link rel="stylesheet" href="css/home-sections.css?v=d3b606f7bb56">
   <link rel="stylesheet" href="css/club-notices.css?v=5641fbec5280">
   <link rel="stylesheet" href="css/reviews.css?v=e30aa117d58b">
@@ -50,7 +50,7 @@
   <script src="guide-images.js?v=20261130-brand" defer></script>
   <script src="shop-images.js?v=20261119-bright2" defer></script>
   <script src="guide.js?v=6ccc7181ccdc" defer></script>
-  <script src="app.js?v=566916643f00" defer></script>
+  <script src="app.js?v=2d55189701f3" defer></script>
   <script src="custom-discs.js?v=eaf2290ec565" defer></script>
   <script src="compare.js?v=18a40e14c415" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
@@ -97,7 +97,7 @@
     </div>
     <div class="mega-panel" id="mega-shop" data-mega-panel="shop" hidden><nav class="container shop-mega-grid" aria-label="SHOP 상품 분류" id="shop-desktop-categories"></nav></div>
     <div class="mega-panel" id="mega-guide" data-mega-panel="guide" hidden><div class="container mega-inner"><div><strong>원반 가이드</strong><p>크기와 소재를 알아보고<br>제품별 차이를 비교해 보세요.</p></div><div><a href="#guide">오버뷰</a><a href="#guide/compare">제품 비교</a></div></div></div>
-    <div class="mega-panel" id="mega-competition" data-mega-panel="competition" hidden><div class="container mega-inner"><div><strong>대회 안내</strong><p>처음 참가하는 팀부터<br>새로운 기록을 향하는 팀까지.</p></div><div><a href="#competition/series">시리즈·종목 구성</a><a href="#competition/rules">종목별 핵심 규칙</a><a href="#competition/records">한국 기록</a></div><div class="mega-note">함께 던지고,<br>함께 성장합니다.</div></div></div>
+    <div class="mega-panel" id="mega-competition" data-mega-panel="competition" hidden><div class="container mega-inner"><div><strong>대회 안내</strong><p>처음 참가하는 팀부터<br>새로운 기록을 향하는 팀까지.</p></div><div><a href="#competition/series">시리즈·종목 구성</a><a href="#competition/rules">종목별 핵심 규칙</a><a href="#competition/records">한국 기록</a><a href="#competition/photos">현장 사진</a></div><div class="mega-note">함께 던지고,<br>함께 성장합니다.</div></div></div>
     <div class="mega-panel" id="mega-training" data-mega-panel="training" hidden><div class="container mega-inner"><div><strong>디스크독 교육 자료</strong><p>한국어로 만나는<br>디스크독 교육과 자료.</p></div><div><a href="#training/free">무료 교육 자료</a><a href="#training/materials">교육 교재 / 영상</a><a href="#training/resources">시범팀 / 참고 자료</a></div><a class="mega-feature" href="#training/free"><svg><use href="#file"/></svg><span>Disc Dogs Rock!<small>2026 한국어판 · 무료 PDF</small></span></a></div></div>
   </header>
   <dialog id="mobile-menu-dialog" aria-labelledby="mobile-menu-title">
@@ -120,7 +120,7 @@
           <div class="mobile-nav-item"><div class="mobile-nav-row"><a data-route="guide" href="#guide">원반 가이드</a><button type="button" data-mobile-expand="guide" aria-expanded="false" aria-controls="mobile-guide" aria-label="원반 가이드 하위 메뉴 열기"><svg aria-hidden="true"><use href="#chevron"/></svg></button></div><div class="mobile-subnav" id="mobile-guide" hidden><a href="#guide">오버뷰</a><a href="#guide/compare">제품 비교</a></div></div>
           <div class="mobile-nav-item">
             <div class="mobile-nav-row"><a data-route="competition" href="#competition">대회</a><button type="button" data-mobile-expand="competition" aria-expanded="false" aria-controls="mobile-competition" aria-label="대회 하위 메뉴 열기"><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
-            <div class="mobile-subnav" id="mobile-competition" hidden><a href="#competition/series">시리즈·종목 구성</a><a href="#competition/rules">종목별 핵심 규칙</a><a href="#competition/records">한국 기록</a></div>
+            <div class="mobile-subnav" id="mobile-competition" hidden><a href="#competition/series">시리즈·종목 구성</a><a href="#competition/rules">종목별 핵심 규칙</a><a href="#competition/records">한국 기록</a><a href="#competition/photos">현장 사진</a></div>
           </div>
           <div class="mobile-nav-item">
             <div class="mobile-nav-row"><a data-route="training" href="#training">트레이닝 / 리소스</a><button type="button" data-mobile-expand="training" aria-expanded="false" aria-controls="mobile-training" aria-label="트레이닝 하위 메뉴 열기"><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
@@ -208,28 +208,31 @@
               <div class="review-photo-frame" aria-hidden="true"><canvas class="review-photo-dots"></canvas></div>
               <div class="review-photo-frame" aria-hidden="true"><canvas class="review-photo-dots"></canvas></div>
               <figure class="review-card" data-review-id="R01" aria-label="M***의 Z-Disc Jawz 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>정말 오래 쓸 수 있어요. 다른 원반은 며칠 못 갔는데, Z-Disc Jawz 원반은 몇 달씩 쓰고 있어요.</p></div><figcaption><strong>M***</strong><span>Z-Disc Jawz 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/pink-disc-vault.webp" width="1600" height="1082" alt="몸을 낮춘 핸들러의 등을 넘어 분홍색 원반을 잡는 개" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/field-sideline.webp" width="1280" height="852" alt="Hyperflite 배너 뒤 파란 천막 아래에서 경기를 지켜보는 관중" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/field-break.webp" width="1280" height="853" alt="잔디에서 두 반려견 곁에 무릎을 꿇은 빨간 옷의 핸들러" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/pink-disc-reach.webp" width="1620" height="1080" alt="파란 옷을 입은 선수 옆에서 분홍색 원반을 향해 뛰어오르는 검은 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/taegeukgi-vault.webp" width="1620" height="1080" alt="태극기 앞에서 몸을 숙인 선수 위로 뛰어올라 흰 원반을 잡은 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/pink-disc-sprint.webp" width="1080" height="1620" alt="분홍색 원반을 물고 정면으로 달려오는 흰 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/freestyle-white-catch.webp" width="1620" height="1080" alt="분홍색 옷을 입은 선수 옆에서 몸을 틀어 흰 원반을 잡는 개" loading="lazy" decoding="async">
               <figure class="review-card" data-review-id="R02" aria-label="A***의 K-10 HyperFlex 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>지금까지 쓰면서 구멍이 난 적이 없고 정말 튼튼해요. 저희 오스트레일리안 셰퍼드가 너무 좋아해서 하루 종일 물고 다녀요.</p></div><figcaption><strong>A***</strong><span>K-10 HyperFlex 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/small-dog-catch.webp" width="1250" height="833" alt="빨간 옷의 핸들러 옆에서 주황색 원반을 잡는 작은 개" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/jump-throw.webp" width="1280" height="853" alt="흰 원반을 들고 공중에 뛰어오른 핸들러 아래로 달리는 갈색 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/under-leg-throw.webp" width="1620" height="1080" alt="다리 밑으로 노란 원반을 던지는 선수와 원반을 향해 달리는 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/discs-salute.webp" width="1620" height="1080" alt="반려견을 안고 관중을 향해 원반을 들어 보이는 선수" loading="lazy" decoding="async">
               <figure class="review-card" data-review-id="R03" aria-label="T***의 Z-Pup HyperFlex 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>여러 번 써도 날카로운 돌기가 생기지 않고 소재가 유연해서 좋아요. 입이나 혀에 닿는 부분이 신경 쓰였는데, 제가 써 본 다른 플라스틱 원반보다 마음이 놓여요.</p></div><figcaption><strong>T***</strong><span>Z-Pup HyperFlex 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/airborne-orange.webp" width="1600" height="1062" alt="주황색 원반을 물고 핸들러 위를 뛰어넘는 개" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/puppy-lime-disc.webp" width="1280" height="852" alt="잔디 위에 놓인 노란 SofFlite 원반 옆에 선 작은 강아지" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/lowman-cup-kiss.webp" width="912" height="1620" alt="태극기를 두르고 반려견을 안은 채 트로피에 입을 맞추는 선수" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/red-disc-leap.webp" width="1620" height="1080" alt="무릎을 꿇은 선수가 공중에서 빨간 원반을 문 개를 바라보는 모습" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/watching-yellow-disc.webp" width="1080" height="1620" alt="공중에 뜬 노란 원반을 올려다보는 선수와 품에 안긴 반려견" loading="lazy" decoding="async">
               <figure class="review-card" data-review-id="R05" aria-label="C***의 Jawz 소재 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>미국 핏불테리어 Mako와 몇 달 동안 거의 매일 Jawz 소재 원반으로 놀았어요. 무는 힘이 강해서 잘 버티는 원반이 필요했거든요.</p><p>Mako가 2,000번 넘게 캐치했는데도 구멍이나 물린 자국이 없고 모양도 처음 그대로예요. 이렇게 오래 가지고 놀 수 있어서 정말 만족해요.</p></div><figcaption><strong>C***</strong><span>Jawz 소재 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/vertical-lime.webp" width="1400" height="934" alt="라임색 원반을 잡으려고 공중으로 몸을 뻗은 개" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/field-return.webp" width="1280" height="853" alt="경기장을 가로질러 달리는 작은 개와 팔을 뻗고 있는 빨간 옷의 핸들러" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/korea-team-discs.webp" width="1280" height="853" alt="흰 배경에서 여러 색의 원반을 위로 던지는 Skyhoundz 한국 팀" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/korea-team-discs.webp" width="1280" height="853" alt="여러 색의 원반을 공중에 던지는 스카이하운즈 한국 팀" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/high-vault.webp" width="1620" height="1080" alt="몸을 숙인 선수 위로 높이 뛰어올라 흰 원반을 잡는 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/cream-disc-flight.webp" width="1620" height="1080" alt="선수 옆에서 흰 원반을 물고 공중에 몸을 쭉 뻗은 개" loading="lazy" decoding="async">
               <figure class="review-card" data-review-id="R07" aria-label="A***의 Jawz 소재 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>Wallace는 활발한 핏불테리어예요. 예전에는 15분만 훈련해도 원반을 3~5개씩 바꿔야 해서, 무는 힘을 견딜 수 있는 원반을 찾다가 Jawz 소재 원반을 쓰기 시작했어요.</p><p>처음 썼던 원반을 5개월이 지난 뒤에도 계속 쓰고 있는데, 마모도 적어요. 원반을 자주 바꾸던 저희에게는 오래 쓸 수 있다는 게 큰 차이였어요.</p></div><figcaption><strong>A***</strong><span>Jawz 소재 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/freestyle-pink.webp" width="1540" height="1020" alt="핸들러 앞에서 분홍색 원반을 향해 뛰어오르는 개" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/freestyle-balance.webp" width="1280" height="898" alt="잔디에 누운 핸들러가 다리를 들어 올리고 그 위에서 균형을 잡는 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/pink-disc-return.webp" width="1080" height="1620" alt="잔디밭에서 분홍색 원반을 물고 달리는 흰 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/yellow-disc-turn.webp" width="1620" height="1080" alt="선수 앞에서 노란 원반을 물고 뛰어오른 개" loading="lazy" decoding="async">
               <figure class="review-card" data-review-id="R09" aria-label="D***의 Jawz 소재 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>친구에게 크리스마스 선물로 Jawz 소재 원반을 받았어요. 저희 보더콜리 Jett가 캐치해서 가져왔는데도 구멍이나 찢어진 곳, 긁힌 자국이 보이지 않아서 놀랐어요.</p><p>튼튼한 것도 좋지만 던질 때 느낌도 마음에 들어요. 제가 써 본 다른 원반보다 원하는 방향으로 정확하게 던지기 좋고, 더 멀리 날릴 수 있었어요.</p></div><figcaption><strong>D***</strong><span>Jawz 소재 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/jawz-run.webp" width="1400" height="930" alt="필드에서 Jawz 원반을 물고 달리는 반려견" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/high-catch.webp" width="1280" height="852" alt="몸을 숙인 핸들러 위로 높이 뛰어 흰 원반을 입에 문 갈색 개" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/podium-korean-flag.webp" width="1280" height="853" alt="반려견들과 시상대에 올라 태극기를 펼친 선수" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/white-disc-chase.webp" width="1080" height="1620" alt="흰 원반을 던진 선수와 원반을 따라 잔디 위를 달리는 반려견" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/red-disc-vault.webp" width="1620" height="1080" alt="몸을 웅크린 선수 위로 뛰어올라 빨간 원반을 잡는 개" loading="lazy" decoding="async">
               <figure class="review-card" data-review-id="R11" aria-label="E***의 K-10 Jawz 원반 후기"><div class="review-rating" aria-hidden="true"><span class="home-review-stars">★★★★★</span></div><div class="review-body"><p>Aiden한테 크기가 딱 맞고 던지기도 편해요. 잘 날고 품질도 마음에 들어요. 여러 원반을 써 봤는데, Aiden은 다른 것보다 이 원반을 먼저 고르더라고요.</p></div><figcaption><strong>E***</strong><span>K-10 Jawz 원반</span></figcaption></figure>
-              <img class="review-photo" src="assets/home/field-gallery/lime-run.webp" width="1440" height="916" alt="잔디 위에서 라임색 원반을 물고 달리는 반려견" loading="lazy" decoding="async">
-              <img class="review-photo" src="assets/home/field-gallery/podium-korean-flag.webp" width="1280" height="853" alt="태극기를 든 핸들러와 반려견들이 트로피 옆 시상대에 선 모습" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/competition/korea-team-embrace.webp" width="1440" height="960" alt="경기장에서 태극기를 두르고 서로 끌어안은 두 선수와 곁에 모인 반려견들" loading="lazy" decoding="async">
+              <img class="review-photo" src="assets/home/field-gallery/lowman-cup-lift.webp" width="1620" height="1078" alt="시상대 중앙에서 반려견 곁에 서서 트로피를 머리 위로 들어 올린 선수" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -654,6 +657,7 @@
           <a href="#competition/series">시리즈·종목 구성</a>
           <a href="#competition/rules">종목별 핵심 규칙</a>
           <a href="#competition/records">한국 기록</a>
+          <a href="#competition/photos">현장 사진</a>
         </div>
       </nav>
       <div data-competition-view="overview">
@@ -708,37 +712,52 @@
         <section data-record-category="world" aria-labelledby="records-world-title">
           <h2 id="records-world-title">세계 기록</h2>
           <div id="world-result-list"></div>
-          <section class="record-photos" aria-labelledby="record-photos-title">
-            <h3 id="record-photos-title">대회 현장 사진</h3>
-            <div class="record-photo-grid">
-              <figure>
-                <img src="assets/competition/trophy-lift.webp" alt="트로피를 머리 위로 들어 올린 선수" width="1200" height="800" loading="lazy">
-              </figure>
-              <figure>
-                <img src="assets/competition/podium-with-dog.webp" alt="시상대에서 트로피와 함께 선 선수와 반려견" width="1200" height="800" loading="lazy">
-              </figure>
-              <figure>
-                <img src="assets/competition/disc-throw.webp" alt="빨간 원반을 던지는 선수와 필드를 달리는 반려견" width="1200" height="800" loading="lazy">
-              </figure>
-              <figure>
-                <img src="assets/competition/freestyle-jump.webp" alt="원반을 든 채 뛰어오른 선수와 달리는 반려견" width="1200" height="800" loading="lazy">
-              </figure>
-              <figure>
-                <img src="assets/competition/open-podium.webp" alt="오픈 부문 시상대 오른쪽에서 태극기를 펼친 선수와 반려견" width="1200" height="800" loading="lazy">
-              </figure>
-              <figure>
-                <img src="assets/competition/skyhoundz-podium-three-handlers.webp" alt="반려견과 함께 파란 시상대에 오른 세 참가자" width="1080" height="720" loading="lazy">
-              </figure>
-              <figure>
-                <img src="assets/competition/skyhoundz-podium-korean-flag.webp" alt="시상대에서 트로피를 들고 태극기를 펼친 참가자들" width="1080" height="746" loading="lazy">
-              </figure>
-            </div>
-          </section>
         </section>
         <section data-record-category="domestic" aria-labelledby="records-domestic-title" hidden>
           <h2 class="sr-only" id="records-domestic-title">국내 기록</h2>
           <p>준비 중</p>
         </section>
+      </section>
+      <section data-competition-view="photos" class="container competition-photos" hidden aria-labelledby="competition-photos-title">
+        <h1 class="sr-only" id="competition-photos-title" tabindex="-1">대회 현장 사진</h1>
+        <div class="competition-photo-grid">
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/2026-team-on-podium.webp" alt="시상대에서 트로피를 들고 반려견 두 마리와 기념사진을 찍는 한국 팀" width="1620" height="1080" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/2026-microdog-podium.webp" alt="태극기를 두른 선수와 마이크로독 부문 입상자들" width="1620" height="1080" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/2026-trophy-celebration.webp" alt="프리스타일 트로피 두 개를 들고 입상을 축하하는 선수들" width="1620" height="1080" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/2026-team-taegeukgi.webp" alt="태극기를 펼치고 시상대에 모인 한국 팀" width="1620" height="1080" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/2026-team-with-dogs.webp" alt="경기장 옆에서 반려견 세 마리를 안고 트로피를 든 참가자들" width="1620" height="1080" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/trophy-lift.webp" alt="트로피를 머리 위로 들어 올린 선수" width="1200" height="800" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/podium-with-dog.webp" alt="시상대에서 트로피와 함께 선 선수와 반려견" width="1200" height="800" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/disc-throw.webp" alt="빨간 원반을 던지는 선수와 필드를 달리는 반려견" width="1200" height="800" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/freestyle-jump.webp" alt="원반을 든 채 뛰어오른 선수와 달리는 반려견" width="1200" height="800" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/open-podium.webp" alt="오픈 부문 시상대 오른쪽에서 태극기를 펼친 선수와 반려견" width="1200" height="800" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/skyhoundz-podium-three-handlers.webp" alt="반려견과 함께 파란 시상대에 오른 세 참가자" width="1080" height="720" loading="lazy">
+          </button>
+          <button type="button" aria-haspopup="dialog">
+            <img src="assets/competition/skyhoundz-podium-korean-flag.webp" alt="시상대에서 트로피를 들고 태극기를 펼친 참가자들" width="1080" height="746" loading="lazy">
+          </button>
+        </div>
       </section>
     </section>
 
@@ -862,6 +881,15 @@
       <a class="footer-credit" href="https://yumehwa.kr/" lang="en"><svg aria-hidden="true"><use href="#icon-house"/></svg>Designed by Yumehwa Studio</a>
     </div>
   </footer>
+  <dialog id="competition-photo-dialog" aria-label="대회 현장 사진 크게 보기">
+    <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="사진 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <img alt="">
+    <div class="competition-photo-controls">
+      <button type="button" class="icon-button" data-photo-prev aria-label="이전 사진"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <output></output>
+      <button type="button" class="icon-button" data-photo-next aria-label="다음 사진"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
   <dialog id="inquiry-dialog" aria-labelledby="inquiry-title">
     <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="메일 미리보기 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <h2 id="inquiry-title">견적 문의 메일 미리보기</h2>

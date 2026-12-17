@@ -78,11 +78,20 @@
   .club-hero-photo:hover img { transform: scale(1.025); }
 }
 
-@media (forced-colors: none) {
+@media screen and (forced-colors: none) {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .club-title-foil {
-      color: transparent;
       background-image: linear-gradient(108deg, transparent 44%, #fff9dc 50%, transparent 56%), var(--gold-foil);
+    }
+    /* A darker gold base keeps the results legible on the white records page. */
+    .record-entry-title {
+      background-image:
+        linear-gradient(108deg, transparent 44%, var(--gold) 48%, #ffecaa 50%, var(--gold) 52%, transparent 56%),
+        linear-gradient(112deg, #815312, #b27d18 23%, #88580e 42%, #b27d18 67%, #805313 89%, #a57212);
+    }
+    .club-title-foil,
+    .record-entry-title {
+      color: transparent;
       background-size: 260% 100%, 100% 100%;
       background-repeat: no-repeat;
       background-position: 100% 0, center;
@@ -91,12 +100,20 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       .club-hero[data-entered] .club-title-foil {
-        animation: club-title-glint 3.4s ease-in-out .5s infinite;
+        animation: gold-title-glint 3.4s ease-in-out .5s infinite;
+      }
+      .competition-record:nth-child(3n + 2) { --year-delay: 1s; }
+      .competition-record:nth-child(3n) { --year-delay: 2s; }
+      .record-entry:nth-child(2) { --result-delay: 1s; }
+      .record-entry:nth-child(3) { --result-delay: 2s; }
+      .record-entry-title {
+        animation: gold-title-glint 4s ease-in-out infinite;
+        animation-delay: calc(var(--year-delay, 0s) + var(--result-delay, 0s));
       }
     }
   }
 }
-@keyframes club-title-glint {
+@keyframes gold-title-glint {
   0% { background-position: 100% 0, center; }
   54%, 100% { background-position: 0% 0, center; }
 }

@@ -2,6 +2,15 @@
 [data-page="competition"] {
   overflow-anchor: none;
 }
+[data-page="competition"] .section-directory-inner {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (min-width: 601px) and (max-width: 800px) {
+  [data-page="competition"] .section-directory a {
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+}
 .home-utilities.home-utilities-single {
   grid-template-columns: 1fr;
 }
@@ -13,7 +22,8 @@
   padding-top: 42px;
   padding-bottom: 48px;
 }
-.competition-records {
+.competition-records,
+.competition-photos {
   padding-bottom: clamp(64px, 8vw, 120px);
 }
 .records-intro {
@@ -62,6 +72,7 @@
 }
 .competition-record {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(9em, .38fr) 1fr;
   gap: 24px;
   padding-block: 28px;
@@ -80,9 +91,13 @@
   gap: clamp(22px, 3vw, 36px);
 }
 .record-entry-title {
+  margin: 0;
+  width: fit-content;
+  color: var(--gold-ink);
   font-size: clamp(21px, 2vw, 28px);
-  line-height: 1.4;
+  line-height: calc(1em + 8px);
   word-break: keep-all;
+  text-wrap: balance;
 }
 .competition-record p {
   margin-top: 12px;
@@ -91,25 +106,85 @@
   max-width: 46em;
   word-break: keep-all;
 }
-.record-photos {
-  margin-top: clamp(40px, 5vw, 72px);
+.competition-photos {
+  padding-top: clamp(16px, 2vw, 28px);
 }
-.record-photos h3 {
-  font-size: clamp(20px, 2vw, 26px);
-}
-.record-photo-grid {
+.competition-photo-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 22px);
 }
-.record-photo-grid figure {
-  margin: 0;
+.competition-photo-grid button {
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--soft);
+  cursor: zoom-in;
 }
-.record-photo-grid img {
-  display: block;
+.competition-photo-grid img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .competition-photo-grid img {
+    transition: transform .35s ease;
+  }
+  .competition-photo-grid button:hover img {
+    transform: scale(1.035);
+  }
+}
+#competition-photo-dialog {
+  --controls-height: 52px;
+  width: min(1440px, calc((90svh - var(--controls-height)) * 1.5));
+  background: #101311;
+  color: white;
+}
+#competition-photo-dialog::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+#competition-photo-dialog img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+#competition-photo-dialog .dialog-close {
+  border-radius: 50%;
+  background: rgb(0 0 0 / 62%);
+}
+#competition-photo-dialog button:hover {
+  background: #343936;
+}
+#competition-photo-dialog button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+.competition-photo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--controls-height);
+  gap: 16px;
+}
+.competition-photo-controls output {
+  min-width: 6ch;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+[data-photo-prev] svg {
+  transform: rotate(180deg);
+}
+@media (max-width: 600px), (max-height: 500px) {
+  #competition-photo-dialog .dialog-close {
+    inset: auto 6px 4px auto;
+    background: transparent;
+  }
+}
+@media (max-width: 1100px) {
+  .competition-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 601px) and (min-height: 500px) {
   [data-page="competition"] > .section-directory {
@@ -119,6 +194,23 @@
   }
 }
 @media (max-width: 600px) {
+  [data-page="competition"] .section-directory-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-page="competition"] .section-directory a {
+    font-size: clamp(14px, 4.2vw, 17px);
+    border-block-start: 0;
+    justify-content: center;
+  }
+  [data-page="competition"] .section-directory a:nth-child(even) {
+    border-inline-start: 1px solid var(--line);
+  }
+  [data-page="competition"] .section-directory a:nth-child(n+3) {
+    border-block-start: 1px solid var(--line);
+  }
+  [data-page="competition"] .section-directory a[aria-current] {
+    box-shadow: inset 0 -2px var(--gold-ink);
+  }
   .records-cover {
     aspect-ratio: 1.5;
   }
@@ -130,7 +222,7 @@
     gap: 10px;
     padding-block: 22px;
   }
-  .record-photo-grid {
+  .competition-photo-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -115,6 +115,7 @@
     let menuScrollPosition = 0;
     const cartDialog = document.querySelector('#cart-dialog');
     const inquiryDialog = document.querySelector('#inquiry-dialog');
+    const photoDialog = document.querySelector('#competition-photo-dialog');
     const cartContent = document.querySelector('#cart-content');
     const clubRegion = document.querySelector('#club-region');
     const clubLocality = document.querySelector('#club-locality');
@@ -752,7 +753,7 @@
       if (route === 'home') document.dispatchEvent(new Event('home:show'));
       let pageHeading;
       if (route === 'competition') {
-        const competitionView = sub === 'records' ? 'records' : 'overview';
+        const competitionView = ['records', 'photos'].includes(sub) ? sub : 'overview';
         document.querySelectorAll('[data-competition-view]').forEach((view) => {
           view.hidden = view.dataset.competitionView !== competitionView;
         });
@@ -786,7 +787,7 @@
         else link.removeAttribute('aria-current');
       });
       document.querySelectorAll('.section-directory a').forEach((link) => {
-        if (link.hash === '#competition/records' && route === 'competition' && sub === 'records') link.setAttribute('aria-current', 'page');
+        if (route === 'competition' && ['records', 'photos'].includes(sub) && link.hash === '#competition/' + sub) link.setAttribute('aria-current', 'page');
         else if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
@@ -913,7 +914,31 @@
       if (target.closest('[data-reset-search], #search-reset')) resetSearch();
     });
 
-    [productDialog, searchDialog, cartDialog, inquiryDialog].forEach((dialog) => {
+    const photoButtons = Array.from(document.querySelectorAll('.competition-photo-grid button'));
+    if (photoDialog && photoButtons.length) {
+      const preview = photoDialog.querySelector('img');
+      const counter = photoDialog.querySelector('output');
+      let photoIndex = 0;
+      function showPhoto(index) {
+        photoIndex = (index + photoButtons.length) % photoButtons.length;
+        const image = photoButtons[photoIndex].querySelector('img');
+        preview.src = image.src;
+        preview.alt = image.alt;
+        counter.value = `${photoIndex + 1} / ${photoButtons.length}`;
+      }
+      photoButtons.forEach((button, index) => button.addEventListener('click', () => {
+        showPhoto(index);
+        openDialog(photoDialog);
+      }));
+      photoDialog.querySelector('[data-photo-prev]').addEventListener('click', () => showPhoto(photoIndex - 1));
+      photoDialog.querySelector('[data-photo-next]').addEventListener('click', () => showPhoto(photoIndex + 1));
+      photoDialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+        if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+      });
+    }
+
+    [productDialog, searchDialog, cartDialog, inquiryDialog, photoDialog].forEach((dialog) => {
       if (!dialog) return;
       dialog.addEventListener('close', updateDialogState);
       dialog.addEventListener('click', (event) => {
