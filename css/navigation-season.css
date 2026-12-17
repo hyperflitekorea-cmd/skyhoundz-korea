@@ -1,7 +1,13 @@
+@media (min-width: 1101px) {
+  .site-header .nav-inner {
+    max-width: none;
+    padding-inline: 16px;
+  }
+}
+
 /* Fit all eight links between the wordmark and the search/cart controls. */
 @media (min-width: 1101px) and (max-width: 1440px) {
   .site-header .nav-inner {
-    padding-inline: clamp(16px, 4vw - 28px, 28px);
     gap: clamp(10px, 4vw - 34px, 25px);
   }
   .site-header .desktop-nav {
