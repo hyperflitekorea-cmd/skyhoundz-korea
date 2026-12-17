@@ -35,6 +35,8 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 14px 25px;
+  /* Align the text with the visible wordmark inside the 44px logo link. */
+  margin-top: 6px;
   font-size: 12px;
   font-weight: 600;
 }
@@ -152,6 +154,12 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 1180px) {
+  .footer-menu {
+    margin-top: 8px;
+  }
+}
+
 @media (max-width: 900px) {
   .footer-top {
     grid-template-columns: minmax(0, 1fr);
@@ -175,6 +183,11 @@
     margin-top: 12px;
   }
 
+  .footer-seller,
+  .footer-copyright {
+    text-align: left;
+  }
+
   .footer-credit {
     margin-top: 8px;
   }
@@ -193,5 +206,4 @@
   .footer-notice p + p {
     margin-top: 4px;
   }
-
 }
