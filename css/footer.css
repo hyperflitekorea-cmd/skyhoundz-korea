@@ -8,12 +8,12 @@
 }
 
 .footer-top {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  align-items: start;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px 40px;
-  padding-bottom: 14px;
+  gap: 12px 36px;
+  padding-bottom: 22px;
 }
 
 .footer-identity {
@@ -30,14 +30,10 @@
   border-color: currentColor;
 }
 
-.footer-info {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.footer-top nav {
+.footer-menu {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 14px 25px;
   font-size: 12px;
   font-weight: 600;
@@ -51,41 +47,31 @@
 }
 
 .footer-notice {
-  margin-top: 14px;
-  text-align: right;
+  grid-area: notice;
   text-wrap: balance;
 }
 
 .footer-copyright {
-  margin-top: 6px;
+  grid-area: copyright;
+  align-self: center;
+  text-align: right;
 }
 
 .footer-details {
   display: grid;
-  grid-template-columns: auto minmax(0, max-content);
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
   grid-template-areas:
-    "sites   sites"
-    "line    line"
-    "credit  seller";
-  justify-content: space-between;
-  align-items: center;
-  column-gap: 24px;
-  padding-bottom: 36px;
-}
-
-.footer-details::before {
-  content: "";
-  grid-area: line;
-  height: 1px;
-  margin-block: 14px 24px;
-  background: var(--line);
+    "notice seller"
+    "credit copyright";
+  gap: 10px 24px;
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--line);
 }
 
 .footer-official-links {
-  grid-area: sites;
-  justify-self: end;
-  display: flex;
-  gap: 24px;
+  grid-column: 1;
+  display: grid;
+  justify-items: start;
 }
 
 .footer-credit {
@@ -93,7 +79,8 @@
   justify-self: start;
 }
 
-.footer-details a {
+.footer-official-links a,
+.footer-credit {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -102,13 +89,15 @@
   line-height: 1.4;
 }
 
-.footer-details a svg {
+.footer-official-links svg,
+.footer-credit svg {
   width: 14px;
   height: 14px;
   stroke-width: 1.75;
 }
 
-.footer-details a:is(:hover, :focus-visible) {
+.footer-official-links a:is(:hover, :focus-visible),
+.footer-credit:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: .25em;
 }
@@ -165,33 +154,29 @@
 
 @media (max-width: 900px) {
   .footer-top {
-    padding-bottom: 40px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .footer-info {
-    width: 100%;
+  .footer-menu {
+    justify-content: flex-start;
+    margin-top: 10px;
   }
+}
 
-  .footer-notice {
-    text-align: left;
-  }
-
+@media (max-width: 700px) {
   .footer-details {
-    grid-template-areas:
-      "line   line"
-      "sites  seller"
-      "credit seller";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "notice" "seller" "copyright" "credit";
+    row-gap: 6px;
+    padding-block: 20px 24px;
   }
 
-  .footer-details::before {
-    margin-top: 0;
+  .footer-seller {
+    margin-top: 12px;
   }
 
-  .footer-official-links {
-    justify-self: start;
-    display: grid;
-    justify-items: start;
-    gap: 0;
+  .footer-credit {
+    margin-top: 8px;
   }
 }
 
@@ -200,14 +185,7 @@
     padding-top: 35px;
   }
 
-  .footer-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-    padding-bottom: 30px;
-  }
-
-  .footer-top nav {
+  .footer-menu {
     column-gap: 22px;
     font-size: 11px;
   }
@@ -216,17 +194,4 @@
     margin-top: 4px;
   }
 
-  .footer-details {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "line" "sites" "credit" "seller";
-    padding-bottom: 28px;
-  }
-
-  .footer-details::before {
-    margin-bottom: 20px;
-  }
-
-  .footer-seller {
-    margin-top: 16px;
-  }
 }
