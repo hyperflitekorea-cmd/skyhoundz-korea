@@ -68,13 +68,12 @@ window.SHOP_MENU = [
   }),
 }));
 
-// Seasonal illustrations stand in for photos. Specifications and prices are pending.
+// Event product photos, specifications and prices are pending.
 window.EVENT_PRODUCTS = [
-  { id: 'event-winter-package', name: '겨울 특별 할인 패키지', image: 'assets/shop/winter-gift.svg', material: '패키지', keywords: '이벤트 겨울 패키지 세트 winter package' },
+  { id: 'event-winter-package', name: '겨울 특별 할인 패키지', material: '패키지', keywords: '이벤트 겨울 패키지 세트 winter package' },
   {
     id: 'event-cs-2027',
     nameLines: ['2027 붉은 양띠 해 한정판', '하이퍼플라이트', 'Competition Standard 원반'],
-    image: 'assets/shop/red-sheep.svg',
     editionLabel: 'LIMITED EDITION',
     material: 'Competition Standard 원반',
     keywords: '이벤트 2027 붉은양띠 Hyperflite CS Competition Standard',
