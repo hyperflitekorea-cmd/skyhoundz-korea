@@ -35,7 +35,7 @@
 }
 .product-title-lines {
   display: block;
-  font-size: min(1em, max(13px, 10cqi));
+  font-size: min(1em, max(13px, 8.4cqi));
   font-weight: 700;
   letter-spacing: -.035em;
 }

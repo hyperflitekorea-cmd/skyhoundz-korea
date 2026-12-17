@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#fffef9"/><stop offset=".65" stop-color="#ffe8b7"/><stop offset="1" stop-color="#ffc164"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2=".3" y2="1">
+      <stop stop-color="#ff6a58"/><stop offset=".45" stop-color="#ed323c"/><stop offset="1" stop-color="#b10a34"/>
+    </linearGradient>
+    <path id="spark" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8" fill="#6994c0"/>
+  </defs>
+  <ellipse cx="60" cy="105" rx="40" ry="5" fill="#25416c" opacity=".15"/>
+  <use href="#spark" x="17" y="35"/><use href="#spark" x="101" y="24"/>
+  <use href="#spark" transform="translate(107 73) scale(.75)"/>
+  <g transform="rotate(-8 60 62)">
+    <rect x="24" y="48" width="72" height="54" rx="5" fill="url(#paper)"/>
+    <path fill="url(#ribbon)" d="M50 52h20v50H50z"/>
+    <path fill="#8f3a1c" d="M24 55h72v9l-72-4z" opacity=".24"/>
+    <rect x="19" y="40" width="82" height="18" rx="4" fill="url(#paper)"/>
+    <path fill="url(#ribbon)" d="M49 40h22v18H49zM61 40H40C18 39 24 7 42 16c10 4 16 15 19 24Zm-2 0h21C102 39 96 7 78 16c-10 4-16 15-19 24Z"/>
+    <path fill="#9e0b30" d="M54 37c-22 1-22-11-17-11s13 5 17 11Zm12 0c22 1 22-11 17-11s-13 5-17 11Z"/>
+    <rect x="52" y="29" width="16" height="13" rx="6" fill="url(#ribbon)"/>
+    <path d="M60 70v20m-9-15 18 10m0-10-18 10m6-13 3 3 3-3m-6 16 3-3 3 3" stroke="#fff9e7" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+</svg>
