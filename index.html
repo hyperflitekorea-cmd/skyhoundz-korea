@@ -27,7 +27,7 @@
   <script src="home-sections.js?v=7072a4433f3d"></script>
   <link rel="stylesheet" href="css/theme.css?v=0c1edc953e93">
   <link rel="stylesheet" href="css/styles.css?v=aad472e302e5">
-  <link rel="stylesheet" href="css/pages.css?v=9138fa5fe830">
+  <link rel="stylesheet" href="css/pages.css?v=0e5ef2775b1c">
   <link rel="stylesheet" href="css/page-heading.css?v=1f3fe741a5a1">
   <link rel="stylesheet" href="css/tool-pages.css?v=ba2bbea958ec">
   <link rel="stylesheet" href="css/guide.css?v=f145e40a8119">
@@ -39,18 +39,18 @@
   <link rel="stylesheet" href="css/home-sections.css?v=d3b606f7bb56">
   <link rel="stylesheet" href="css/club-notices.css?v=5641fbec5280">
   <link rel="stylesheet" href="css/reviews.css?v=e30aa117d58b">
-  <link rel="stylesheet" href="css/field-gallery.css?v=238e5a541088">
+  <link rel="stylesheet" href="css/field-gallery.css?v=fc7a27a6e276">
   <link rel="stylesheet" href="css/button-effects.css?v=04497874eefa">
   <link rel="stylesheet" href="css/footer.css?v=55fa9a62034d">
-  <link rel="stylesheet" href="css/navigation-season.css?v=bb9b1e87752a">
+  <link rel="stylesheet" href="css/navigation-season.css?v=d3c9589a5db9">
   <link rel="stylesheet" href="css/commerce-season.css?v=313c8721e8d2">
   <link rel="stylesheet" href="css/custom-discs.css?v=865501f25134">
   <script src="guide-data.js?v=a670a8d077fa" defer></script>
-  <script src="site-data.js?v=19603aa86b12" defer></script>
+  <script src="site-data.js?v=7681f36f505b" defer></script>
   <script src="guide-images.js?v=20261130-brand" defer></script>
   <script src="shop-images.js?v=b09600f83e86" defer></script>
   <script src="guide.js?v=6ccc7181ccdc" defer></script>
-  <script src="app.js?v=b264c81655bc" defer></script>
+  <script src="app.js?v=94c6945e63fb" defer></script>
   <script src="custom-discs.js?v=eaf2290ec565" defer></script>
   <script src="compare.js?v=18a40e14c415" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
@@ -91,6 +91,7 @@
         <div class="nav-group"><a data-route="competition" href="#competition">대회</a><button class="nav-expand" data-mega="competition" aria-expanded="false" aria-controls="mega-competition" aria-label="대회 하위 메뉴 열기"><svg><use href="#chevron"/></svg></button></div>
         <div class="nav-group"><a data-route="training" href="#training">트레이닝 / 리소스</a><button class="nav-expand" data-mega="training" aria-expanded="false" aria-controls="mega-training" aria-label="트레이닝 하위 메뉴 열기"><svg><use href="#chevron"/></svg></button></div>
         <a data-route="clubs" href="#clubs">클럽</a>
+        <div class="nav-group"><a data-route="community" href="#community/gallery">커뮤니티</a><button class="nav-expand" data-mega="community" aria-expanded="false" aria-controls="mega-community" aria-label="커뮤니티 하위 메뉴 열기"><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
         <a data-route="notices" href="#notices">공지사항/이벤트</a>
       </nav>
       <div class="nav-actions"><button class="icon-button" data-open-search aria-label="상품 검색"><svg><use href="#search"/></svg></button><button class="icon-button bag-button" data-open-cart aria-label="장바구니 열기"><svg><use href="#bag"/></svg><span class="cart-count" data-cart-count>0</span></button><button class="icon-button mobile-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-controls="mobile-menu-dialog" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg><span data-menu-label>메뉴</span></button></div>
@@ -99,6 +100,13 @@
     <div class="mega-panel" id="mega-guide" data-mega-panel="guide" hidden><div class="container mega-inner"><div><strong>원반 가이드</strong><p>크기와 소재를 알아보고<br>제품별 차이를 비교해 보세요.</p></div><div><a href="#guide">오버뷰</a><a href="#guide/compare">제품 비교</a></div></div></div>
     <div class="mega-panel" id="mega-competition" data-mega-panel="competition" hidden><div class="container mega-inner"><div><strong>대회 안내</strong><p>처음 참가하는 팀부터<br>새로운 기록을 향하는 팀까지.</p></div><div><a href="#competition/series">시리즈·종목 구성</a><a href="#competition/rules">종목별 핵심 규칙</a><a href="#competition/records">한국 기록</a><a href="#competition/photos">현장 사진</a></div><div class="mega-note">함께 던지고,<br>함께 성장합니다.</div></div></div>
     <div class="mega-panel" id="mega-training" data-mega-panel="training" hidden><div class="container mega-inner"><div><strong>디스크독 교육 자료</strong><p>한국어로 만나는<br>디스크독 교육과 자료.</p></div><div><a href="#training/free">무료 교육 자료</a><a href="#training/materials">교육 교재 / 영상</a><a href="#training/resources">시범팀 / 참고 자료</a></div><a class="mega-feature" href="#training/free"><svg><use href="#file"/></svg><span>Disc Dogs Rock!<small>2026 한국어판 · 무료 PDF</small></span></a></div></div>
+    <div class="mega-panel" id="mega-community" data-mega-panel="community" hidden>
+      <div class="container mega-inner">
+        <div><strong>커뮤니티</strong><p>경기장 안팎에서 찍은<br>선수와 반려견 사진을 모았습니다.</p></div>
+        <div><a href="#community/gallery">갤러리 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <img src="assets/home/field-gallery/cream-disc-flight.webp" alt="" width="1620" height="1080" loading="lazy">
+      </div>
+    </div>
   </header>
   <dialog id="mobile-menu-dialog" aria-labelledby="mobile-menu-title">
     <div class="mobile-menu-shell">
@@ -127,6 +135,10 @@
             <div class="mobile-subnav" id="mobile-training" hidden><a href="#training/free">무료 교육 자료</a><a href="#training/materials">교육 교재 / 영상</a><a href="#training/resources">시범팀 / 참고 자료</a></div>
           </div>
           <div class="mobile-nav-item"><div class="mobile-nav-row"><a data-route="clubs" href="#clubs">클럽<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+          <div class="mobile-nav-item">
+            <div class="mobile-nav-row"><a data-route="community" href="#community/gallery">커뮤니티</a><button type="button" data-mobile-expand="community" aria-expanded="false" aria-controls="mobile-community" aria-label="커뮤니티 하위 메뉴 열기"><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
+            <div class="mobile-subnav" id="mobile-community" hidden><a href="#community/gallery">갤러리</a></div>
+          </div>
           <div class="mobile-nav-item"><div class="mobile-nav-row"><a data-route="notices" href="#notices">공지사항/이벤트<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
         </nav>
       </div>
@@ -806,6 +818,14 @@
         <div class="club-manifesto"><div class="container"><p><strong>디스크독 입문 가이드</strong></p><a class="text-link" href="#training">한국어 교육 자료 보기 <svg><use href="#arrow"/></svg></a></div></div>
     </section>
 
+    <section data-page="community" class="container community-gallery" hidden aria-labelledby="gallery-title">
+      <header class="page-heading">
+        <h1 id="gallery-title" tabindex="-1">갤러리</h1>
+        <span id="gallery-count"></span>
+      </header>
+      <div class="community-photo-grid"></div>
+    </section>
+
     <section data-page="notices" hidden aria-label="공지사항/이벤트">
       <section class="container club-board" data-notice-view="" aria-labelledby="club-board-title">
         <header class="page-heading"><h1 id="club-board-title" tabindex="-1">공지사항/이벤트</h1></header>
@@ -857,7 +877,7 @@
           <a href="mailto:hyperflitekorea@gmail.com" aria-label="이메일 문의, hyperflitekorea@gmail.com" title="hyperflitekorea@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg></a>
         </div>
       </div>
-      <nav class="footer-menu" aria-label="푸터 메뉴"><a href="#brand">브랜드 소개</a><a href="#shop">SHOP</a><a href="#guide">원반 가이드</a><a href="#competition">대회</a><a href="#training">트레이닝 / 리소스</a><a href="#clubs">클럽</a><a href="#notices">공지사항/이벤트</a></nav>
+      <nav class="footer-menu" aria-label="푸터 메뉴"><a href="#brand">브랜드 소개</a><a href="#shop">SHOP</a><a href="#guide">원반 가이드</a><a href="#competition">대회</a><a href="#training">트레이닝 / 리소스</a><a href="#clubs">클럽</a><a href="#community/gallery">커뮤니티</a><a href="#notices">공지사항/이벤트</a></nav>
       <nav class="footer-official-links" aria-label="미국 공식 사이트">
         <a href="https://hyperflite.com/"><svg aria-hidden="true"><use href="#icon-house"/></svg>Hyperflite 미국 공식 사이트</a>
         <a href="https://skyhoundz.com/"><svg aria-hidden="true"><use href="#icon-house"/></svg>Skyhoundz 미국 공식 사이트</a>

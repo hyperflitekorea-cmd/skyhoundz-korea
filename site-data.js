@@ -63,7 +63,7 @@ window.SHOP_MENU = [
     const color = 'Glow(야광)';
     return [
       { ...item, excludeColor: color },
-      { id: 'cs-glow', materialId: id, label, name: 'K-10 CS Glow 원반', color, lastStock: true },
+      { id: 'cs-glow', materialId: id, label, name: `${series.label} ${label} Glow 원반`, color, lastStock: true },
     ];
   }),
 }));

@@ -83,7 +83,7 @@
       formulation: item.id,
       requestOnly: stockRequestProductIds.has(key),
       keywords: [existing?.keywords, series.label, spec.materialKo, badge, item.color,
-        item.lastStock && 'K-10 Glow K10 CS Glow 글로우 야광 재입고 예정 없음', key === 'k-10-frostbite' && 'K-10 Frost Bite'].filter(Boolean).join(' '),
+        item.lastStock && 'K-10 Glow K-10 CS Glow K10 CS Glow 글로우 야광 재입고 예정 없음', key === 'k-10-frostbite' && 'K-10 Frost Bite'].filter(Boolean).join(' '),
     };
   }));
   const products = [...window.EVENT_PRODUCTS, ...discs, ...window.GOODS_PRODUCTS];
@@ -101,6 +101,7 @@
       competition: 'Skyhoundz 대회 · Hyperflite Korea',
       training: '훈련 가이드 · Hyperflite Korea',
       clubs: '국내 클럽 · Hyperflite Korea',
+      community: '갤러리 · Hyperflite Korea',
       notices: '공지사항/이벤트 · Hyperflite Korea',
     };
     const aliases = { discs: 'shop', story: 'brand', learn: 'training' };
@@ -124,6 +125,7 @@
     const cartDialog = document.querySelector('#cart-dialog');
     const inquiryDialog = document.querySelector('#inquiry-dialog');
     const photoDialog = document.querySelector('#competition-photo-dialog');
+    const communityGrid = document.querySelector('.community-photo-grid');
     const cartContent = document.querySelector('#cart-content');
     const clubRegion = document.querySelector('#club-region');
     const clubLocality = document.querySelector('#club-locality');
@@ -745,6 +747,9 @@
         return { route: 'notices', sub, fallbackHash: hash === canonical ? null : canonical };
       }
       if (route === 'clubs' && segments.length) return { route, sub: '', fallbackHash: '#clubs' };
+      if (route === 'community' && path !== 'community/gallery') {
+        return { route, sub: 'gallery', fallbackHash: '#community/gallery' };
+      }
       if (route === 'shop' && segments[0] === 'family') {
         const series = shopMenu.find((item) => item.items.length && item.id === segments[1]);
         if (!series) return { route, sub: '', fallbackHash: '#shop' };
@@ -792,6 +797,9 @@
         });
       } else if (route === 'clubs') {
         pageHeading = document.getElementById('clubs-title');
+      } else if (route === 'community') {
+        renderGallery();
+        pageHeading = document.getElementById('gallery-title');
       } else if (route === 'shop' && sub === 'custom') {
         pageHeading = document.getElementById('custom-title');
       }
@@ -931,10 +939,27 @@
       if (target.closest('[data-reset-search], #search-reset')) resetSearch();
     });
 
-    const photoButtons = Array.from(document.querySelectorAll('.competition-photo-grid button'));
-    if (photoDialog && photoButtons.length) {
+    // Build the gallery once from the home photo list, in its original order.
+    function renderGallery() {
+      if (communityGrid.childElementCount) return;
+      const photos = document.querySelectorAll('#home-field-gallery .review-photo');
+      photos.forEach((photo) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.style.setProperty('--ratio', photo.getAttribute('width') / photo.getAttribute('height'));
+        const image = photo.cloneNode(false);
+        image.removeAttribute('class');
+        button.append(image);
+        communityGrid.append(button);
+      });
+      document.getElementById('gallery-count').textContent = `사진 ${photos.length}장`;
+    }
+
+    if (photoDialog) {
       const preview = photoDialog.querySelector('img');
       const counter = photoDialog.querySelector('output');
+      let photoButtons = [];
       let photoIndex = 0;
       function showPhoto(index) {
         photoIndex = (index + photoButtons.length) % photoButtons.length;
@@ -943,10 +968,17 @@
         preview.alt = image.alt;
         counter.value = `${photoIndex + 1} / ${photoButtons.length}`;
       }
-      photoButtons.forEach((button, index) => button.addEventListener('click', () => {
-        showPhoto(index);
-        openDialog(photoDialog);
-      }));
+      for (const grid of [document.querySelector('.competition-photo-grid'), communityGrid]) {
+        grid.addEventListener('click', (event) => {
+          const button = event.target.closest('button');
+          if (!button) return;
+          photoButtons = Array.from(grid.querySelectorAll('button'));
+          photoDialog.setAttribute('aria-label', grid === communityGrid ? '갤러리 사진 크게 보기' : '대회 현장 사진 크게 보기');
+          photoDialog.toggleAttribute('data-community', grid === communityGrid);
+          showPhoto(photoButtons.indexOf(button));
+          openDialog(photoDialog);
+        });
+      }
       photoDialog.querySelector('[data-photo-prev]').addEventListener('click', () => showPhoto(photoIndex - 1));
       photoDialog.querySelector('[data-photo-next]').addEventListener('click', () => showPhoto(photoIndex + 1));
       photoDialog.addEventListener('keydown', (event) => {

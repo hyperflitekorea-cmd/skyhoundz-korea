@@ -1,3 +1,19 @@
+/* Fit all eight links between the wordmark and the search/cart controls. */
+@media (min-width: 1101px) and (max-width: 1440px) {
+  .site-header .nav-inner {
+    padding-inline: clamp(16px, 4vw - 28px, 28px);
+    gap: clamp(10px, 4vw - 34px, 25px);
+  }
+  .site-header .desktop-nav {
+    gap: clamp(9px, 3vw - 24px, 22px);
+  }
+  .site-header .desktop-nav a[data-route] {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    letter-spacing: -.02em;
+  }
+  .site-header .nav-expand { min-width: 24px; }
+}
+
 /* The title link and its disclosure button share one moving underline. */
 .site-header .desktop-nav a[data-route]::after {
   content: none;
