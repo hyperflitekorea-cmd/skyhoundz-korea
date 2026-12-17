@@ -73,16 +73,6 @@
 .community-gallery {
   padding-bottom: clamp(64px, 8vw, 120px);
 }
-.community-gallery .page-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-#gallery-count {
-  color: var(--muted);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
 /* Distribute each row by image ratio so portraits and landscapes stay uncropped. */
 .community-photo-grid {
   --row-size: 18%;

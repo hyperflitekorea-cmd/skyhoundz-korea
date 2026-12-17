@@ -953,7 +953,6 @@
         button.append(image);
         communityGrid.append(button);
       });
-      document.getElementById('gallery-count').textContent = `사진 ${photos.length}장`;
     }
 
     if (photoDialog) {
