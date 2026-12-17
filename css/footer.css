@@ -13,7 +13,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 24px 40px;
-  padding-bottom: 40px;
+  padding-bottom: 14px;
 }
 
 .footer-identity {
@@ -63,35 +63,52 @@
 .footer-details {
   display: grid;
   grid-template-columns: auto minmax(0, max-content);
+  grid-template-areas:
+    "sites   sites"
+    "line    line"
+    "credit  seller";
   justify-content: space-between;
-  align-items: start;
-  gap: 16px 24px;
-  padding-block: 24px 36px;
-  border-top: 1px solid var(--line);
+  align-items: center;
+  column-gap: 24px;
+  padding-bottom: 36px;
+}
+
+.footer-details::before {
+  content: "";
+  grid-area: line;
+  height: 1px;
+  margin-block: 14px 24px;
+  background: var(--line);
 }
 
 .footer-official-links {
-  display: grid;
-  justify-items: start;
-  align-self: center;
-  font-size: 13px;
-  line-height: 1.4;
+  grid-area: sites;
+  justify-self: end;
+  display: flex;
+  gap: 24px;
 }
 
-.footer-official-links a {
+.footer-credit {
+  grid-area: credit;
+  justify-self: start;
+}
+
+.footer-details a {
   display: flex;
   align-items: center;
   gap: 7px;
   min-height: 28px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
-.footer-official-links svg {
+.footer-details a svg {
   width: 14px;
   height: 14px;
   stroke-width: 1.75;
 }
 
-.footer-official-links a:is(:hover, :focus-visible) {
+.footer-details a:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: .25em;
 }
@@ -114,7 +131,7 @@
 }
 
 .footer-seller {
-  align-self: center;
+  grid-area: seller;
   min-width: 0;
   font-size: 12px;
   line-height: 1.6;
@@ -131,6 +148,11 @@
   margin-top: 3px;
 }
 
+.footer-registration dt,
+.footer-registration dd {
+  display: inline;
+}
+
 .footer-seller dl > div {
   display: inline-block;
   vertical-align: top;
@@ -142,12 +164,34 @@
 }
 
 @media (max-width: 900px) {
+  .footer-top {
+    padding-bottom: 40px;
+  }
+
   .footer-info {
     width: 100%;
   }
 
   .footer-notice {
     text-align: left;
+  }
+
+  .footer-details {
+    grid-template-areas:
+      "line   line"
+      "sites  seller"
+      "credit seller";
+  }
+
+  .footer-details::before {
+    margin-top: 0;
+  }
+
+  .footer-official-links {
+    justify-self: start;
+    display: grid;
+    justify-items: start;
+    gap: 0;
   }
 }
 
@@ -174,10 +218,15 @@
 
   .footer-details {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 20px 28px;
+    grid-template-areas: "line" "sites" "credit" "seller";
+    padding-bottom: 28px;
   }
 
-  .footer-official-links {
-    justify-self: start;
+  .footer-details::before {
+    margin-bottom: 20px;
+  }
+
+  .footer-seller {
+    margin-top: 16px;
   }
 }
