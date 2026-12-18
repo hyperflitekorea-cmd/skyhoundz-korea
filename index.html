@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="css/home.css?v=7fdbe10e4af6">
   <link rel="stylesheet" href="css/entrances.css?v=c14fd9bb06e4">
   <link rel="stylesheet" href="css/home-sections.css?v=d3b606f7bb56">
+  <link rel="stylesheet" href="css/home-notices.css?v=596457bf093a">
   <link rel="stylesheet" href="css/club-notices.css?v=5641fbec5280">
   <link rel="stylesheet" href="css/reviews.css?v=e30aa117d58b">
   <link rel="stylesheet" href="css/field-gallery.css?v=869d84bf312b">
@@ -45,12 +46,20 @@
   <link rel="stylesheet" href="css/navigation-season.css?v=53fd39dbdef3">
   <link rel="stylesheet" href="css/commerce-season.css?v=cb038ab114f8">
   <link rel="stylesheet" href="css/custom-discs.css?v=865501f25134">
+  <link rel="stylesheet" href="css/flight.css?v=4da1c666ca83">
+  <script>
+    // Avoid flashing the storefront while deferred scripts load. Always release it on load failure.
+    if (['', '#home', '#home/'].includes(location.hash)) {
+      document.documentElement.classList.add('flight-pending');
+      document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('flight-pending'), { once: true });
+    }
+  </script>
   <script src="guide-data.js?v=a670a8d077fa" defer></script>
   <script src="site-data.js?v=d9b7c0be21fa" defer></script>
   <script src="guide-images.js?v=20261130-brand" defer></script>
   <script src="shop-images.js?v=b09600f83e86" defer></script>
   <script src="guide.js?v=6ccc7181ccdc" defer></script>
-  <script src="app.js?v=c128da2179ac" defer></script>
+  <script src="app.js?v=f24534ab71ab" defer></script>
   <script src="custom-discs.js?v=eaf2290ec565" defer></script>
   <script src="compare.js?v=18a40e14c415" defer></script>
   <script src="home-products.js?v=20261123-seasonal" defer></script>
@@ -62,8 +71,31 @@
   <script src="assets/brand/k10-profile/hairline-kernel.js" defer></script>
   <script src="brand-profile.js?v=4dd704315693" defer></script>
   <script src="assets/brand/k10-profile/k10-profile.js" defer></script>
+  <script src="intro-flight/flight.js?v=55fc7ca9fa2c" defer></script>
+  <script src="home-notices.js?v=5856e117ba03" defer></script>
 </head>
 <body>
+  <dialog id="flight" aria-label="Hyperflite Korea 인트로">
+    <div class="flight-stage" tabindex="-1" autofocus>
+      <div id="flight-backtype" aria-hidden="true">KOREA</div>
+      <img id="flight-intro" alt="" width="976" height="658">
+      <div id="flight-brand" aria-hidden="true"><img alt="" width="976" height="658"><span>KOREA</span></div>
+      <div id="flight-ghosts" aria-hidden="true"></div>
+      <div id="flight-shade"></div>
+      <div id="flight-frames" aria-hidden="true"></div>
+      <button id="flight-skip" type="button" aria-label="인트로 건너뛰기">건너뛰기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <div id="flight-ui" inert>
+        <button id="flight-repeat" type="button" aria-label="인트로 다시 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>REPLAY</button>
+        <nav aria-label="장면 선택"></nav>
+        <div class="flight-caption" aria-live="polite" aria-atomic="true"><div id="flight-series"></div><div id="flight-label" lang="en"></div></div>
+        <div class="flight-count" aria-hidden="true"><span id="flight-number"></span><div class="flight-track"><div id="flight-fill"></div></div><span id="flight-total"></span></div>
+        <button type="button" id="flight-next">
+          <span>SCROLL</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
   <a class="skip-link" href="#main">본문으로 이동</a>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
@@ -146,6 +178,26 @@
     </div>
   </dialog>
   <main id="main" tabindex="-1">
+    <aside class="home-notices" aria-label="공지사항 및 이벤트 팝업" hidden>
+      <div class="home-notice" data-home-notice="signup-event" data-notice-until="2027-01-31" role="group" aria-label="회원가입 이벤트 팝업">
+        <a class="home-notice-link" href="#notices/signup-event">
+          <img src="assets/notices/signup-free-shipping.png" width="1080" height="1350" alt="회원가입 후 첫 구매 시 신규가입 할인쿠폰 안내 보기" decoding="async">
+        </a>
+        <div class="home-notice-controls">
+          <label><input type="checkbox" data-notice-today>오늘 하루 보지 않기</label>
+          <button class="home-notice-dismiss" type="button" aria-label="회원가입 이벤트 팝업 닫기">닫기</button>
+        </div>
+      </div>
+      <div class="home-notice" data-home-notice="club-registration" role="group" aria-label="디스크독 클럽 등록 신청 팝업">
+        <a class="home-notice-link" href="#notices/club-registration">
+          <img src="assets/notices/club-registration.png" width="1080" height="1350" alt="디스크독 클럽 및 동호회 등록 신청 안내 보기" decoding="async">
+        </a>
+        <div class="home-notice-controls">
+          <label><input type="checkbox" data-notice-today>오늘 하루 보지 않기</label>
+          <button class="home-notice-dismiss" type="button" aria-label="클럽 등록 신청 팝업 닫기">닫기</button>
+        </div>
+      </div>
+    </aside>
     <section data-page="home" aria-label="홈">
       <div class="home-opening">
       <section class="home-hero" aria-labelledby="hero-title">
@@ -858,6 +910,11 @@
       <header class="page-heading">
         <h1 id="gallery-title" tabindex="-1">갤러리</h1>
       </header>
+      <template id="community-only-photos">
+        <img src="assets/home/field-gallery/blue-disc-dash.webp" width="1080" height="1620" alt="파란 원반을 든 선수 앞을 가로질러 달리는 얼룩무늬 반려견" loading="lazy" decoding="async">
+        <img src="assets/home/field-gallery/pink-disc-stride.webp" width="1080" height="1620" alt="분홍색 원반을 물고 잔디밭을 달리는 갈색과 흰색 털의 반려견" loading="lazy" decoding="async">
+        <img src="assets/home/field-gallery/red-disc-start.webp" width="1080" height="1620" alt="빨간 원반을 든 파란 옷의 선수 앞에서 방향을 트는 검은 반려견" loading="lazy" decoding="async">
+      </template>
       <div class="community-photo-grid"></div>
     </section>
 

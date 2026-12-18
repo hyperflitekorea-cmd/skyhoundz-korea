@@ -5,21 +5,29 @@
   if (!popup) return;
 
   const cards = [...popup.querySelectorAll('[data-home-notice]')];
-  const key = card => 'hyperflite.home-notices.' + card.dataset.homeNotice;
-
-  for (const card of cards) {
-    try { card.hidden = sessionStorage.getItem(key(card)) === 'dismissed'; }
-    catch { /* Closing still works for the current page without storage. */ }
-  }
+  const key = card => 'hyperflite.home-notices.20261213.' + card.dataset.homeNotice + '.today';
+  // Follow the storefront's calendar even when the visitor is outside Korea.
+  const today = () => new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   function updateVisibility() {
     const onHome = ['', '#', '#home', '#home/'].includes(location.hash);
-    popup.hidden = !onHome || cards.every(card => card.hidden);
+    if (!onHome || document.querySelector('#flight[open]')) {
+      popup.hidden = true;
+      return;
+    }
+    const date = today();
+    for (const card of cards) {
+      if (card.dataset.noticeUntil && date > card.dataset.noticeUntil) card.hidden = true;
+      try { if (localStorage.getItem(key(card)) === date) card.hidden = true; }
+      catch { /* Notices still work without browser storage. */ }
+    }
+    popup.hidden = cards.every(card => card.hidden);
   }
 
   function dismiss(card) {
     card.hidden = true;
-    try { sessionStorage.setItem(key(card), 'dismissed'); }
+    if (!card.querySelector('[data-notice-today]').checked) return;
+    try { localStorage.setItem(key(card), today()); }
     catch { /* The card remains hidden in memory. */ }
   }
 
@@ -29,7 +37,7 @@
   }
 
   for (const card of cards) {
-    card.querySelector('.home-notice-close').addEventListener('click', () => {
+    card.querySelector('.home-notice-dismiss').addEventListener('click', () => {
       dismiss(card);
       updateVisibility();
       restoreFocus();
@@ -48,6 +56,8 @@
     updateVisibility();
     if (hadFocus) restoreFocus();
   }, true);
+  document.getElementById('flight')?.addEventListener('close', updateVisibility, { once: true });
   window.addEventListener('hashchange', updateVisibility);
+  document.addEventListener('visibilitychange', updateVisibility);
   updateVisibility();
 })();

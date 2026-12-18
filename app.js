@@ -939,10 +939,13 @@
       if (target.closest('[data-reset-search], #search-reset')) resetSearch();
     });
 
-    // Build the gallery once from the home photo list, in its original order.
+    // Lead with community-only photos, then reuse the home slideshow in order.
     function renderGallery() {
       if (communityGrid.childElementCount) return;
-      const photos = document.querySelectorAll('#home-field-gallery .review-photo');
+      const photos = [
+        ...document.getElementById('community-only-photos').content.querySelectorAll('img'),
+        ...document.querySelectorAll('#home-field-gallery .review-photo')
+      ];
       photos.forEach((photo) => {
         const button = document.createElement('button');
         button.type = 'button';

@@ -1,0 +1,257 @@
+/* Intro 02 has its own scroll area. No snap points or listeners on the shop. */
+.flight-pending body { opacity: 0; }
+html:has(#flight[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#flight {
+  --flight-entry-hover: var(--accent);
+  --pad: clamp(22px, 4vw, 75px);
+  --top: max(5dvh, env(safe-area-inset-top));
+  --bottom: max(5dvh, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: white;
+  color: #14171e;
+  font: 600 12px/1 Arial, Pretendard, sans-serif;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+#flight::-webkit-scrollbar { display: none; }
+#flight::backdrop { background: transparent; }
+.flight-stage {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  /* Keep focus on scene buttons from scrolling the oversized background. */
+  overflow: clip;
+  isolation: isolate;
+}
+.flight-stage:focus { outline: none; }
+#flight-frames { position: absolute; inset: 0; pointer-events: none; }
+.flight-stop {
+  position: absolute;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+.flight-stop:last-child { height: 100%; }
+#flight-intro, #flight .frame, #flight .ghost, #flight-shade, #flight-backtype {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  pointer-events: none;
+}
+#flight-backtype {
+  color: black;
+  opacity: 0;
+  font: 800 min(43vw,94dvh)/1 'Barlow Condensed',sans-serif;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+#flight-intro {
+  width: min(57vw,78dvh,1200px);
+  z-index: 5;
+  transform: translate(-50%,-50%) scale(0);
+}
+#flight-brand {
+  position: absolute;
+  top: max(3.5dvh, env(safe-area-inset-top));
+  left: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px,1.2vw,20px);
+  z-index: 6;
+  pointer-events: none;
+  visibility: hidden;
+}
+#flight-brand img { width: clamp(68px,9vw,116px); }
+#flight-brand span {
+  color: #404247;
+  font: 900 clamp(12px,1.12vw,18px)/1 Pretendard,Arial,sans-serif;
+  letter-spacing: .32em;
+  padding-left: .32em;
+}
+#flight .frame, #flight .ghost { will-change: transform; opacity: 0; }
+#flight .disc {
+  width: min(64dvh,64vw);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+}
+#flight .disc img, #flight .rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: circle(48.2% at 50% 49.4%);
+}
+#flight .rim { background: var(--rim); }
+#flight .action { width: min(79vw,108dvh); }
+#flight .action.catch-run { width: min(68vw,63dvh,540px); }
+#flight .player { width: min(60vw,43dvh); }
+#flight .ghost { filter: grayscale(1); }
+#flight-shade {
+  transform: translateX(-50%);
+  top: 84%;
+  width: min(36vw,39dvh);
+  height: 3.7dvh;
+  background: radial-gradient(ellipse,#1b183044,transparent 70%);
+  filter: blur(6px);
+}
+#flight-ui { opacity: 0; transition: opacity .45s; }
+#flight-ui.on { opacity: 1; }
+#flight button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: .12em;
+  transition: color .2s, background .2s;
+}
+#flight svg { width: 20px; height: 20px; }
+#flight #flight-repeat, #flight #flight-skip {
+  position: absolute;
+  top: calc(var(--top) - 10px);
+  height: 44px;
+  z-index: 7;
+}
+#flight #flight-skip {
+  right: var(--pad);
+  font: 600 14px/1 Pretendard,sans-serif;
+  letter-spacing: -.02em;
+  gap: 5px;
+}
+#flight #flight-repeat { right: calc(var(--pad) + 110px); }
+#flight-skip[hidden] + #flight-ui #flight-repeat { right: var(--pad); }
+#flight-skip svg { width: 17px; }
+#flight nav {
+  position: absolute;
+  right: calc(var(--pad) - 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+}
+#flight nav button { width: 38px; height: min(32px,7dvh); }
+#flight nav button::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #c8cbd2;
+  border-radius: 50%;
+  transition: .25s;
+}
+#flight nav button[aria-current="true"]::after {
+  background: var(--accent);
+  transform: scale(1.65);
+}
+.flight-caption, .flight-count { position: absolute; bottom: var(--bottom); }
+.flight-caption { left: var(--pad); }
+#flight-label {
+  font: 800 clamp(25px,3vw,52px)/1 'Barlow Condensed',sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+#flight-series {
+  letter-spacing: .17em;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#flight-series::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.flight-count {
+  right: var(--pad);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: .09em;
+}
+.flight-track { width: 9vw; background: #e2e4e9; height: 2px; }
+#flight-fill { height: 100%; background: currentColor; transform-origin: left; }
+#flight #flight-next {
+  position: absolute;
+  left: 50%;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  flex-direction: column;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 12px;
+}
+#flight #flight-next.enter {
+  flex-direction: row;
+  gap: 16px;
+  padding: 0 26px;
+  background: var(--brand-green);
+  color: white;
+  border-radius: 100px;
+  font: 700 16px/1 Pretendard,sans-serif;
+  letter-spacing: -.015em;
+}
+#flight-next.enter svg { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  #flight-next.enter { animation: flight-entry .32s ease-out both; }
+  @keyframes flight-entry {
+    from { opacity: 0; transform: translate(-50%,8px); }
+    to { opacity: 1; transform: translate(-50%,0); }
+  }
+}
+@media (hover:hover) {
+  #flight :is(#flight-repeat, #flight-next:not(.enter)):hover { color: var(--accent); }
+  #flight nav button:hover::after { background: var(--accent); transform: scale(1.6); }
+  #flight #flight-next.enter:hover { background: var(--flight-entry-hover); }
+  #flight-skip:hover svg { transform: translateX(3px); }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 620px) and (orientation: portrait) {
+  #flight .disc { width: min(78vw,56dvh); }
+  #flight .action { width: 89vw; }
+  #flight .action.catch-run { width: min(82vw,calc(64dvh - 86px),480px); }
+  #flight .player { width: min(69vw,44dvh); }
+  #flight-shade { top: calc(49% + min(44vw,30dvh)); width: 53vw; }
+  #flight nav { top: 15%; left: 50%; right: auto; transform: translateX(-50%); display: flex; }
+  #flight nav button { width: min(30px,10vw); height: 42px; }
+  #flight-intro { width: 65vw; }
+  #flight-brand img { width: min(16vw,10dvh); }
+  .flight-caption, .flight-count { bottom: max(12dvh,90px); }
+  #flight #flight-next { bottom: max(2.5dvh,calc(env(safe-area-inset-bottom) + 8px)); }
+  #flight-label { font-size: clamp(19px,5.6vw,30px); }
+  .flight-count { gap: 6px; font-size: 10px; }
+}
+@media (max-width: 550px), (max-height: 470px) {
+  #flight #flight-repeat { font-size: 0; gap: 0; width: 40px; right: calc(var(--pad) + 82px); }
+  #flight-brand { gap: 6px; }
+  #flight-brand span { font-size: 11px; }
+}
+@media (max-height: 470px) {
+  #flight .disc { width: min(56dvh,64vw); }
+  #flight-shade { top: 79%; }
+  #flight-label { font-size: 18px; }
+  #flight #flight-next { bottom: 2dvh; min-height: 40px; gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flight *, #flight *::after { transition: none; }
+}
