@@ -821,7 +821,7 @@ html:has([data-page="home"]:not([hidden])) {
   }
   .home-featured {
     --arrival-delay: 0s;
-    --arrival-duration: .45s;
+    --arrival-duration: 1.14s;
   }
   .home-featured .home-disc:nth-child(2) { --arrival-delay: .04s; }
   .home-featured .home-disc:nth-child(3) { --arrival-delay: .08s; }
