@@ -1042,6 +1042,25 @@ modules.shopView = function (components, arrow) {
         </form>`;
   }
 
+  // Keep the paths literal so the Pages build includes every panel.
+  const csPanels = [
+    ['assets/products/k10-cs-detail/01.png', 'K-10 CS 기본형은 색상을 합산해 한 번에 10장 구매할 때마다 같은 모델 1장 증정. 100장 이상 구매 시 문의해 주세요.'],
+    ['assets/products/k10-cs-detail/02.png', 'Hyperflite K-10 Competition Standard Disc'],
+    ['assets/products/k10-cs-detail/03.png', '스카이하운즈 세계선수권 시리즈 공식 원반'],
+    ['assets/products/k10-cs-detail/04.png', '세계 챔피언 피터 블룸과 제프 페리가 반려견의 디스크독 경기에 맞춰 K-10을 설계한 배경'],
+    ['assets/products/k10-cs-detail/05.png', '2000년 하이퍼플라이트 설립. 비행 거리와 그립을 고려한 원반 설계'],
+    ['assets/products/k10-cs-detail/06.png', '분홍색 K-10을 물고 달리는 반려견'],
+    ['assets/products/k10-cs-detail/07.png', '치아 마모를 고려한 양면 그립과 빛 반사를 줄이는 X-Flash 표면 처리'],
+    ['assets/products/k10-cs-detail/08.png', '2001년 라이트 플라스틱 부문 비거리 세계기록 95.6m'],
+    ['assets/products/k10-cs-detail/09.png', '미국 조지아주에서 식품용 플라스틱으로 제조한 K-10 CS'],
+    ['assets/products/k10-cs-detail/10.png', '반려견이 선호하는 단단함과 유연성에 따른 원반 선택 가이드'],
+    ['assets/products/k10-cs-detail/11.png', '기본형 색상은 흰색, 검정, 노랑, 주황, 분홍입니다.'],
+    ['assets/products/k10-cs-detail/12.png', '크기 비교표. 지름 22.23cm인 K-10은 체고 약 43~53cm인 반려견에게 권장합니다.'],
+    ['assets/products/k10-cs-detail/13.png', '모델별 무게, 감촉, 관통 저항성과 부력 비교. CS는 약 110g이며 단단하고 물에 뜹니다.'],
+    ['assets/products/k10-cs-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 용도'],
+    ['assets/products/k10-cs-detail/15.png', 'K-10 CS 기본형 제품 정보. 선택한 색상의 원반 1장, 지름 약 22.23cm, 무게 약 110g, 미국 Hyperflite 제조.'],
+  ];
+
   function dialog(model) {
     const { product, visualHtml, selectable } = model;
     const hasSpecs = Boolean(product.formulation);
@@ -1064,6 +1083,9 @@ modules.shopView = function (components, arrow) {
         ${previewOptions(product) || product.catalogOnly || product.isGoods ? '' : renderColors(product, selectable)}
         ${options(model)}
       </div>
+      ${product.id === 'cs' ? `<section class="product-detail-panels" aria-label="K-10 CS 기본형 상품 상세정보">
+        ${csPanels.map(([src, alt]) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async">`).join('')}
+      </section>` : ''}
     `;
   }
   return { grid, dialog };
