@@ -819,11 +819,14 @@ html:has([data-page="home"]:not([hidden])) {
     --arrival-frames: section-fade;
     --arrival-duration: .8s;
   }
-  .home-disc { --arrival-duration: .85s; }
-  .home-disc:nth-child(2) { --arrival-delay: 1.06s; }
-  .home-disc:nth-child(3) { --arrival-delay: 1.12s; }
-  .home-disc:nth-child(4) { --arrival-delay: 1.18s; }
-  .home-disc:nth-child(5) { --arrival-delay: 1.24s; }
+  .home-featured {
+    --arrival-delay: 0s;
+    --arrival-duration: .45s;
+  }
+  .home-featured .home-disc:nth-child(2) { --arrival-delay: .04s; }
+  .home-featured .home-disc:nth-child(3) { --arrival-delay: .08s; }
+  .home-featured .home-disc:nth-child(4) { --arrival-delay: .12s; }
+  .home-featured .home-disc:nth-child(5) { --arrival-delay: .16s; }
   .home-guide-copy h2 {
     --arrival-x: clamp(36px, 5vw, 74px);
     --arrival-y: 0px;
