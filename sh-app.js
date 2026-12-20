@@ -1468,22 +1468,16 @@ modules.photos = function (app) {
   const dialog = document.getElementById('competition-photo-dialog');
   const communityGrid = document.querySelector('.community-photo-grid');
 
-  // Community-only shots come first, followed by the home slideshow in its original order.
+  // The community archive retains its order when the home selection changes.
   function renderGallery() {
     if (!communityGrid || communityGrid.childElementCount) return;
-    const extra = document.getElementById('community-only-photos');
-    const photos = [
-      ...extra.content.querySelectorAll('img'),
-      ...document.querySelectorAll('#home-field-gallery .review-photo')
-    ];
-    photos.forEach((photo) => {
+    const archive = document.getElementById('community-photos');
+    archive.content.querySelectorAll('img').forEach((photo) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-haspopup', 'dialog');
       button.style.setProperty('--ratio', photo.getAttribute('width') / photo.getAttribute('height'));
-      const image = photo.cloneNode(false);
-      image.removeAttribute('class');
-      button.append(image);
+      button.append(photo.cloneNode(false));
       communityGrid.append(button);
     });
   }
