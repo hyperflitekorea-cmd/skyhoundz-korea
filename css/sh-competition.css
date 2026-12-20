@@ -668,6 +668,11 @@ body:has(.record-photo-viewer[open]) { overflow: hidden; }
   .competition-intro::after {
     background: linear-gradient(175deg, rgb(5 16 30 / 84%), rgb(5 16 30 / 57%) 29%, transparent 54%);
   }
+  .competition-intro-copy {
+    position: absolute;
+    inset: 0 0 auto;
+    padding-top: clamp(12px, 3.5vw, 20px);
+  }
   .competition-intro .competition-intro-copy h1 {
     font-size: clamp(26px, 8vw, 39px);
   }
@@ -680,7 +685,7 @@ body:has(.record-photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   .competition-series-intro {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 10px;
     margin-bottom: 28px;
   }
   .competition-series-intro h2 {
@@ -690,9 +695,6 @@ body:has(.record-photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   [data-page="competition"] > .competition-intro {
     aspect-ratio: 1.2;
-  }
-  .competition-intro-copy {
-    padding-top: 6vw;
   }
   .competition-cover {
     height: auto;
