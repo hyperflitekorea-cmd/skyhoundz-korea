@@ -99,6 +99,7 @@ html:has(#flight[open]) {
 }
 #flight .rim { background: var(--rim); }
 #flight .action { width: min(79vw,108dvh); }
+#flight .action.nuba { width: min(68vw,33dvh); }
 #flight .action.catch-run { width: min(68vw,63dvh,540px); }
 #flight .player { width: min(60vw,43dvh); }
 #flight .ghost { filter: grayscale(1); }
@@ -193,6 +194,8 @@ html:has(#flight[open]) {
 .flight-track { width: 9vw; background: #e2e4e9; height: 2px; }
 #flight-fill { height: 100%; background: currentColor; transform-origin: left; }
 #flight #flight-next {
+  /* Focusing the bottom control must not snap to the following scene. */
+  scroll-margin-block-start: 75dvh;
   position: absolute;
   left: 50%;
   bottom: var(--bottom);
@@ -229,6 +232,7 @@ html:has(#flight[open]) {
 @media (max-aspect-ratio: 4/5), (max-width: 620px) and (orientation: portrait) {
   #flight .disc { width: min(78vw,56dvh); }
   #flight .action { width: 89vw; }
+  #flight .action.nuba { width: min(66vw,26dvh,calc(34dvh - 50px)); top: 51%; }
   #flight .action.catch-run { width: min(82vw,calc(64dvh - 86px),480px); }
   #flight .player { width: min(69vw,44dvh); }
   #flight-shade { top: calc(49% + min(44vw,30dvh)); width: 53vw; }
