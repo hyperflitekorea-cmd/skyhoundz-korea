@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const modules = {};
+const previewBasket = document.documentElement.hasAttribute('data-preview-cart');
 // skin2 is now the representative design. Old shared preview links should
 // resolve to the normal storefront without losing product/query/hash state.
 if (window.location.hostname === 'hyperflite.co.kr' &&
@@ -316,7 +317,14 @@ modules.shippingUI = function () {
     if (e.key === 'Escape' && !e.defaultPrevented && canShow()) dismiss();
   });
   window.addEventListener('pagehide', dismiss);
-  return { show, dismiss, renderBasket, canShow };
+  function refreshToast(snapshot) {
+    if (!toast?.classList.contains('is-visible')) return;
+    const state = modules.shippingProgress(snapshot);
+    if (!state) return dismiss();
+    paint(toast, state);
+    previous = state.percent;
+  }
+  return { show, dismiss, renderBasket, refreshToast, canShow };
 };
 
 // A native add click only starts observation. Cafe24 owns validation, the
@@ -485,6 +493,7 @@ modules.cafeBasket = function () {
 };
 
 function initializeShipping() {
+  if (previewBasket) return;
   const cart = modules.cafeBasket();
   const ui = modules.shippingUI();
   if (/^\/(?:skin-[\w-]+\/)?order\/basket\.html$/.test(window.location.pathname)) {
@@ -557,12 +566,12 @@ modules.catalog = function (app) {
       requestOnly: false,
       cafe24No: window.CAFE24_DISC_SALES_PAUSED ? undefined : app.commerce.productNumber(id),
     };
-  })).concat(window.GOODS_PRODUCTS || [], window.SHOP_TEST_PRODUCTS || []).map(product => product.catalogOnly ? product : ({ ...product, requestEligible: stockRequestProductIds.has(product.id), requestOnly: false, stockStatus: 'unknown' }));
+  })).concat(window.GOODS_PRODUCTS || [], previewBasket ? [] : window.SHOP_TEST_PRODUCTS || []).map(product => product.catalogOnly ? product : ({ ...product, requestEligible: stockRequestProductIds.has(product.id), requestOnly: false, stockStatus: 'unknown' }));
   const products = entries.filter(product => !product.catalogOnly);
   const comparisonProducts = existingProducts.map((original) => products.find((product) => product.id === original.id));
   window.PRODUCTS = products;
 
-  // Do not let a preview participate in purchase, cart, restock, or comparison.
+  // Keep previews out of real purchases, restock requests and comparisons.
   // Keep the original product objects so availability changes still reach the cards.
   const previews = (window.SHOP_PREVIEWS || []).filter(item => !getProduct(item.id));
   const listings = [...previews.filter(item => item.isEvent), ...entries];
@@ -648,125 +657,193 @@ modules.requests = function (app) {
   return { initialize, refreshAvailability, renderStockRequest };
 };
 
+// Personal Pages preview only. Never submit a test cart to the store.
+const previewPrices = {
+  cs: 12000, jawz: 43000, hyperflex: 43000, 'k-10-sofflite': 18000,
+  'k-10-frostbite': 18000,
+};
+const winterOptions = [
+  { variantCode: 'basic', label: '기본 구성 · 원반 4장', price: 74000 },
+  { variantCode: 'with-jawz', label: 'Jawz 추가 · 원반 5장', price: 111000 },
+];
+const won = amount => amount.toLocaleString('ko-KR') + '원';
+
+function previewOptions(product) {
+  if (!previewBasket || !product || product.requestOnly) return null;
+  if (product.id === 'event-winter-package') return winterOptions;
+  if (!product.formulation || product.catalogOnly || product.isGoods || product.isTest) return null;
+  return product.colors?.length ? product.colors : [{ variantCode: 'default', label: '' }];
+}
+
+function previewPriceLabel(product) {
+  const winter = product.id === 'event-winter-package';
+  const price = winter ? winterOptions[0].price : previewPrices[product.id];
+  return price ? '테스트가 ' + won(price) + (winter ? '부터' : '') : '테스트 단가 입력';
+}
+
 modules.cart = function (app) {
-  const { getProduct } = app.catalog;
-  const { arrow } = app.ui;
-  const cartStorageKey = 'skyhoundz-korea-cart-v1';
-  const cartContent = document.querySelector('#cart-content');
+  const { getListing } = app.catalog;
+  const escape = app.components.escapeText;
+  const key = 'skyhoundz-korea-preview-cart-v2';
+  const content = document.querySelector('#cart-content');
+  const shipping = previewBasket ? modules.shippingUI() : null;
   let storageAvailable = true;
-  let cart = readCart();
-  function step(id, step) { const item = cart.find((entry) => entry.id === id); if (item) changeCartQuantity(id, item.quantity + Number(step)); }
-  function remove(id) { const product = getProduct(id); cart = cart.filter((item) => item.id !== id); saveCart(); renderCart(null, product ? `${product.name}을 장바구니에서 삭제했어요.` : '상품을 삭제했어요.'); }
-  function clear() { cart = []; saveCart(); renderCart(null, '장바구니를 비웠어요.'); }
-  function sync(event) { if (event.key !== cartStorageKey) return; try { cart = sanitizeCart(JSON.parse(event.newValue || '[]')); } catch { cart = []; } updateCartCount(); renderCart(); }
+  let items = [];
+  let coupon = false;
 
   function normalizeQuantity(value, fallback = 1) {
-    const number = typeof value === 'string' && !value.trim() ? NaN : Number(value);
-    return Number.isFinite(number) ? Math.max(1, Math.min(99, Math.trunc(number))) : fallback;
-  }
-  function sanitizeCart(value) {
-    const items = Array.isArray(value) ? value : value?.version === 1 && Array.isArray(value.items) ? value.items : [];
-    const valid = new Map();
-    items.forEach((item) => {
-      if (!item || !getProduct(item.id) || !Number.isInteger(item.quantity) || item.quantity < 1) return;
-      valid.set(item.id, Math.min(99, (valid.get(item.id) || 0) + item.quantity));
-    });
-    return Array.from(valid, ([id, quantity]) => ({ id, quantity }));
-  }
-  function readCart() {
-    try {
-      return sanitizeCart(JSON.parse(localStorage.getItem(cartStorageKey) || '[]'));
-    } catch {
-      storageAvailable = false;
-      return [];
-    }
-  }
-  function saveCart() {
-    try {
-      localStorage.setItem(cartStorageKey, JSON.stringify({ version: 1, items: cart }));
-      storageAvailable = true;
-    } catch {
-      storageAvailable = false;
-    }
-    updateCartCount();
-  }
-  function updateCartCount() {
-    const count = cart.reduce((total, item) => total + item.quantity, 0);
-    document.querySelectorAll('[data-cart-count]').forEach((element) => { element.textContent = String(count); });
-    document.querySelectorAll('[data-open-cart]').forEach((button) => {
-      button.setAttribute('aria-label', `장바구니 보기, 상품 ${count}개`);
-    });
-  }
-  function addProductToCart(form) {
-    const product = getProduct(form.dataset.productId);
-    const input = form.querySelector('[name="quantity"]');
-    if (!product || product.requestOnly || product.isGoods || !input || !form.reportValidity()) return;
-    const quantity = normalizeQuantity(input.value);
-    input.value = String(quantity);
-    const existing = cart.find((item) => item.id === product.id);
-    const previousQuantity = existing?.quantity || 0;
-    const nextQuantity = Math.min(99, previousQuantity + quantity);
-    if (existing) existing.quantity = nextQuantity;
-    else cart.push({ id: product.id, quantity: nextQuantity });
-    saveCart();
-    renderCart();
-    const feedback = document.querySelector('#product-feedback');
-    const added = nextQuantity - previousQuantity;
-    if (feedback) feedback.textContent = added > 0
-      ? `${product.name} ${added}개를 장바구니에 담았어요.${nextQuantity === 99 ? ' 한 상품은 최대 99개까지 담을 수 있어요.' : ''}`
-      : '이 상품은 이미 99개 담겨 있어요. 한 상품은 최대 99개까지 담을 수 있어요.';
-    const viewCart = document.querySelector('#product-view-cart');
-    if (viewCart) viewCart.hidden = false;
-  }
-  function renderCart(focusId, announcement = '') {
-    if (!cartContent) return;
-    if (!cart.length) {
-      cartContent.innerHTML = `
-        <div class="cart-empty"><h3>아직 담은 원반이 없어요</h3><p>원반을 살펴보고 관심 있는 제품을 담아 보세요.</p><a class="button button-primary" href="#shop">디스크 살펴보기 ${arrow}</a></div>
-        <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
-      `;
-    } else {
-      const count = cart.reduce((total, item) => total + item.quantity, 0);
-      cartContent.innerHTML = `
-        <div class="cart-items">
-          ${cart.map((item) => {
-            const product = getProduct(item.id);
-            return `<article class="cart-item">
-              <button class="cart-item-image" type="button" data-product="${product.id}" aria-label="${product.name} 구매 옵션"><img src="${product.image}" alt="" width="130" height="130"></button>
-              <div class="cart-item-info"><h3>${product.name}</h3><p>${product.size} / ${product.weight}</p><p class="product-price">판매가 공개 예정</p><p class="cart-color-note">판매 색상 추후 안내</p></div>
-              <div class="cart-item-controls">
-                <label class="sr-only" for="cart-quantity-${product.id}">${product.name} 수량</label>
-                <div class="quantity-control">
-                  <button type="button" data-cart-step="${product.id}" data-step="-1" aria-label="${product.name} 수량 줄이기" ${item.quantity <= 1 ? 'disabled' : ''}>−</button>
-                  <input id="cart-quantity-${product.id}" data-cart-quantity="${product.id}" type="number" inputmode="numeric" min="1" max="99" step="1" value="${item.quantity}" required>
-                  <button type="button" data-cart-step="${product.id}" data-step="1" aria-label="${product.name} 수량 늘리기" ${item.quantity >= 99 ? 'disabled' : ''}>+</button>
-                </div>
-                <button class="text-link cart-remove" type="button" data-remove-cart="${product.id}" aria-label="${product.name} 장바구니에서 삭제">삭제</button>
-              </div>
-            </article>`;
-          }).join('')}
-        </div>
-        <div class="cart-summary"><p><strong>총 ${count}개</strong><span>판매가 공개 예정</span></p><p class="cart-note">판매가와 입고 일정이 확정되면 구매할 수 있습니다. 현재는 결제가 진행되지 않습니다.</p><p class="cart-note">${storageAvailable ? '담은 제품과 수량은 이 브라우저에 저장됩니다.' : '브라우저 저장소를 사용할 수 없어 현재 화면에서만 장바구니가 유지됩니다.'}</p><div class="cart-actions"><button class="button button-primary" type="button" disabled>판매 준비 중</button><button class="text-link" type="button" data-clear-cart>장바구니 비우기</button></div></div>
-        <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
-      `;
-    }
-    if (focusId) document.getElementById(`cart-quantity-${focusId}`)?.focus({ preventScroll: true });
-    if (announcement) requestAnimationFrame(() => {
-      const status = document.querySelector('#cart-status');
-      if (status) status.textContent = announcement;
-    });
-  }
-  function changeCartQuantity(id, value) {
-    const item = cart.find((entry) => entry.id === id);
-    if (!item) return;
-    const quantity = normalizeQuantity(value, item.quantity);
-    const corrected = String(quantity) !== String(value).trim();
-    item.quantity = quantity;
-    saveCart();
-    renderCart(id, corrected ? '수량은 1개부터 99개까지의 정수로 입력해 주세요.' : `${getProduct(id).name} 수량을 ${quantity}개로 변경했어요.`);
+    if (!String(value).trim() || !Number.isFinite(Number(value))) return fallback;
+    return Math.max(1, Math.min(99, Math.trunc(Number(value))));
   }
 
-  return { normalizeQuantity, addProductToCart, renderCart, changeCartQuantity, updateCartCount, step, remove, clear, sync };
+  // Only retain options still in the catalogue. Known prices always win over stored data.
+  function lineFor({ id, variant, price, quantity, selected }) {
+    const product = getListing(id);
+    const option = previewOptions(product)?.find(choice => choice.variantCode === variant);
+    if (!option || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
+    const unit = option.price ?? previewPrices[id] ?? price;
+    if (!Number.isSafeInteger(unit) || unit < 1 || unit > 99999999) return;
+    return { id, variant, price: unit, quantity, selected: selected !== false };
+  }
+  const lineId = item => [item.id, item.variant, item.price].join('-');
+
+  function restore() {
+    if (!previewBasket) return;
+    let data;
+    try { data = JSON.parse(localStorage.getItem(key) || 'null'); }
+    catch { storageAvailable = false; }
+    const valid = new Map();
+    for (const row of Array.isArray(data?.items) ? data.items : []) {
+      const item = row && lineFor(row);
+      if (item) valid.set(lineId(item), item);
+    }
+    items = [...valid.values()];
+    coupon = items.length > 0 && data?.coupon === true;
+  }
+  restore();
+
+  function snapshot() {
+    let amount = 0, basketAmount = 0;
+    for (const item of items) {
+      const subtotal = item.price * item.quantity;
+      basketAmount += subtotal;
+      if (item.selected) amount += subtotal;
+    }
+    return { amount, basketAmount, coupon };
+  }
+
+  function save() {
+    if (!items.length) coupon = false;
+    try {
+      localStorage.setItem(key, JSON.stringify({ items, coupon }));
+      storageAvailable = true;
+    } catch { storageAvailable = false; }
+    renderCart();
+  }
+  function sync(event) {
+    if (!previewBasket || (event.key !== key && event.key !== null)) return;
+    restore();
+    renderCart();
+  }
+  function addProductToCart(form, dialog) {
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const item = lineFor({
+      id: form.dataset.productId, variant: data.get('color') || 'default',
+      quantity: Number(data.get('quantity')), price: Number(data.get('preview-price')),
+    });
+    const existing = item && items.find(row => lineId(row) === lineId(item));
+    if (!item || item.quantity + (existing?.quantity || 0) > 99) {
+      form.querySelector('#product-feedback').textContent = item
+        ? '같은 옵션은 장바구니에 최대 99개까지 담을 수 있어요.' : '옵션과 금액을 다시 확인해 주세요.';
+      return;
+    }
+    if (existing) {
+      existing.quantity += item.quantity;
+      existing.selected = true;
+    } else items.push(item);
+    save();
+    app.shell.closeDialog(dialog);
+    shipping.show(snapshot(), '#cart-dialog');
+  }
+  function renderLine(item) {
+    const product = getListing(item.id);
+    const option = previewOptions(product).find(choice => choice.variantCode === item.variant);
+    const id = lineId(item);
+    const name = escape(product.name);
+    const label = escape([product.name, option.label].filter(Boolean).join(' '));
+    return `<article class="cart-item">
+      <input type="checkbox" id="cart-choice-${id}" aria-label="${label} 선택" data-cart-select="${id}" ${item.selected ? 'checked' : ''}>
+      <button class="cart-item-image" type="button" data-product="${item.id}" aria-label="${name} 상세 보기">
+        ${product.id === 'event-winter-package' ? '겨울 패키지' : app.catalog.productVisual(product, 96)}
+      </button>
+      <div class="cart-item-info">
+        <h3>${name}</h3>
+        <p>${option.label ? escape(option.label) + ' · ' : ''}${won(item.price)}</p>
+      </div>
+      <strong class="cart-subtotal">${won(item.price * item.quantity)}</strong>
+      <div class="cart-item-controls">
+        <div class="quantity-control">
+          <button type="button" data-cart-step="${id}" data-step="-1" aria-label="${label} 수량 줄이기" ${item.quantity <= 1 ? 'disabled' : ''}>−</button>
+          <input aria-label="${label} 수량" id="cart-quantity-${id}" data-cart-quantity="${id}" type="number" inputmode="numeric" min="1" max="99" step="1" value="${item.quantity}" required>
+          <button type="button" data-cart-step="${id}" data-step="1" aria-label="${label} 수량 늘리기" ${item.quantity >= 99 ? 'disabled' : ''}>+</button>
+        </div>
+        <button class="text-link cart-remove" type="button" data-remove-cart="${id}" aria-label="${label} 삭제">삭제</button>
+      </div>
+    </article>`;
+  }
+  function renderCart() {
+    if (!content || !previewBasket) return;
+    const count = items.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = count ? String(count) : ''; });
+    document.querySelectorAll('[data-open-cart]').forEach(el => {
+      el.setAttribute('aria-label', `장바구니 보기, 상품 ${count}개`);
+    });
+    const state = snapshot();
+    const active = document.activeElement;
+    const previous = content.contains(active) ? active.id : '';
+    content.innerHTML = !items.length
+      ? `<div class="cart-empty"><h3>장바구니가 비어 있어요.</h3>
+         <a class="button button-primary" href="#shop" data-close-dialog>원반 보러 가기 ${app.ui.arrow}</a></div>`
+      : `<div class="cart-toolbar">
+           <label><input type="checkbox" id="cart-all" data-select-all ${items.every(item => item.selected) ? 'checked' : ''}> 전체 선택 (${items.length})</label>
+           <button class="text-link" type="button" data-clear-cart>장바구니 비우기</button>
+         </div>
+         <div class="cart-items">${items.map(renderLine).join('')}</div>
+         <div class="cart-summary">
+           <label><input type="checkbox" id="cart-coupon" data-preview-coupon ${coupon ? 'checked' : ''}> 무료배송 쿠폰 적용</label>
+           <p><strong>선택 상품 합계</strong><strong>${won(state.amount)}</strong></p>
+           ${storageAvailable ? '' : '<p>이 창을 닫으면 장바구니가 초기화돼요.</p>'}
+           <div class="cart-actions"><button class="button button-primary" type="button" data-close-dialog>쇼핑 계속하기</button></div>
+         </div>`;
+    shipping.renderBasket(content, state);
+    shipping.refreshToast(state);
+    if (previous) document.getElementById(previous)?.focus({ preventScroll: true });
+  }
+  function changeCartQuantity(id, value) {
+    const item = items.find(row => lineId(row) === id);
+    if (!item) return;
+    item.quantity = normalizeQuantity(value, item.quantity);
+    save();
+  }
+  function step(id, delta) {
+    const item = items.find(row => lineId(row) === id);
+    if (item) changeCartQuantity(id, item.quantity + Number(delta));
+  }
+  function remove(id) { items = items.filter(item => lineId(item) !== id); save(); }
+  function clear() { items = []; save(); }
+
+  content?.addEventListener('change', event => {
+    const input = event.target;
+    if (input.type !== 'checkbox') return;
+    if (input.hasAttribute('data-preview-coupon')) coupon = input.checked;
+    else for (const item of items) {
+      if (input.hasAttribute('data-select-all') || lineId(item) === input.dataset.cartSelect) item.selected = input.checked;
+    }
+    save();
+  });
+
+  return { normalizeQuantity, addProductToCart, renderCart, changeCartQuantity, step, remove, clear, sync };
 };
 
 // Keep sales decisions and navigation outside the HTML renderer.
@@ -880,10 +957,10 @@ modules.shopView = function (components, arrow) {
             goods: product.isGoods,
             iconHtml: arrow,
             specHtml: product.isTest ? '빨강 · 파랑 / 테스트 전용' : !product.formulation ? '' : `${escape(product.size)}<span aria-hidden="true"> / </span>${escape(product.weight)}`,
-            priceLabel: product.catalogOnly ? '' : priceLabel(product) + (product.requestOnly ? ' · 품절' : ''),
+            priceLabel: previewOptions(product) ? previewPriceLabel(product) : product.catalogOnly ? '' : priceLabel(product) + (product.requestOnly ? ' · 품절' : ''),
             actionHtml: product.requestOnly ? stockHtml : components.button({
               variant: 'secondary', classes: ['product-buy'],
-              label: product.isTest ? '테스트 구매하기' : product.catalogOnly ? '상품 상세' : product.isGoods || product.salesPaused ? '상품 정보' : '구매 옵션',
+              label: previewOptions(product) ? '담기 옵션' : product.isTest ? '테스트 구매하기' : product.catalogOnly ? '상품 상세' : product.isGoods || product.salesPaused ? '상품 정보' : '구매 옵션',
               attributes: { 'data-product': product.id }, iconHtml: arrow,
             }),
           })).join('')
@@ -913,7 +990,37 @@ modules.shopView = function (components, arrow) {
       <p id="product-color-help">${product.cafe24No ? '사진은 대표 색상입니다. 실제 구매 가능 여부는 구매 페이지에서 확인해 주세요.' : '등록된 색상 안내입니다. 사진은 대표 색상이며, 실제 구매 가능 색상과 재고는 판매 시작 시 안내합니다.'}</p></div>`;
   }
 
+  function previewForm(product, options) {
+    const winter = product.id === 'event-winter-package';
+    const price = previewPrices[product.id];
+    const label = winter ? '패키지 구성' : '색상';
+    return `<form class="product-options preview-options" id="product-options-form" data-product-id="${escape(product.id)}">
+      ${options[0].label ? `<div class="product-color-options">
+        <label for="product-color">${label}</label>
+        <select id="product-color" name="color" required>
+          ${!winter && options.length > 1 ? '<option value="">색상을 선택해 주세요</option>' : ''}
+          ${options.map(opt => `<option value="${escape(opt.variantCode)}">${escape(opt.label)}${opt.price ? ' · ' + won(opt.price) : ''}</option>`).join('')}
+        </select></div>` : ''}
+      ${!winter && !price ? `<label for="preview-price">테스트 단가 (원)</label>
+        <input id="preview-price" name="preview-price" type="number" inputmode="numeric" min="1" max="99999999" step="1" placeholder="테스트할 금액을 입력해 주세요" required>` : ''}
+      <div class="preview-quantity">
+        <label for="product-quantity">수량</label>
+        <div class="quantity-control">
+          <button type="button" data-quantity-step="-1" aria-label="수량 줄이기">−</button>
+          <input id="product-quantity" name="quantity" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" required>
+          <button type="button" data-quantity-step="1" aria-label="수량 늘리기">+</button>
+        </div>
+      </div>
+      <p class="product-cart-note">테스트용 장바구니입니다. 실제 주문이나 결제는 진행되지 않습니다.${options[0].label && !winter ? ' 사진은 대표 색상입니다.' : ''}</p>
+      <div class="product-purchase-actions">
+        <button class="button button-primary" type="submit"><span data-preview-total></span>장바구니 담기</button>
+      </div>
+      <p class="product-feedback" id="product-feedback" role="status"></p>
+    </form>`;
+  }
   function options({ product, stockHtml, selectable, detailUrl }) {
+    const choices = previewOptions(product);
+    if (choices) return previewForm(product, choices);
     if (product.catalogOnly) return '';
     if (product.salesPaused) {
       return '<p class="product-price">판매가 공개 예정</p><p class="product-dialog-note">판매 준비 중입니다. 판매 시작 시 구매할 수 있습니다.</p>';
@@ -953,8 +1060,8 @@ modules.shopView = function (components, arrow) {
           <div><dt>무게</dt><dd>${escape(product.weight)}</dd></div>
         </dl>
         ${renderPalette(product)}` : ''}
-        ${product.requestEligible && product.stockStatus === 'unknown' ? '<p class="stock-request-note">상품의 판매·재고 설정을 확인하고 있어요. 입고 요청은 품절 상품에서 가능합니다.</p>' : ''}
-        ${product.catalogOnly || product.isGoods ? '' : renderColors(product, selectable)}
+        ${!previewBasket && product.requestEligible && product.stockStatus === 'unknown' ? '<p class="stock-request-note">상품의 판매·재고 설정을 확인하고 있어요. 입고 요청은 품절 상품에서 가능합니다.</p>' : ''}
+        ${previewOptions(product) || product.catalogOnly || product.isGoods ? '' : renderColors(product, selectable)}
         ${options(model)}
       </div>
     `;
@@ -1026,8 +1133,43 @@ modules.shop = function (app) {
 
     if (productCount) productCount.textContent = `${filteredProducts.length}개의 상품`;
   }
+  function refreshPreviewTotal() {
+    const form = productDialog.querySelector('.preview-options');
+    if (!form) return;
+    const id = form.dataset.productId;
+    const choice = previewOptions(getListing(id)).find(opt => opt.variantCode === form.elements.color?.value);
+    const price = choice?.price ?? previewPrices[id] ?? form.elements['preview-price']?.valueAsNumber;
+    const quantity = form.elements.quantity;
+    const total = price * quantity.valueAsNumber;
+    const valid = quantity.validity.valid && form.elements['preview-price']?.validity.valid !== false;
+    form.querySelector('[data-preview-total]').textContent = valid && total > 0 ? won(total) + ' ·' : '';
+    form.querySelector('#product-feedback').textContent = '';
+    const selected = form.elements.color?.selectedOptions[0]?.text;
+    if (selected) productDialog.querySelectorAll('.guide-swatch').forEach(swatch => {
+      const label = swatch.getAttribute('aria-label').replace('Glow(야광)', '야광');
+      swatch.setAttribute('aria-pressed', String(label === selected));
+    });
+  }
+  // Reference colours are selectable only if the shop also lists the option.
+  productDialog?.addEventListener('click', event => {
+    const swatch = event.target.closest('.guide-swatch');
+    const select = productDialog.querySelector('.preview-options select[name="color"]');
+    if (!swatch || !select) return;
+    const label = swatch.getAttribute('aria-label').replace('Glow(야광)', '야광');
+    const option = Array.from(select.options).find(item => item.text === label);
+    if (!option) {
+      productDialog.querySelector('#product-feedback').textContent = '등록된 색상만 장바구니에 담을 수 있어요.';
+      return;
+    }
+    select.value = option.value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  productDialog?.addEventListener('input', refreshPreviewTotal);
+  productDialog?.addEventListener('change', refreshPreviewTotal);
+
   function proceedPurchase(form) {
-    purchase.submit(form, productDialog);
+    if (previewBasket) app.cart.addProductToCart(form, productDialog);
+    else purchase.submit(form, productDialog);
   }
   function openProduct(id) {
     const product = getListing(id);
@@ -1038,7 +1180,9 @@ modules.shop = function (app) {
     closeDialog(searchDialog);
     productDialogContent.innerHTML = view.dialog(purchase.details(product));
     productDialog.setAttribute('aria-labelledby', 'product-title');
+    refreshPreviewTotal();
     openDialog(productDialog);
+    productDialog.scrollTop = 0;
   }
 
   function refreshAvailability() {
@@ -1705,9 +1849,11 @@ modules.bindEvents = function (app) {
       return;
     }
 
-    if (target.closest('[data-open-cart]')) {
+    if (target.closest('[data-open-cart]') || (previewBasket && target.closest('.hf-delivery__link'))) {
+      event.preventDefault();
       renderCart();
       openDialog(cartDialog);
+      cartDialog.scrollTop = 0;
       return;
     }
 
@@ -1715,6 +1861,7 @@ modules.bindEvents = function (app) {
     if (quantityStep) {
       const input = document.querySelector('#product-quantity');
       if (input) input.value = String(normalizeQuantity(normalizeQuantity(input.value) + Number(quantityStep.dataset.quantityStep)));
+      if (input) input.dispatchEvent(new Event('input', { bubbles: true }));
       return;
     }
 
@@ -2047,13 +2194,12 @@ function initialize() {
   app.shop.renderProducts();
   app.search.renderSearch();
   app.cart.renderCart();
-  app.cart.updateCartCount();
   app.comparison.renderCompareControls();
   app.comparison.renderComparison();
   app.clubs.initializeClubRegions();
   app.clubs.renderClubs();
   app.router.renderRoute(true);
-  app.requests.initialize();
+  if (!previewBasket) app.requests.initialize();
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initialize, { once: true });

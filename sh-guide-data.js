@@ -60,7 +60,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": { "검정": "#2a292e", "카모": "#8a8a74", "Glow(야광)": "#b6b9b8", "주황": "#d0551c", "분홍": "#c72d68", "흰색": "#d0d0d9", "노랑": "#adc230" },
+    "colors": { "검정": "#2a292e", "Glow(야광)": "#b6b9b8", "주황": "#d0551c", "분홍": "#c72d68", "흰색": "#d0d0d9", "노랑": "#adc230" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "110 g"
   },
@@ -171,7 +171,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "Competition Standard",
     "materialKo": "컴피티션 스탠더드 스탠다드 기본형",
-    "colors": { "검정": "#1f1e20", "카모": "#858068", "Glow(야광)": "#bcbfbc", "주황": "#f85401", "분홍": "#bd0174", "흰색": "#d7d4dc", "노랑": "#ced402" },
+    "colors": { "검정": "#1f1e20", "Glow(야광)": "#bcbfbc", "주황": "#f85401", "분홍": "#bd0174", "흰색": "#d7d4dc", "노랑": "#ced402" },
     "diameter": "7″ / 17.8 cm",
     "weight": "70 g"
   },
