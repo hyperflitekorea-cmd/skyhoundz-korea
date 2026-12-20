@@ -1444,8 +1444,22 @@ button:disabled {
   width: 100%;
   height: auto;
 }
-.product-detail-panels img + img {
-  margin-top: 24px;
+.product-detail-summary {
+  padding: 20px clamp(16px, 4vw, 32px) 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.product-detail-summary h3 {
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.product-detail-summary p {
+  margin-top: 8px;
 }
 #cart-dialog {
   width: 660px;
