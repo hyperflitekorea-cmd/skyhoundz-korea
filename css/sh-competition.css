@@ -110,7 +110,7 @@
 .record-entry--photo {
   display: grid;
   grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
-  align-items: start;
+  align-items: end;
   gap: clamp(18px, 2.2vw, 34px);
 }
 .record-entry--photo p {
@@ -617,8 +617,10 @@ body:has(.record-photo-viewer[open]) { overflow: hidden; }
   display: grid;
   grid-template-columns: 36% 1fr;
   gap: clamp(28px, 4vw, 64px);
-  align-items: center;
-  margin-bottom: clamp(32px, 3.5vw, 52px);
+  align-items: end;
+  padding-bottom: clamp(20px, 2.2vw, 32px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(20px, 2.2vw, 32px);
 }
 .competition-series-intro img {
   width: 100%;
@@ -686,7 +688,6 @@ body:has(.record-photo-viewer[open]) { overflow: hidden; }
   .competition-series-intro {
     grid-template-columns: 1fr;
     gap: 10px;
-    margin-bottom: 28px;
   }
   .competition-series-intro h2 {
     font-size: clamp(21px, 6.3vw, 27px);
