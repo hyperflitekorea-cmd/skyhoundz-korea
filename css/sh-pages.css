@@ -1425,6 +1425,28 @@ button:disabled {
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
 }
+#product-dialog[data-product-id="cs"] .dialog-close {
+  position: sticky;
+  right: auto;
+  margin: 0 12px -44px auto;
+  width: 44px;
+  height: 44px;
+}
+.product-detail-panels {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+}
+.product-detail-panels img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.product-detail-panels img + img {
+  margin-top: 24px;
+}
 #cart-dialog {
   width: 660px;
   padding: 45px 35px 32px;
