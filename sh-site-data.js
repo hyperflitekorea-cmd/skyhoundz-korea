@@ -31,11 +31,10 @@ window.SHOP_MENU = [
     const item = { id, label, name: `${series.label} ${label} 원반`, source: `https://hyperflite.com/${series.id}-${id}-disc/` };
     if (series.id === 'pup' && ['frostbite', 'x-comp'].includes(id)) return { ...item, hiddenInShop: true };
     if (series.id === 'k-10' && id === 'jawz') {
-      // Both displays refer to product 20. The Glow card owns only the existing Glow variant.
+      // The Glow disc uses its own product and variant, with the same Jawz specifications.
       return [
-        { ...item, excludeColor: 'Glow(야광)', excludeVariant: 'P000000U000D' },
-        { ...item, id: 'jawz-glow', materialId: id, registeredId: 'jawz', name: 'K-10 Jawz Glow 원반',
-          color: 'Glow(야광)', variant: 'P000000U000D' },
+        { ...item, excludeColor: 'Glow(야광)' },
+        { ...item, id: 'jawz-glow', materialId: id, name: 'K-10 Jawz Glow 원반', color: 'Glow(야광)' },
       ];
     }
     if (series.id !== 'k-10' || id !== 'competition-standard') return item;
@@ -148,16 +147,18 @@ window.CAFE24_REGISTERED_COLORS = {
       "variantCode": "P000000U000C"
     },
     {
-      "label": "야광",
-      "variantCode": "P000000U000D"
-    },
-    {
       "label": "노랑",
       "variantCode": "P000000U000E"
     },
     {
       "label": "분홍",
       "variantCode": "P000000U000F"
+    }
+  ],
+  "k-10-jawz-glow": [
+    {
+      "label": "야광",
+      "variantCode": "P00000BU000A"
     }
   ],
   "k-10-sofflite": [
@@ -212,5 +213,5 @@ window.SHOP_TEST_PRODUCTS = [{
   image: '',
 }];
 
-window.CAFE24_PRODUCT_NO_REGISTERED = {"alpha-competition-standard": 11, "alpha-jawz": 12, "z-disc-competition-standard": 13, "z-disc-hyperflex": 14, "z-disc-jawz": 15, "z-disc-x-comp": 16, "cs": 17, "k-10-frostbite": 18, "hyperflex": 19, "jawz": 20, "k-10-sofflite": 21, "k-10-x-comp": 22, "maxq-competition-standard": 23, "maxq-jawz": 24, "z-pup-competition-standard": 25, "z-pup-hyperflex": 26, "z-pup-jawz": 27, "z-pup-sofflite": 28, "pup": 29, "pup-frostbite": 30, "pup-hyperflex": 31, "pup-jawz": 32, "pup-sofflite": 33, "pup-x-comp": 34, "macro-competition-standard": 35, "macro-hyperflex": 36, "macro-jawz": 37, "nano-competition-standard": 38, "nano-hyperflex": 39, "nano-jawz": 40, "goods-tshirt-2026": 41, "goods-keyring": 42, "k-10-midnight-sun": 44};
+window.CAFE24_PRODUCT_NO_REGISTERED = {"alpha-competition-standard": 11, "alpha-jawz": 12, "z-disc-competition-standard": 13, "z-disc-hyperflex": 14, "z-disc-jawz": 15, "z-disc-x-comp": 16, "cs": 17, "k-10-frostbite": 18, "hyperflex": 19, "jawz": 20, "k-10-jawz-glow": 46, "k-10-sofflite": 21, "k-10-x-comp": 22, "maxq-competition-standard": 23, "maxq-jawz": 24, "z-pup-competition-standard": 25, "z-pup-hyperflex": 26, "z-pup-jawz": 27, "z-pup-sofflite": 28, "pup": 29, "pup-frostbite": 30, "pup-hyperflex": 31, "pup-jawz": 32, "pup-sofflite": 33, "pup-x-comp": 34, "macro-competition-standard": 35, "macro-hyperflex": 36, "macro-jawz": 37, "nano-competition-standard": 38, "nano-hyperflex": 39, "nano-jawz": 40, "goods-tshirt-2026": 41, "goods-keyring": 42, "k-10-midnight-sun": 44};
 window.CAFE24_PRODUCT_NO = window.CAFE24_PRODUCT_NO || {};

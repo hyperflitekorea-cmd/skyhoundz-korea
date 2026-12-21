@@ -518,13 +518,12 @@ modules.catalog = function (app) {
 
   const existingProducts = modules.catalogOverrides;
 
-  // Separate display-only colour listings without changing the registered IDs or guide.
+  // Different products can share one material guide.
   const entries = window.SHOP_CATALOG.flatMap((series) => series.items.map((item) => {
     const existing = existingProducts.find((product) => product.family === series.id && product.formulation === item.id);
     const spec = window.DISC_OVERVIEW_SPECS.find((row) => row.family === series.id && row.material === item.label);
     const key = `${series.id}-${item.id}`;
     const id = existing?.id || key;
-    const registeredId = item.registeredId || id;
     const palette = spec.colors && typeof spec.colors === 'object' ? spec.colors : {};
     const discColors = item.color ? { [item.color]: palette[item.color] } : { ...palette };
     if (item.excludeColor) delete discColors[item.excludeColor];
@@ -546,7 +545,6 @@ modules.catalog = function (app) {
       discColors,
       colorImages,
       hiddenInShop: item.hiddenInShop,
-      registeredId,
       badge,
       lastStock: item.lastStock,
       limitedColors: item.color ? undefined : spec.limitedColors,
@@ -564,8 +562,7 @@ modules.catalog = function (app) {
       source: item.source,
     };
     if (item.catalogOnly) return { ...disc, catalogOnly: true };
-    const colors = (window.CAFE24_REGISTERED_COLORS[registeredId] || [])
-      .filter(option => (!item.variant || item.variant === option.variantCode) && option.variantCode !== item.excludeVariant)
+    const colors = (window.CAFE24_REGISTERED_COLORS[id] || [])
       .map(option => ({ ...option, label: window.discColorName(option.label) }));
     if (materialId === 'jawz') {
       const order = Object.keys(discColors).map(window.discColorName);
@@ -574,10 +571,10 @@ modules.catalog = function (app) {
     return {
       ...disc,
       salesPaused: window.CAFE24_DISC_SALES_PAUSED === true,
-      price: window.CAFE24_RETAIL_PRICES?.[registeredId] ?? null,
+      price: window.CAFE24_RETAIL_PRICES?.[id] ?? null,
       colors,
       requestOnly: false,
-      cafe24No: window.CAFE24_DISC_SALES_PAUSED ? undefined : app.commerce.productNumber(registeredId),
+      cafe24No: window.CAFE24_DISC_SALES_PAUSED ? undefined : app.commerce.productNumber(id),
     };
   })).concat(window.GOODS_PRODUCTS || [], previewBasket ? [] : window.SHOP_TEST_PRODUCTS || []).map(product => product.catalogOnly ? product : ({ ...product, requestEligible: stockRequestProductIds.has(product.id), requestOnly: false, stockStatus: 'unknown' }));
   const products = entries.filter(product => !product.catalogOnly);
@@ -674,8 +671,9 @@ modules.requests = function (app) {
 // Personal Pages preview only. Never submit a test cart to the store.
 const previewPrices = {
   cs: 12000, jawz: 43000, hyperflex: 43000, 'k-10-sofflite': 18000,
-  'k-10-frostbite': 18000,
+  'k-10-frostbite': 18000, 'k-10-jawz-glow': 45000,
 };
+const chargedJawzPhoto = 'assets/shop/colors/k-10-jawz-glow-charged.png';
 const winterOptions = [
   { variantCode: 'basic', label: '기본 구성 · 원반 4장', price: 74000 },
   { variantCode: 'with-jawz', label: 'Jawz 추가 · 원반 5장', price: 111000 },
@@ -691,7 +689,7 @@ function previewOptions(product) {
 
 function previewPriceLabel(product) {
   const winter = product.id === 'event-winter-package';
-  const price = winter ? winterOptions[0].price : previewPrices[product.registeredId];
+  const price = winter ? winterOptions[0].price : previewPrices[product.id];
   return price ? '테스트가 ' + won(price) + (winter ? '부터' : '') : '테스트 단가 입력';
 }
 
@@ -712,11 +710,15 @@ modules.cart = function (app) {
 
   // Only retain options still in the catalogue. Known prices always win over stored data.
   function lineFor({ id, variant, price, quantity, selected }) {
-    if (id === 'jawz' && variant === 'P000000U000D') id = 'k-10-jawz-glow';
+    // Older demo carts used the Glow option of regular Jawz.
+    if ((id === 'jawz' || id === 'k-10-jawz-glow') && variant === 'P000000U000D') {
+      id = 'k-10-jawz-glow';
+      variant = window.CAFE24_REGISTERED_COLORS[id][0].variantCode;
+    }
     const product = getListing(id);
     const option = previewOptions(product)?.find(choice => choice.variantCode === variant);
     if (!option || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
-    const unit = option.price ?? previewPrices[product.registeredId] ?? price;
+    const unit = option.price ?? previewPrices[product.id] ?? price;
     if (!Number.isSafeInteger(unit) || unit < 1 || unit > 99999999) return;
     return { id, variant, price: unit, quantity, selected: selected !== false };
   }
@@ -1013,7 +1015,7 @@ modules.shopView = function (components, arrow) {
 
   function previewForm(product, options) {
     const winter = product.id === 'event-winter-package';
-    const price = previewPrices[product.registeredId];
+    const price = previewPrices[product.id];
     const label = winter ? '패키지 구성' : '색상';
     return `<form class="product-options preview-options" id="product-options-form" data-product-id="${escape(product.id)}">
       ${options[0].label ? `<div class="product-color-options">
@@ -1189,7 +1191,7 @@ modules.shop = function (app) {
     const id = form.dataset.productId;
     const product = getListing(id);
     const choice = previewOptions(product).find(opt => opt.variantCode === form.elements.color?.value);
-    const price = choice?.price ?? previewPrices[product.registeredId] ?? form.elements['preview-price']?.valueAsNumber;
+    const price = choice?.price ?? previewPrices[product.id] ?? form.elements['preview-price']?.valueAsNumber;
     const quantity = form.elements.quantity;
     const total = price * quantity.valueAsNumber;
     const valid = quantity.validity.valid && form.elements['preview-price']?.validity.valid !== false;
@@ -1208,9 +1210,10 @@ modules.shop = function (app) {
       note.dataset.originalText ??= note.textContent;
       note.textContent = noPhoto ? `${label} 색상은 별도 사진이 없어 대표 사진을 표시합니다.` : note.dataset.originalText;
     }
-    const src = product.colorImages[label] || product.image;
+    const charged = product.id === 'k-10-jawz-glow' && label === 'Glow';
+    const src = charged ? chargedJawzPhoto : product.colorImages[label] || product.image;
     if (photo.getAttribute('src') !== src) photo.src = src;
-    photo.alt = [`Hyperflite ${product.name}`, !noPhoto && label].filter(Boolean).join(' ');
+    photo.alt = [`Hyperflite ${product.name}`, charged ? '발광 예시' : !noPhoto && label].filter(Boolean).join(' ');
   }
   function pinColor(label) {
     pinnedColor = label;
@@ -1220,6 +1223,13 @@ modules.shop = function (app) {
     });
   }
   for (const type of ['pointerover', 'focusin', 'pointerout', 'focusout']) {
+    productGrid?.addEventListener(type, event => {
+      const card = event.target.closest('.product-image-button[data-product="k-10-jawz-glow"]');
+      if (!card || event.pointerType === 'touch' || card.contains(event.relatedTarget)) return;
+      const photo = card.querySelector('img');
+      const charged = type === 'pointerover' || type === 'focusin';
+      photo.src = charged ? chargedJawzPhoto : getListing('k-10-jawz-glow').image;
+    });
     productDialog?.addEventListener(type, event => {
       const swatch = event.target.closest('.guide-swatch');
       if (!swatch || event.pointerType === 'touch') return;
@@ -1231,6 +1241,11 @@ modules.shop = function (app) {
     const swatch = event.target.closest('.guide-swatch');
     if (!swatch) return;
     const label = swatch.getAttribute('aria-label');
+    // Touch users can tap the same Glow swatch again to return to the daylight shot.
+    if (productDialog.dataset.productId === 'k-10-jawz-glow' && pinnedColor === label) {
+      pinColor('');
+      return;
+    }
     pinColor(label);
     const select = productDialog.querySelector('.preview-options select[name="color"]');
     if (!select) return;
@@ -1264,7 +1279,8 @@ modules.shop = function (app) {
     closeDialog(searchDialog);
     productDialogContent.innerHTML = view.dialog(purchase.details(product));
     productDialog.setAttribute('aria-labelledby', 'product-title');
-    pinColor(product.colors?.length === 1 ? product.colors[0].label : '');
+    // Open on the daylight photo. Hover, focus or tap Glow to see the charged disc.
+    pinColor(product.colors?.length === 1 && id !== 'k-10-jawz-glow' ? product.colors[0].label : '');
     refreshPreviewTotal();
     openDialog(productDialog);
     productDialog.scrollTop = 0;

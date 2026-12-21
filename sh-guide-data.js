@@ -280,7 +280,7 @@ window.DISC_OVERVIEW_SPECS = [
 const discColorLabels = {
   '파랑': 'Blue', '빨강': 'Red', '흰색': 'White', '노랑': 'Yellow', '분홍': 'Pink',
   '검정': 'Black', '보라': 'Purple', '주황': 'Orange', '형광 주황': 'Orange',
-  '야광': 'Glow', 'Glow(야광)': 'Glow', '카모': 'Camo',
+  '야광': 'Glow', 'Glow(야광)': 'Glow',
   '버블검 핑크': 'Bubble Gum Pink', '라벤더': 'Lavender',
 };
 window.discColorName = name => discColorLabels[name] || name;
