@@ -1125,10 +1125,28 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-cs-glow-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
   ];
 
+  const sofFlitePanels = [
+    ['assets/products/k10-sofflite-detail/01.png', '하이퍼플라이트 K-10 SofFlite 소프트플라이트 원반. 노란색 원반과 파란색 원반을 보여 주는 제품 사진', 0],
+    ['assets/products/k10-sofflite-detail/02.png', '어린 강아지, 이갈이 중인 강아지, 부드러운 감촉을 좋아하거나 원반을 처음 접하는 성견을 위해 물었을 때 유연하게 휘는 소재로 만들었습니다.', 0],
+    ['assets/products/k10-cs-glow-detail/15.png', '미국 본사의 검수를 마친 정상품만 수입합니다. 원반 관리와 교환·반품 안내. 기본 배송비 3,000원, 50,000원 이상 무료 배송. 문의 hyperflitekorea@gmail.com', 24],
+    ['assets/products/k10-cs-glow-detail/04.png', '스카이하운즈 세계선수권 시리즈 공식 원반 K-10 Competition Standard', 24],
+    ['assets/products/k10-cs-glow-detail/05.png', '디스크독 세계 챔피언 피터 블룸과 제프 페리가 K-10 원반을 설계한 이유', 24],
+    ['assets/products/k10-cs-glow-detail/06.png', '2000년 하이퍼플라이트 설립과 K-10 Competition Standard 개발 과정', 24],
+    ['assets/products/k10-cs-glow-detail/07.png', '반려견을 위해 설계한 K-10 CS 원반', 24],
+    ['assets/products/k10-cs-glow-detail/08.png', '양면 그립의 미세 돌기와 반사광을 줄이는 X-Flash 기술', 24],
+    ['assets/products/k10-cs-glow-detail/09.png', '2001년 K-10 CS로 세운 라이트 플라스틱 부문 비거리 세계기록 95.6m', 24],
+    ['assets/products/k10-cs-glow-detail/10.png', '미국 조지아주에서 식품용 플라스틱으로 만드는 K-10 CS와 양면 그립', 24],
+    ['assets/products/k10-cs-glow-detail/11.png', '반려견의 선호와 원반을 무는 습관에 따른 소재 선택 가이드', 24],
+    ['assets/products/k10-cs-glow-detail/12.png', '반려견 체고와 원반 지름 비교표. 체고 약 43~53cm인 반려견에게 권장하는 K-10 지름은 약 22.23cm입니다.', 0],
+    ['assets/products/k10-cs-glow-detail/13.png', 'K-10 소재별 무게와 감촉, 내구성 및 부력 비교. SofFlite는 약 115g으로 매우 부드럽고 물에 뜹니다.', 24],
+    ['assets/products/k10-cs-glow-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
+  ];
+
   function dialog(model) {
     const { product, visualHtml, selectable } = model;
     const panels = product.id === 'k-10-cs-glow' ? csGlowPanels
-      : product.id === 'k-10-frostbite' ? frostBitePanels : null;
+      : product.id === 'k-10-frostbite' ? frostBitePanels
+      : product.id === 'k-10-sofflite' ? sofFlitePanels : null;
     const hasSpecs = Boolean(product.formulation);
     return `
       <div class="product-dialog-image">
