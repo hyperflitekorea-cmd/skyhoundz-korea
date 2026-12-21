@@ -18,7 +18,7 @@ window.SHOP_MENU = [
   { id: 'k-10', label: 'K-10', detail: '8.75″', formulations: ['Competition Standard', 'FrostBite', 'HyperFlex', 'Jawz', 'SofFlite', 'X-Comp'] },
   { id: 'maxq', label: 'MaxQ', detail: '8.5″', formulations: ['Competition Standard', 'Jawz'] },
   { id: 'z-pup', label: 'Z-Pup', detail: '7.25″', formulations: ['Competition Standard', 'HyperFlex', 'Jawz', 'SofFlite'] },
-  { id: 'pup', label: 'Pup', detail: '7″', formulations: ['Competition Standard', 'FrostBite', 'HyperFlex', 'Jawz', 'SofFlite', 'X-Comp'] },
+  { id: 'pup', label: 'Pup', detail: '7″', formulations: ['SofFlite', 'Jawz', 'Competition Standard', 'HyperFlex', 'FrostBite', 'X-Comp'] },
   { id: 'macro', label: 'Macro', detail: '5″', formulations: ['Competition Standard', 'HyperFlex', 'Jawz'] },
   { id: 'nano', label: 'Nano', detail: '4″', formulations: ['Competition Standard', 'HyperFlex', 'Jawz'] },
   { id: 'goods', label: '굿즈', formulations: [] },
@@ -29,6 +29,15 @@ window.SHOP_MENU = [
   items: formulations.flatMap((label) => {
     const id = label.toLowerCase().replaceAll(' ', '-');
     const item = { id, label, name: `${series.label} ${label} 원반`, source: `https://hyperflite.com/${series.id}-${id}-disc/` };
+    if (series.id === 'pup' && ['frostbite', 'x-comp'].includes(id)) return { ...item, hiddenInShop: true };
+    if (series.id === 'k-10' && id === 'jawz') {
+      // Both displays refer to product 20. The Glow card owns only the existing Glow variant.
+      return [
+        { ...item, excludeColor: 'Glow(야광)', excludeVariant: 'P000000U000D' },
+        { ...item, id: 'jawz-glow', materialId: id, registeredId: 'jawz', name: 'K-10 Jawz Glow 원반',
+          color: 'Glow(야광)', variant: 'P000000U000D' },
+      ];
+    }
     if (series.id !== 'k-10' || id !== 'competition-standard') return item;
     // Cafe24 has no registered K-10 Competition Standard Glow option. Midnight Sun is separate.
     const color = 'Glow(야광)';
@@ -79,6 +88,12 @@ for (const registered of registeredMenu) {
     if (!series.items.some(entry => entry.id === item.id)) series.items.push({ ...item, name: registered.label + ' ' + item.label + ' 원반' });
   }
 }
+
+// Keep hidden products in comparisons and previously saved carts, outside SHOP navigation.
+window.SHOP_CATALOG = window.SHOP_MENU;
+window.SHOP_MENU = window.SHOP_CATALOG.map(series => ({
+  ...series, items: series.items.filter(item => !item.hiddenInShop),
+}));
 
 // Cafe24 options saved and reopened on 2026-12-13. Display reference only;
 // current stock, prices and checkout selection remain owned by Cafe24.

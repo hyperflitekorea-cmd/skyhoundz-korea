@@ -487,17 +487,17 @@ html:has(body[data-current-page="guide"]) {
   background: var(--swatch);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12);
 }
-.guide-swatch[aria-label="카모"]::before {
+.guide-swatch[aria-label="Camo"]::before {
   background:
     radial-gradient(ellipse at 80% 70%, #50584d 0 21%, transparent 25%),
     radial-gradient(ellipse at 28% 10%, #50584d 0 27%, transparent 30%),
     radial-gradient(ellipse at 75% 32%, #ab9e87 0 29%, transparent 33%),
     radial-gradient(ellipse at 10% 88%, #bd9956 0 28%, transparent 31%), var(--swatch);
 }
-.guide-swatch[aria-label="흰색"]::before {
+.guide-swatch[aria-label="White"]::before {
   background: linear-gradient(145deg, #fff, #fafafa 65%, var(--swatch));
 }
-.guide-swatch[aria-label="Glow(야광)"]::before {
+.guide-swatch[aria-label="Glow"]::before {
   background: radial-gradient(circle, #f5ffdc 10%, #deedbe 48%, var(--swatch) 90%);
 }
 .guide-swatch:is(:hover, :focus)::before {

@@ -87,7 +87,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "k-10",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": { "검정": "#171719", "파랑": "#03317b", "Glow(야광)": "#b7b8b9", "분홍": "#f03792", "노랑": "#abbb0d" },
+    "colors": { "파랑": "#418f9f", "분홍": "#f447a1", "검정": "#313136", "노랑": "#a7b806", "Glow(야광)": "#bebfc4" },
     "limitedColors": { "흰색": "#faf9f4", "버블검 핑크": "#ff91bf", "라벤더": "#beaae2" },
     "diameter": "8.75″ / 22.23 cm",
     "weight": "150 g"
@@ -198,7 +198,7 @@ window.DISC_OVERVIEW_SPECS = [
     "family": "pup",
     "material": "Jawz",
     "materialKo": "조즈 죠즈",
-    "colors": { "검정": "#262a2e", "파랑": "#024e9c", "Glow(야광)": "#c9c5c4", "분홍": "#e20d93", "노랑": "#bfd55f" },
+    "colors": { "분홍": "#f10382", "파랑": "#02559c", "노랑": "#c3d56c", "검정": "#191b1f", "Glow(야광)": "#c9c5c4" },
     "diameter": "7″ / 17.8 cm",
     "weight": "90 g"
   },
@@ -276,10 +276,19 @@ window.DISC_OVERVIEW_SPECS = [
   }
 ];
 
+// Keep original labels for search and option records. Only the display names change.
+const discColorLabels = {
+  '파랑': 'Blue', '빨강': 'Red', '흰색': 'White', '노랑': 'Yellow', '분홍': 'Pink',
+  '검정': 'Black', '보라': 'Purple', '주황': 'Orange', '형광 주황': 'Orange',
+  '야광': 'Glow', 'Glow(야광)': 'Glow', '카모': 'Camo',
+  '버블검 핑크': 'Bubble Gum Pink', '라벤더': 'Lavender',
+};
+window.discColorName = name => discColorLabels[name] || name;
+
 // Keep the product dialog and the specifications table on the same palette.
 window.renderDiscSwatches = function (colors) {
   const swatches = Object.entries(colors).map(([name, hex]) =>
-    `<button type="button" class="guide-swatch" style="--swatch:${hex}" aria-label="${name}"></button>`
+    `<button type="button" class="guide-swatch" style="--swatch:${hex}" aria-label="${window.discColorName(name)}"></button>`
   );
   return `<div class="guide-swatches">${swatches.join('')}</div>`;
 };

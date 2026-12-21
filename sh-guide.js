@@ -68,7 +68,11 @@ document.addEventListener('DOMContentLoaded', function () {
   filter.innerHTML += series.map(family => `<option value="${family.id}">${family.label} 원반</option>`).join('');
   function renderSpecs() {
     const query = normalize(search.value.trim());
-    const filtered = specs.filter(row => (filter.value === 'all' || row.family === filter.value) && normalize(`${row.series} ${row.material} 원반 ${row.materialKo} ${Object.keys(row.colors).join(" ")}`).includes(query));
+    const filtered = specs.filter(row => {
+      if (filter.value !== 'all' && row.family !== filter.value) return false;
+      const colors = Object.keys(row.colors);
+      return normalize([row.series, row.material, '원반', row.materialKo, ...colors, ...colors.map(window.discColorName)].join(' ')).includes(query);
+    });
     document.querySelector('#guide-spec-body').innerHTML = filtered.map(row => {
       const name = `${row.series} ${row.material} 원반`;
       return `<tr><th scope="row">${shopLink(row.family, row.material, name)}</th><td>${row.material}</td><td>${row.diameter}</td><td>${row.weight}</td><td>${window.renderDiscSwatches(row.colors)}</td></tr>`;
