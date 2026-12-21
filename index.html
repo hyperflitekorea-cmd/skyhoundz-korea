@@ -27,6 +27,24 @@
   <meta name="twitter:description" content="반려견을 위해 설계한 Hyperflite 원반. 8개 시리즈, 소재별 특징과 브랜드 정보를 확인하세요.">
   <meta name="twitter:image" content="https://hyperflitekorea-cmd.github.io/skyhoundz-korea/assets/social/hyperflite-korea-share-v1.jpg">
   <meta name="twitter:image:alt" content="Hyperflite Korea 로고">
+  <style>
+    html.flight-pending { background: #fff; }
+    html.flight-pending body { opacity: 0; }
+  </style>
+  <script>
+    // Cover only direct home visits until the intro has opened over the page.
+    if (['', '#home', '#home/'].includes(location.hash)) {
+      const html = document.documentElement;
+      html.classList.add('flight-pending');
+      const reveal = () => {
+        html.classList.remove('flight-pending');
+        clearTimeout(fallback);
+      };
+      const fallback = setTimeout(reveal, 8000);
+      // Let deferred scripts finish before showing the first frame.
+      document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(reveal), { once: true });
+    }
+  </script>
     <link rel="stylesheet" href="css/sh-styles.css?v=2cb50a8dabec">
     <link rel="stylesheet" href="css/sh-pages.css?v=cad7dc9b6d26">
     <link rel="stylesheet" href="css/sh-tool-pages.css?v=ba2bbea958ec">
@@ -35,14 +53,7 @@
     <link rel="stylesheet" href="css/sh-brand.css?v=ba3a1f9df68d">
     <link rel="stylesheet" href="css/sh-cafe24.css?v=5b804d908aa6">
 
-  <link rel="stylesheet" href="css/flight.css?v=2a686c1f4b9c">
-  <script>
-    // Avoid flashing the storefront while deferred scripts load. Always release it on load failure.
-    if (['', '#home', '#home/'].includes(location.hash)) {
-      document.documentElement.classList.add('flight-pending');
-      document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('flight-pending'), { once: true });
-    }
-  </script>
+  <link rel="stylesheet" href="css/flight.css?v=0690754918f3">
     <script src="sh-guide-data.js?v=6d7972590b1f" defer></script>
     <script src="sh-site-data.js?v=7383df1e1068" defer></script>
     <script src="sh-guide-images.js?v=6f85e289987b" defer></script>

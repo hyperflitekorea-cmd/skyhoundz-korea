@@ -1,5 +1,4 @@
 /* Intro 02 has its own scroll area. No snap points or listeners on the shop. */
-.flight-pending body { opacity: 0; }
 html:has(#flight[open]) {
   overflow: hidden;
   overscroll-behavior: none;
