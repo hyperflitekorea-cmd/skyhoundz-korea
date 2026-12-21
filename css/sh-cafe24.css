@@ -3354,6 +3354,12 @@ body{min-width:0;font-family:var(--font-body);font-size:16px;line-height:1.6;col
 
 /* The entire season card remains the link in the two-column layout. */
 @media (max-width: 800px) {
+  /* Cafe24 inserts a non-breaking space before the badge, creating an extra grid row. */
+  .home-disc-image > img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
   .home-season .home-disc-action { display: none; }
   .home-season .home-disc > strong { margin-block: 10px 0; }
   .home-season .home-disc:is([data-product="k-10-frostbite"], [data-product="k-10-cs-glow"]) > strong::after {
