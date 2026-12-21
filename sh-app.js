@@ -969,9 +969,15 @@ modules.shopView = function (components, arrow) {
 
   function renderPalette(product) {
     if (!product.discColors || typeof product.discColors !== 'object' || !window.renderDiscSwatches) return '';
+    // Match the regular CS photo strip without reordering the purchase options or guide.
+    const palette = product.id === 'cs'
+      ? Object.fromEntries(['분홍', '주황', '노랑', '흰색', '검정']
+        .filter(name => product.discColors[name])
+        .map(name => [name, product.discColors[name]]))
+      : product.discColors;
     return `<div class="product-colors">
       <div class="product-color-row" role="group" aria-label="색상">
-        <strong>색상</strong>${window.renderDiscSwatches(product.discColors)}
+        <strong>색상</strong>${window.renderDiscSwatches(palette)}
       </div>
       ${product.limitedColors ? `<div class="product-color-row" role="group" aria-label="한정 색상">
         <strong>한정 색상</strong>${window.renderDiscSwatches(product.limitedColors)}
