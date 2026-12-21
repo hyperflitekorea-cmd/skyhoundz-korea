@@ -3426,23 +3426,11 @@ body{min-width:0;font-family:var(--font-body);font-size:16px;line-height:1.6;col
 }
 
 @container catalog (max-width: 34rem) {
-  /* Size every disc from the same square and keep the winter label off the rim. */
   .home-featured .home-disc-image img {
     width: auto;
     max-width: 86%;
     height: 86%;
     aspect-ratio: 1;
-  }
-  .home-featured [data-product="k-10-frostbite"] .home-disc-image { overflow: visible; }
-  .home-featured [data-product="k-10-frostbite"] .home-disc-image::after { border-radius: inherit; }
-  .home-featured [data-product="k-10-frostbite"] .home-disc-model { display: block; }
-  .home-featured .winter-model { display: none; }
-  /* The second title line is free on this card. */
-  .home-featured .product-badge--winter {
-    top: calc(100% + 27px);
-    left: 0;
-    font-size: 10px;
-    padding: 2px 6px;
   }
 }
 
