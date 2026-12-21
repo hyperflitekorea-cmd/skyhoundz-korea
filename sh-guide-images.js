@@ -1,9 +1,9 @@
 // Product photos and November 2026 size chart from https://hyperflite.com/discs-overview/.
 window.DISC_OVERVIEW_IMAGES = {
   "sizes": {
-    "nano": "assets/overview/Nano-Competition-Standard-Blue-150x150.webp",
-    "macro": "assets/overview/Macro-Competition-Standard-Blue-150x150.webp",
-    "pup": "assets/overview/Pup-Competition-Standard-Black-150x150.webp",
+    "nano": "assets/shop/colors/nano-cs-pink.png",
+    "macro": "assets/shop/colors/macro-cs-orange.png",
+    "pup": "assets/shop/colors/pup-cs-white.png",
     "z-pup": "assets/overview/Z-Pup-Competition-Standard-Blue3-150x150.webp",
     "k-10": "assets/overview/K-10-Competition-Standard-Black-150x150.webp",
     "maxq": "assets/overview/MaxQ-Competition-Standard-Blue-150x150.webp",
@@ -19,13 +19,13 @@ window.DISC_OVERVIEW_IMAGES = {
     "FrostBite": "assets/overview/K-10-FrostBite2-150x150.webp"
   },
   "lineup": {
-    "nano/competition-standard": "assets/overview/Nano-Competition-Standard-Blue-150x150.webp",
+    "nano/competition-standard": "assets/shop/colors/nano-cs-pink.png",
     "nano/hyperflex": "assets/overview/Nano-HyperFlex2-150x150.webp",
     "nano/jawz": "assets/overview/Nano-Jawz-Blueberry-150x150.webp",
-    "macro/competition-standard": "assets/overview/Macro-Competition-Standard-Blue-150x150.webp",
+    "macro/competition-standard": "assets/shop/colors/macro-cs-orange.png",
     "macro/hyperflex": "assets/overview/Macro-HyperFlex2-150x150.webp",
     "macro/jawz": "assets/overview/Macro-Jawz-Blueberry-150x150.webp",
-    "pup/competition-standard": "assets/overview/Pup-Competition-Standard-Black-150x150.webp",
+    "pup/competition-standard": "assets/shop/colors/pup-cs-white.png",
     "pup/frostbite": "assets/overview/Pup-FrostBite2-150x150.webp",
     "pup/hyperflex": "assets/overview/Pup-HyperFlex2-150x150.webp",
     "pup/jawz": "assets/overview/Pup-Jawz-Black-150x150.webp",

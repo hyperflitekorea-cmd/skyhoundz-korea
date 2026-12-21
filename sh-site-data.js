@@ -90,7 +90,8 @@ for (const registered of registeredMenu) {
 
 // Keep hidden products in comparisons and previously saved carts, outside SHOP navigation.
 window.SHOP_CATALOG = window.SHOP_MENU;
-window.SHOP_MENU = window.SHOP_CATALOG.map(series => ({
+// Keep registered Z-Pup IDs for existing records while the family is off the storefront.
+window.SHOP_MENU = window.SHOP_CATALOG.filter(series => series.id !== 'z-pup').map(series => ({
   ...series, items: series.items.filter(item => !item.hiddenInShop),
 }));
 

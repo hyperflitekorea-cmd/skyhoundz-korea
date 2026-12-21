@@ -1,12 +1,12 @@
 // Official product photos; provenance in assets/shop/manifest.json.
 window.SHOP_IMAGES = {
-  "nano-competition-standard": "assets/shop/nano-competition-standard.png",
+  "nano-competition-standard": "assets/shop/colors/nano-cs-pink.png",
   "nano-hyperflex": "assets/shop/nano-hyperflex.png",
   "nano-jawz": "assets/shop/nano-jawz.png",
-  "macro-competition-standard": "assets/shop/macro-competition-standard.png",
+  "macro-competition-standard": "assets/shop/colors/macro-cs-orange.png",
   "macro-hyperflex": "assets/shop/macro-hyperflex.png",
   "macro-jawz": "assets/shop/macro-jawz.png",
-  "pup-competition-standard": "assets/shop/pup-competition-standard.png",
+  "pup-competition-standard": "assets/shop/colors/pup-cs-white.png",
   "pup-frostbite": "assets/shop/pup-frostbite.png",
   "pup-hyperflex": "assets/shop/pup-hyperflex.png",
   "pup-jawz": "assets/shop/colors/pup-jawz-pink.png",
@@ -62,7 +62,7 @@ window.SHOP_COLOR_IMAGES = {
   },
   'pup-competition-standard': {
     Glow: 'assets/shop/colors/pup-cs-glow.png', Orange: 'assets/home/guide-pup-cs-orange.png',
-    Pink: 'assets/home/guide-pup-cs-pink.png', White: 'assets/shop/colors/pup-cs-white.png',
+    Pink: 'assets/home/guide-pup-cs-pink.png', Black: 'assets/shop/pup-competition-standard.png',
     Yellow: 'assets/home/guide-pup-cs-yellow.png',
   },
   'pup-jawz': {
@@ -70,12 +70,12 @@ window.SHOP_COLOR_IMAGES = {
     Black: 'assets/shop/pup-jawz.png',
   },
   'macro-competition-standard': {
-    Orange: 'assets/shop/colors/macro-cs-orange.png', Pink: 'assets/shop/colors/macro-cs-pink.png',
+    Blue: 'assets/shop/macro-competition-standard.png', Pink: 'assets/shop/colors/macro-cs-pink.png',
     Yellow: 'assets/shop/colors/macro-cs-yellow.png',
   },
   'macro-jawz': { Pink: 'assets/shop/colors/macro-jawz-pink.png', Yellow: 'assets/shop/colors/macro-jawz-yellow.png' },
   'nano-competition-standard': {
-    Orange: 'assets/shop/colors/nano-cs-orange.png', Pink: 'assets/shop/colors/nano-cs-pink.png',
+    Orange: 'assets/shop/colors/nano-cs-orange.png', Blue: 'assets/shop/nano-competition-standard.png',
     Yellow: 'assets/shop/colors/nano-cs-yellow.png',
   },
   'nano-jawz': { Pink: 'assets/shop/colors/nano-jawz-pink.png', Yellow: 'assets/shop/colors/nano-jawz-yellow.png' },

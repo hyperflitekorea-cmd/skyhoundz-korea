@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
 (() => {
   'use strict';
-  const specs = window.DISC_OVERVIEW_SPECS;
+  const visibleFamilies = new Set(window.SHOP_MENU.map(series => series.id));
+  const specs = window.DISC_OVERVIEW_SPECS.filter(row => visibleFamilies.has(row.family));
   const contents = document.querySelector('.guide-contents');
   const sections = Array.from(contents.querySelectorAll('a'), link => ({
     link,
@@ -23,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.addEventListener('scroll', updateContents, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(updateContents).observe(contents.closest('.disc-guide'));
-  // The manufacturer guide stays complete even when the Korean SHOP selection changes.
+  // Within each displayed family, include materials that are not currently for sale.
   const series = [...new Set(specs.map(row => row.family))].map(id => {
     const rows = specs.filter(row => row.family === id);
     return { id, label: rows[0].series, detail: rows[0].diameter.split(' / ')[0], items: rows.map(row => ({ label: row.material })) };
