@@ -1060,6 +1060,8 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-cs-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 용도'],
     ['assets/products/k10-cs-detail/15.png', 'K-10 CS 기본형 제품 정보. 선택한 색상의 원반 1장, 지름 약 22.23cm, 무게 약 110g, 미국 Hyperflite 제조.'],
   ];
+  // Blank lines after panels 01–14 in the Cafe24 editor, each 24px high.
+  const csBlankLines = [4, 1, 2, 5, 2, 1, 1, 4, 3, 1, 0, 0, 1, 1];
 
   function dialog(model) {
     const { product, visualHtml, selectable } = model;
@@ -1084,7 +1086,12 @@ modules.shopView = function (components, arrow) {
         ${options(model)}
       </div>
       ${product.id === 'cs' ? `<section class="product-detail-panels" aria-label="K-10 CS 기본형 상품 상세정보">
-        ${csPanels.map(([src, alt]) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async">`).join('')}
+        ${csPanels.map(([src, alt], index) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async" style="margin-bottom:${(csBlankLines[index] ?? 0) * 24}px">`).join('')}
+        <div class="product-detail-summary">
+          <h3>하이퍼플라이트 K-10 컴피티션 스탠다드(CS)</h3>
+          <p>K-10 Competition Standard는 반려견과 원반 던지기 훈련이나 디스크독 경기를 할 때 쓰는 기본형 원반입니다. 지름은 약 22.23cm, 무게는 약 110g이며 미국에서 식품 접촉용 플라스틱으로 만듭니다.</p>
+          <p>흰색, 검정, 노랑, 주황, 핑크 중 고른 색상으로 원반 1장을 보내드립니다.</p>
+        </div>
       </section>` : ''}
     `;
   }
