@@ -1088,6 +1088,25 @@ modules.shopView = function (components, arrow) {
   // Blank lines after panels 01–14 in the Cafe24 editor, each 24px high.
   const csBlankLines = [4, 1, 2, 5, 2, 1, 1, 4, 3, 1, 0, 0, 1, 1];
 
+  const frostBitePanels = [
+    ['assets/products/k10-frostbite-detail/01.png', 'Hyperflite K-10 FrostBite 형광 주황색 원반', 0],
+    ['assets/products/k10-frostbite-detail/02.png', '겨울에는 왜 다른 원반을 쓸까요? 영하에서도 유연한 프로스트바이트는 겨울철 야외 훈련에 적합합니다.', 0],
+    ['assets/products/k10-frostbite-detail/03.png', '눈밭에서 찾기 쉬운 형광 주황색과 햇빛을 분산시키는 X-Flash 표면 처리', 0],
+    ['assets/products/k10-frostbite-detail/04.png', 'K-10 FrostBite 제품 정보. 약 105g, 지름 약 22.23cm, 양면 그립, 물에 뜨는 소재, 미국 제조. 사용 전후 손상 여부를 확인하고 손상된 원반은 교체해 주세요.', 24],
+    ['assets/products/k10-frostbite-detail/05.png', '미국 본사 검수와 원반 관리 안내. 기본 배송비 3,000원, 50,000원 이상 무료 배송. 교환·반품 및 대량 구매 문의 hyperflitekorea@gmail.com', 24],
+    ['assets/products/k10-frostbite-detail/06.png', '스카이하운즈 세계선수권 시리즈 공식 원반 K-10 Competition Standard', 24],
+    ['assets/products/k10-frostbite-detail/07.png', '디스크독 세계 챔피언 피터 블룸과 제프 페리가 K-10 원반을 설계한 이유', 24],
+    ['assets/products/k10-frostbite-detail/08.png', '2000년 하이퍼플라이트 설립과 K-10 Competition Standard 개발 과정', 24],
+    ['assets/products/k10-frostbite-detail/09.png', '반려견을 위해 설계한 K-10 CS 원반', 24],
+    ['assets/products/k10-frostbite-detail/10.png', '양면 그립의 미세 돌기와 반사광을 줄이는 X-Flash 기술', 24],
+    ['assets/products/k10-frostbite-detail/11.png', '2001년 K-10 CS로 세운 라이트 플라스틱 부문 비거리 세계기록 95.6m', 24],
+    ['assets/products/k10-frostbite-detail/12.png', '미국 조지아주에서 식품용 플라스틱으로 만드는 K-10 CS와 양면 그립', 24],
+    ['assets/products/k10-frostbite-detail/13.png', '반려견의 선호와 원반을 무는 습관에 따른 소재 선택 가이드', 24],
+    ['assets/products/k10-frostbite-detail/15.png', '반려견 체고와 원반 지름 비교표. 체고 약 43~53cm인 반려견에게 권장하는 K-10 지름은 약 22.23cm입니다.', 0],
+    ['assets/products/k10-frostbite-detail/16.png', '모델별 무게, 감촉, 관통 저항성과 부력 비교. FrostBite는 약 105g이며 물에 뜹니다.', 24],
+    ['assets/products/k10-frostbite-detail/17.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
+  ];
+
   function dialog(model) {
     const { product, visualHtml, selectable } = model;
     const hasSpecs = Boolean(product.formulation);
@@ -1118,6 +1137,9 @@ modules.shopView = function (components, arrow) {
           <p>White, Black, Yellow, Orange, Pink 중 고른 색상으로 원반 1장을 보내드립니다.</p>
         </div>
         <img src="assets/products/k10-cs-detail/16.png" alt="미국 본사 검수를 마친 정상품 안내. 원반의 성형 흔적과 휨, 배송비 3,000원과 50,000원 이상 무료 배송, 교환·반품 및 대량 구매 문의 hyperflitekorea@gmail.com" width="860" height="1100" loading="lazy" decoding="async">
+      </section>` : ''}
+      ${product.id === 'k-10-frostbite' ? `<section class="product-detail-panels" aria-label="K-10 FrostBite 상품 상세정보">
+        ${frostBitePanels.map(([src, alt, gap]) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async" style="margin-bottom:${gap}px">`).join('')}
       </section>` : ''}
     `;
   }
