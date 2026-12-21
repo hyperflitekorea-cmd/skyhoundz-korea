@@ -2559,7 +2559,65 @@ html:has([data-page="home"]:not([hidden])) {
   padding: 1.5cqi 3cqi;
 }
 
-/* Only the Glow thumbnail swaps to the second photo, never the dialog or other discs. */
+/* Touch screens show the charged photo without changing the product or its selected colour.
+   Keep the daylight image visible behind the transparent overlay even on a slow connection. */
+@keyframes disc-night {
+  0%, 16%, 100% { background-color: var(--disc-day, #f0f6e7); }
+  43%, 68% { background-color: var(--disc-night, #050c10); }
+}
+@keyframes disc-charge {
+  0%, 16%, 100% { opacity: 0; }
+  43%, 68% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and ((max-width: 800px) or (hover: none)) {
+  .home-disc[data-product="k-10-cs-glow"] .home-disc-image,
+  .product-image-button[data-product="k-10-cs-glow"],
+  [data-product-id="k-10-cs-glow"] .product-dialog-image {
+    --disc-photo: url("../assets/winter/k-10-cs-glow-charged.webp");
+  }
+  .product-image-button[data-product="k-10-jawz-glow"],
+  [data-product-id="k-10-jawz-glow"] .product-dialog-image {
+    --disc-photo: url("../assets/shop/colors/k-10-jawz-glow-charged.png");
+  }
+  .home-disc[data-product="k-10-cs-glow"] .home-disc-image { --disc-fit: 86% 86%; }
+  [data-product-id="k-10-cs-glow"] .product-dialog-image,
+  [data-product-id="k-10-jawz-glow"] .product-dialog-image {
+    --disc-day: #fff;
+  }
+  /* After a manual tap on Glow the underlying Jawz photo is the charged one. */
+  :is(.product-image-button[data-product="k-10-jawz-glow"],
+  [data-product-id="k-10-jawz-glow"] .product-dialog-image):has(img[src$="/k-10-jawz-glow-charged.png"]) {
+    --disc-day: #050c10;
+    --disc-night: #fff;
+    --disc-photo: url("../assets/shop/colors/k-10-jawz-glow.png");
+  }
+  :is(.home-disc[data-product="k-10-cs-glow"] .home-disc-image,
+    .product-image-button:is([data-product="k-10-cs-glow"], [data-product="k-10-jawz-glow"]),
+    :is([data-product-id="k-10-cs-glow"], [data-product-id="k-10-jawz-glow"]) .product-dialog-image) {
+    position: relative;
+    isolation: isolate;
+    animation: disc-night 5s ease-in-out infinite;
+  }
+  :is(.home-disc[data-product="k-10-cs-glow"] .home-disc-image,
+    .product-image-button:is([data-product="k-10-cs-glow"], [data-product="k-10-jawz-glow"]),
+    :is([data-product-id="k-10-cs-glow"], [data-product-id="k-10-jawz-glow"]) .product-dialog-image)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    box-sizing: border-box;
+    padding: inherit;
+    background: var(--disc-photo) center / var(--disc-fit, contain) no-repeat content-box;
+    animation: disc-charge 5s ease-in-out infinite;
+  }
+  .product-image-button:is([data-product="k-10-cs-glow"], [data-product="k-10-jawz-glow"]) .product-open-icon {
+    z-index: 1;
+  }
+}
+
+/* Only the Glow thumbnail swaps on desktop hover. */
 .home-disc[data-product="k-10-cs-glow"] .home-disc-image,
 .product-card .product-image-button[data-product="k-10-cs-glow"] {
   background-color: #f0f6e7;
