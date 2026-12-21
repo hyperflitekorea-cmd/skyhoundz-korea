@@ -1107,8 +1107,28 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-frostbite-detail/17.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
   ];
 
+  const csGlowPanels = [
+    ['assets/products/k10-cs-glow-detail/01.png', '하이퍼플라이트 K-10 Competition Standard Disc Glow, 밤에 연두색으로 빛나는 Midnight Sun 원반', 0],
+    ['assets/products/k10-cs-glow-detail/02.png', '배터리 없이 빛을 저장하는 축광 원반. UV 손전등 약 3~4분 또는 직사광선 약 7~8분으로 충전합니다. 밝기와 지속 시간은 조건에 따라 달라집니다.', 0],
+    ['assets/products/k10-cs-glow-detail/03.png', '낮에 사용하는 K-10 Competition Standard와 밤에도 빛나는 CS Glow 비교', 0],
+    ['assets/products/k10-cs-glow-detail/15.png', '미국 본사의 검수를 마친 정상품만 수입합니다. 원반 관리와 교환·반품 안내. 기본 배송비 3,000원, 50,000원 이상 무료 배송. 문의 hyperflitekorea@gmail.com', 24],
+    ['assets/products/k10-cs-glow-detail/04.png', '스카이하운즈 세계선수권 시리즈 공식 원반 K-10 Competition Standard', 24],
+    ['assets/products/k10-cs-glow-detail/05.png', '디스크독 세계 챔피언 피터 블룸과 제프 페리가 K-10 원반을 설계한 이유', 24],
+    ['assets/products/k10-cs-glow-detail/06.png', '2000년 하이퍼플라이트 설립과 K-10 Competition Standard 개발 과정', 24],
+    ['assets/products/k10-cs-glow-detail/07.png', '반려견을 위해 설계한 K-10 CS 원반', 24],
+    ['assets/products/k10-cs-glow-detail/08.png', '양면 그립의 미세 돌기와 반사광을 줄이는 X-Flash 기술', 24],
+    ['assets/products/k10-cs-glow-detail/09.png', '2001년 K-10 CS로 세운 라이트 플라스틱 부문 비거리 세계기록 95.6m', 24],
+    ['assets/products/k10-cs-glow-detail/10.png', '미국 조지아주에서 식품용 플라스틱으로 만드는 K-10 CS와 양면 그립', 24],
+    ['assets/products/k10-cs-glow-detail/11.png', '반려견의 선호와 원반을 무는 습관에 따른 소재 선택 가이드', 24],
+    ['assets/products/k10-cs-glow-detail/12.png', '반려견 체고와 원반 지름 비교표. 체고 약 43~53cm인 반려견에게 권장하는 K-10 지름은 약 22.23cm입니다.', 0],
+    ['assets/products/k10-cs-glow-detail/13.png', '모델별 무게, 감촉, 관통 저항성과 부력 비교. 기본형 CS는 약 110g이며 물에 뜹니다.', 24],
+    ['assets/products/k10-cs-glow-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
+  ];
+
   function dialog(model) {
     const { product, visualHtml, selectable } = model;
+    const panels = product.id === 'k-10-cs-glow' ? csGlowPanels
+      : product.id === 'k-10-frostbite' ? frostBitePanels : null;
     const hasSpecs = Boolean(product.formulation);
     return `
       <div class="product-dialog-image">
@@ -1138,8 +1158,8 @@ modules.shopView = function (components, arrow) {
         </div>
         <img src="assets/products/k10-cs-detail/16.png" alt="미국 본사 검수를 마친 정상품 안내. 원반의 성형 흔적과 휨, 배송비 3,000원과 50,000원 이상 무료 배송, 교환·반품 및 대량 구매 문의 hyperflitekorea@gmail.com" width="860" height="1100" loading="lazy" decoding="async">
       </section>` : ''}
-      ${product.id === 'k-10-frostbite' ? `<section class="product-detail-panels" aria-label="K-10 FrostBite 상품 상세정보">
-        ${frostBitePanels.map(([src, alt, gap]) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async" style="margin-bottom:${gap}px">`).join('')}
+      ${panels ? `<section class="product-detail-panels" aria-label="${escape(product.name)} 상품 상세정보">
+        ${panels.map(([src, alt, gap]) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async" style="margin-bottom:${gap}px">`).join('')}
       </section>` : ''}
     `;
   }
