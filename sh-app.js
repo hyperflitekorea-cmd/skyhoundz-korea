@@ -518,8 +518,8 @@ modules.catalog = function (app) {
 
   const existingProducts = modules.catalogOverrides;
 
-  // Separate display-only colour listings without changing the registered IDs or guide.
-  const entries = window.SHOP_MENU.flatMap((series) => series.items.map((item) => {
+  // Different products can share one material guide.
+  const entries = window.SHOP_CATALOG.flatMap((series) => series.items.map((item) => {
     const existing = existingProducts.find((product) => product.family === series.id && product.formulation === item.id);
     const spec = window.DISC_OVERVIEW_SPECS.find((row) => row.family === series.id && row.material === item.label);
     const key = `${series.id}-${item.id}`;
@@ -527,6 +527,8 @@ modules.catalog = function (app) {
     const palette = spec.colors && typeof spec.colors === 'object' ? spec.colors : {};
     const discColors = item.color ? { [item.color]: palette[item.color] } : { ...palette };
     if (item.excludeColor) delete discColors[item.excludeColor];
+    if (id === 'pup-jawz') delete discColors['Glow(야광)'];
+    const colorImages = window.SHOP_COLOR_IMAGES[key] || {};
     const badge = item.lastStock ? 'Last Stock' : key === 'k-10-frostbite' ? '겨울 추천' : '';
     const materialId = item.materialId || item.id;
     const size = spec.diameter.split(' / ')[1];
@@ -541,6 +543,8 @@ modules.catalog = function (app) {
       weight: spec.weight,
       // Manufacturer references are not selectable Cafe24 variants.
       discColors,
+      colorImages,
+      hiddenInShop: item.hiddenInShop,
       badge,
       lastStock: item.lastStock,
       limitedColors: item.color ? undefined : spec.limitedColors,
@@ -558,11 +562,17 @@ modules.catalog = function (app) {
       source: item.source,
     };
     if (item.catalogOnly) return { ...disc, catalogOnly: true };
+    const colors = (window.CAFE24_REGISTERED_COLORS[id] || [])
+      .map(option => ({ ...option, label: window.discColorName(option.label) }));
+    if (materialId === 'jawz') {
+      const order = Object.keys(discColors).map(window.discColorName);
+      colors.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
+    }
     return {
       ...disc,
       salesPaused: window.CAFE24_DISC_SALES_PAUSED === true,
       price: window.CAFE24_RETAIL_PRICES?.[id] ?? null,
-      colors: window.CAFE24_REGISTERED_COLORS?.[id] || [],
+      colors,
       requestOnly: false,
       cafe24No: window.CAFE24_DISC_SALES_PAUSED ? undefined : app.commerce.productNumber(id),
     };
@@ -574,7 +584,7 @@ modules.catalog = function (app) {
   // Keep previews out of real purchases, restock requests and comparisons.
   // Keep the original product objects so availability changes still reach the cards.
   const previews = (window.SHOP_PREVIEWS || []).filter(item => !getProduct(item.id));
-  const listings = [...previews.filter(item => item.isEvent), ...entries];
+  const listings = [...previews.filter(item => item.isEvent), ...entries.filter(item => !item.hiddenInShop)];
   const lastGood = listings.findIndex(item => item.id === 'goods-keyring');
   listings.splice(lastGood < 0 ? listings.length : lastGood, 0, ...previews.filter(item => item.isGoods));
 
@@ -582,14 +592,15 @@ modules.catalog = function (app) {
     return products.find((product) => product.id === id);
   }
   function getListing(id) {
-    return listings.find((product) => product.id === id);
+    return listings.find((product) => product.id === id) || getProduct(id);
   }
-  function productVisual(product, size = 600) {
+  function productVisual(product, size = 600, color) {
     if (product.isTest) return '<span class="product-photo-placeholder">TEST ONLY<br>실제 배송 없음</span>';
     const escape = app.components.escapeText;
     const alt = product.isGoods || product.catalogOnly ? product.name : `Hyperflite ${product.name}`;
-    return product.image
-      ? `<img src="${escape(product.image)}" alt="${escape(alt)}" loading="lazy" width="${size}" height="${size}">`
+    const image = product.colorImages?.[color] || product.image;
+    return image
+      ? `<img src="${escape(image)}" alt="${escape(alt)}" loading="lazy" width="${size}" height="${size}">`
       : `<span class="product-photo-placeholder" aria-hidden="true">${escape(product.material)}</span>`;
   }
 
@@ -660,8 +671,9 @@ modules.requests = function (app) {
 // Personal Pages preview only. Never submit a test cart to the store.
 const previewPrices = {
   cs: 12000, jawz: 43000, hyperflex: 43000, 'k-10-sofflite': 18000,
-  'k-10-frostbite': 18000,
+  'k-10-frostbite': 18000, 'k-10-jawz-glow': 45000,
 };
+const chargedJawzPhoto = 'assets/shop/colors/k-10-jawz-glow-charged.png';
 const winterOptions = [
   { variantCode: 'basic', label: '기본 구성 · 원반 4장', price: 74000 },
   { variantCode: 'with-jawz', label: 'Jawz 추가 · 원반 5장', price: 111000 },
@@ -698,10 +710,15 @@ modules.cart = function (app) {
 
   // Only retain options still in the catalogue. Known prices always win over stored data.
   function lineFor({ id, variant, price, quantity, selected }) {
+    // Older demo carts used the Glow option of regular Jawz.
+    if ((id === 'jawz' || id === 'k-10-jawz-glow') && variant === 'P000000U000D') {
+      id = 'k-10-jawz-glow';
+      variant = window.CAFE24_REGISTERED_COLORS[id][0].variantCode;
+    }
     const product = getListing(id);
     const option = previewOptions(product)?.find(choice => choice.variantCode === variant);
     if (!option || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
-    const unit = option.price ?? previewPrices[id] ?? price;
+    const unit = option.price ?? previewPrices[product.id] ?? price;
     if (!Number.isSafeInteger(unit) || unit < 1 || unit > 99999999) return;
     return { id, variant, price: unit, quantity, selected: selected !== false };
   }
@@ -775,7 +792,7 @@ modules.cart = function (app) {
     return `<article class="cart-item">
       <input type="checkbox" id="cart-choice-${id}" aria-label="${label} 선택" data-cart-select="${id}" ${item.selected ? 'checked' : ''}>
       <button class="cart-item-image" type="button" data-product="${item.id}" aria-label="${name} 상세 보기">
-        ${product.id === 'event-winter-package' ? '겨울 패키지' : app.catalog.productVisual(product, 96)}
+        ${product.id === 'event-winter-package' ? '겨울 패키지' : app.catalog.productVisual(product, 96, option.label)}
       </button>
       <div class="cart-item-info">
         <h3>${name}</h3>
@@ -956,7 +973,7 @@ modules.shopView = function (components, arrow) {
             material: product.lastStock ? '재입고 예정 없음' : product.material,
             goods: product.isGoods,
             iconHtml: arrow,
-            specHtml: product.isTest ? '빨강 · 파랑 / 테스트 전용' : !product.formulation ? '' : `${escape(product.size)}<span aria-hidden="true"> / </span>${escape(product.weight)}`,
+            specHtml: product.isTest ? 'Red · Blue / 테스트 전용' : !product.formulation ? '' : `${escape(product.size)}<span aria-hidden="true"> / </span>${escape(product.weight)}`,
             priceLabel: previewOptions(product) ? previewPriceLabel(product) : product.catalogOnly ? '' : priceLabel(product) + (product.requestOnly ? ' · 품절' : ''),
             actionHtml: product.requestOnly ? stockHtml : components.button({
               variant: 'secondary', classes: ['product-buy'],
@@ -982,7 +999,7 @@ modules.shopView = function (components, arrow) {
       ${product.limitedColors ? `<div class="product-color-row" role="group" aria-label="한정 색상">
         <strong>한정 색상</strong>${window.renderDiscSwatches(product.limitedColors)}
       </div>` : ''}
-      <p>${product.lastStock ? 'Glow(야광)는 현재 재고가 소진되면 판매를 종료합니다. 재입고 예정은 없습니다.' : '국내 판매 색상은 위 색상과 다를 수 있습니다.'}</p>
+      <p>${product.lastStock ? 'Glow는 현재 재고가 소진되면 판매를 종료합니다. 재입고 예정은 없습니다.' : '국내 판매 색상은 위 색상과 다를 수 있습니다.'}</p>
     </div>`;
   }
   function renderColors(product, selectable) {
@@ -1060,7 +1077,7 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-cs-detail/08.png', '2001년 라이트 플라스틱 부문 비거리 세계기록 95.6m'],
     ['assets/products/k10-cs-detail/09.png', '미국 조지아주에서 식품용 플라스틱으로 제조한 K-10 CS'],
     ['assets/products/k10-cs-detail/10.png', '반려견이 선호하는 단단함과 유연성에 따른 원반 선택 가이드'],
-    ['assets/products/k10-cs-detail/11.png', '기본형 색상은 흰색, 검정, 노랑, 주황, 분홍입니다.'],
+    ['assets/products/k10-cs-detail/11.png', '기본형 색상은 White, Black, Yellow, Orange, Pink입니다.'],
     ['assets/products/k10-cs-detail/12.png', '크기 비교표. 지름 22.23cm인 K-10은 체고 약 43~53cm인 반려견에게 권장합니다.'],
     ['assets/products/k10-cs-detail/13.png', '모델별 무게, 감촉, 관통 저항성과 부력 비교. CS는 약 110g이며 단단하고 물에 뜹니다.'],
     ['assets/products/k10-cs-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 용도'],
@@ -1096,7 +1113,7 @@ modules.shopView = function (components, arrow) {
         <div class="product-detail-summary">
           <h3>하이퍼플라이트 K-10 컴피티션 스탠다드(CS)</h3>
           <p>K-10 Competition Standard는 반려견과 원반 던지기 훈련이나 디스크독 경기를 할 때 쓰는 기본형 원반입니다. 지름은 약 22.23cm, 무게는 약 110g이며 미국에서 식품 접촉용 플라스틱으로 만듭니다.</p>
-          <p>흰색, 검정, 노랑, 주황, 핑크 중 고른 색상으로 원반 1장을 보내드립니다.</p>
+          <p>White, Black, Yellow, Orange, Pink 중 고른 색상으로 원반 1장을 보내드립니다.</p>
         </div>
       </section>` : ''}
     `;
@@ -1172,27 +1189,69 @@ modules.shop = function (app) {
     const form = productDialog.querySelector('.preview-options');
     if (!form) return;
     const id = form.dataset.productId;
-    const choice = previewOptions(getListing(id)).find(opt => opt.variantCode === form.elements.color?.value);
-    const price = choice?.price ?? previewPrices[id] ?? form.elements['preview-price']?.valueAsNumber;
+    const product = getListing(id);
+    const choice = previewOptions(product).find(opt => opt.variantCode === form.elements.color?.value);
+    const price = choice?.price ?? previewPrices[product.id] ?? form.elements['preview-price']?.valueAsNumber;
     const quantity = form.elements.quantity;
     const total = price * quantity.valueAsNumber;
     const valid = quantity.validity.valid && form.elements['preview-price']?.validity.valid !== false;
     form.querySelector('[data-preview-total]').textContent = valid && total > 0 ? won(total) + ' ·' : '';
     form.querySelector('#product-feedback').textContent = '';
-    const selected = form.elements.color?.selectedOptions[0]?.text;
-    if (selected) productDialog.querySelectorAll('.guide-swatch').forEach(swatch => {
-      const label = swatch.getAttribute('aria-label').replace('Glow(야광)', '야광');
-      swatch.setAttribute('aria-pressed', String(label === selected));
+  }
+  // Hover and keyboard focus preview a photo without changing the cart selection.
+  let pinnedColor = '';
+  function showColor(label) {
+    const product = getListing(productDialog.dataset.productId);
+    const photo = productDialog.querySelector('.product-dialog-image img');
+    if (!photo || !product?.discColors) return;
+    const noPhoto = !product.colorImages[label] && Object.keys(product.limitedColors || {}).some(name => window.discColorName(name) === label);
+    const note = productDialog.querySelector('.product-colors p');
+    if (note) {
+      note.dataset.originalText ??= note.textContent;
+      note.textContent = noPhoto ? `${label} 색상은 별도 사진이 없어 대표 사진을 표시합니다.` : note.dataset.originalText;
+    }
+    const charged = product.id === 'k-10-jawz-glow' && label === 'Glow';
+    const src = charged ? chargedJawzPhoto : product.colorImages[label] || product.image;
+    if (photo.getAttribute('src') !== src) photo.src = src;
+    photo.alt = [`Hyperflite ${product.name}`, charged ? '발광 예시' : !noPhoto && label].filter(Boolean).join(' ');
+  }
+  function pinColor(label) {
+    pinnedColor = label;
+    showColor(label);
+    productDialog.querySelectorAll('.guide-swatch').forEach(swatch => {
+      swatch.setAttribute('aria-pressed', String(swatch.getAttribute('aria-label') === label));
     });
   }
-  // Reference colours are selectable only if the shop also lists the option.
+  for (const type of ['pointerover', 'focusin', 'pointerout', 'focusout']) {
+    productGrid?.addEventListener(type, event => {
+      const card = event.target.closest('.product-image-button[data-product="k-10-jawz-glow"]');
+      if (!card || event.pointerType === 'touch' || card.contains(event.relatedTarget)) return;
+      const photo = card.querySelector('img');
+      const charged = type === 'pointerover' || type === 'focusin';
+      photo.src = charged ? chargedJawzPhoto : getListing('k-10-jawz-glow').image;
+    });
+    productDialog?.addEventListener(type, event => {
+      const swatch = event.target.closest('.guide-swatch');
+      if (!swatch || event.pointerType === 'touch') return;
+      const entering = type === 'pointerover' || type === 'focusin';
+      showColor(entering ? swatch.getAttribute('aria-label') : pinnedColor);
+    });
+  }
   productDialog?.addEventListener('click', event => {
     const swatch = event.target.closest('.guide-swatch');
+    if (!swatch) return;
+    const label = swatch.getAttribute('aria-label');
+    // Touch users can tap the same Glow swatch again to return to the daylight shot.
+    if (productDialog.dataset.productId === 'k-10-jawz-glow' && pinnedColor === label) {
+      pinColor('');
+      return;
+    }
+    pinColor(label);
     const select = productDialog.querySelector('.preview-options select[name="color"]');
-    if (!swatch || !select) return;
-    const label = swatch.getAttribute('aria-label').replace('Glow(야광)', '야광');
+    if (!select) return;
     const option = Array.from(select.options).find(item => item.text === label);
     if (!option) {
+      select.value = '';
       productDialog.querySelector('#product-feedback').textContent = '등록된 색상만 장바구니에 담을 수 있어요.';
       return;
     }
@@ -1200,7 +1259,12 @@ modules.shop = function (app) {
     select.dispatchEvent(new Event('change', { bubbles: true }));
   });
   productDialog?.addEventListener('input', refreshPreviewTotal);
-  productDialog?.addEventListener('change', refreshPreviewTotal);
+  productDialog?.addEventListener('change', event => {
+    refreshPreviewTotal();
+    if (event.target.matches('#product-color')) {
+      pinColor(event.target.value ? event.target.selectedOptions[0].text : '');
+    }
+  });
 
   function proceedPurchase(form) {
     if (previewBasket) app.cart.addProductToCart(form, productDialog);
@@ -1215,6 +1279,8 @@ modules.shop = function (app) {
     closeDialog(searchDialog);
     productDialogContent.innerHTML = view.dialog(purchase.details(product));
     productDialog.setAttribute('aria-labelledby', 'product-title');
+    // Open on the daylight photo. Hover, focus or tap Glow to see the charged disc.
+    pinColor(product.colors?.length === 1 && id !== 'k-10-jawz-glow' ? product.colors[0].label : '');
     refreshPreviewTotal();
     openDialog(productDialog);
     productDialog.scrollTop = 0;
@@ -2082,8 +2148,8 @@ modules.customDiscs = function (app) {
   const mailBody = preview.querySelector('#inquiry-body');
   const copyStatus = preview.querySelector('#inquiry-status');
   const colorNames = {
-    orange: '주황', pink: '분홍', yellow: '노랑', white: '흰색',
-    black: '검정', blue: '파랑', red: '빨강',
+    orange: 'Orange', pink: 'Pink', yellow: 'Yellow', white: 'White',
+    black: 'Black', blue: 'Blue', red: 'Red',
   };
   const options = {
     'k-10': {
@@ -2131,15 +2197,20 @@ modules.customDiscs = function (app) {
     model.add(new Option(option.disc.name, family));
   }
 
-  function updatePreview() {
+  function showDiscPhoto(color) {
     const { photos, disc } = options[model.value];
-    const color = colors.querySelector('input:checked').value;
     if (photo.getAttribute('src') !== photos[color]) {
       photo.src = photos[color];
       photo.alt = 'Hyperflite ' + disc.name + ' ' + colorNames[color];
     }
-    config.dataset.model = model.value;
     config.dataset.blank = color;
+  }
+
+  function updatePreview() {
+    const { disc } = options[model.value];
+    const color = colors.querySelector('input:checked').value;
+    showDiscPhoto(color);
+    config.dataset.model = model.value;
     config.dataset.foil = foil.value;
     const similarColor = color === foil.value || (color === 'white' && foil.value === 'silver');
     colorNote.classList.toggle('is-similar', similarColor);
@@ -2210,6 +2281,14 @@ modules.customDiscs = function (app) {
 
   if (!model.options.length) return;
   model.addEventListener('change', changeModel);
+  for (const type of ['pointerover', 'focusin', 'pointerout', 'focusout']) {
+    colors.addEventListener(type, event => {
+      const swatch = event.target.closest('label[data-blank]');
+      if (!swatch || event.pointerType === 'touch' || swatch.contains(event.relatedTarget)) return;
+      const entering = type === 'pointerover' || type === 'focusin';
+      showDiscPhoto(entering ? swatch.dataset.blank : colors.querySelector('input:checked').value);
+    });
+  }
   colors.addEventListener('change', updatePreview);
   foil.addEventListener('change', updatePreview);
   design.addEventListener('change', updatePreview);

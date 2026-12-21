@@ -1461,6 +1461,12 @@ button:disabled {
 .product-detail-summary p {
   margin-top: 8px;
 }
+:is(.product-image-button, .product-dialog-image):has(img[src$="/k-10-jawz-glow-charged.png"]) {
+  background-color: #000;
+}
+:is(.product-image-button, .product-dialog-image) img[src$="/k-10-jawz-glow-charged.png"] {
+  mix-blend-mode: normal;
+}
 #cart-dialog {
   width: 660px;
   padding: 45px 35px 32px;

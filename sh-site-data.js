@@ -18,7 +18,7 @@ window.SHOP_MENU = [
   { id: 'k-10', label: 'K-10', detail: '8.75″', formulations: ['Competition Standard', 'FrostBite', 'HyperFlex', 'Jawz', 'SofFlite', 'X-Comp'] },
   { id: 'maxq', label: 'MaxQ', detail: '8.5″', formulations: ['Competition Standard', 'Jawz'] },
   { id: 'z-pup', label: 'Z-Pup', detail: '7.25″', formulations: ['Competition Standard', 'HyperFlex', 'Jawz', 'SofFlite'] },
-  { id: 'pup', label: 'Pup', detail: '7″', formulations: ['Competition Standard', 'FrostBite', 'HyperFlex', 'Jawz', 'SofFlite', 'X-Comp'] },
+  { id: 'pup', label: 'Pup', detail: '7″', formulations: ['SofFlite', 'Jawz', 'Competition Standard', 'HyperFlex', 'FrostBite', 'X-Comp'] },
   { id: 'macro', label: 'Macro', detail: '5″', formulations: ['Competition Standard', 'HyperFlex', 'Jawz'] },
   { id: 'nano', label: 'Nano', detail: '4″', formulations: ['Competition Standard', 'HyperFlex', 'Jawz'] },
   { id: 'goods', label: '굿즈', formulations: [] },
@@ -29,6 +29,14 @@ window.SHOP_MENU = [
   items: formulations.flatMap((label) => {
     const id = label.toLowerCase().replaceAll(' ', '-');
     const item = { id, label, name: `${series.label} ${label} 원반`, source: `https://hyperflite.com/${series.id}-${id}-disc/` };
+    if (series.id === 'pup' && ['frostbite', 'x-comp'].includes(id)) return { ...item, hiddenInShop: true };
+    if (series.id === 'k-10' && id === 'jawz') {
+      // The Glow disc uses its own product and variant, with the same Jawz specifications.
+      return [
+        { ...item, excludeColor: 'Glow(야광)' },
+        { ...item, id: 'jawz-glow', materialId: id, name: 'K-10 Jawz Glow 원반', color: 'Glow(야광)' },
+      ];
+    }
     if (series.id !== 'k-10' || id !== 'competition-standard') return item;
     // Cafe24 has no registered K-10 Competition Standard Glow option. Midnight Sun is separate.
     const color = 'Glow(야광)';
@@ -79,6 +87,12 @@ for (const registered of registeredMenu) {
     if (!series.items.some(entry => entry.id === item.id)) series.items.push({ ...item, name: registered.label + ' ' + item.label + ' 원반' });
   }
 }
+
+// Keep hidden products in comparisons and previously saved carts, outside SHOP navigation.
+window.SHOP_CATALOG = window.SHOP_MENU;
+window.SHOP_MENU = window.SHOP_CATALOG.map(series => ({
+  ...series, items: series.items.filter(item => !item.hiddenInShop),
+}));
 
 // Cafe24 options saved and reopened on 2026-12-13. Display reference only;
 // current stock, prices and checkout selection remain owned by Cafe24.
@@ -133,16 +147,18 @@ window.CAFE24_REGISTERED_COLORS = {
       "variantCode": "P000000U000C"
     },
     {
-      "label": "야광",
-      "variantCode": "P000000U000D"
-    },
-    {
       "label": "노랑",
       "variantCode": "P000000U000E"
     },
     {
       "label": "분홍",
       "variantCode": "P000000U000F"
+    }
+  ],
+  "k-10-jawz-glow": [
+    {
+      "label": "야광",
+      "variantCode": "P00000BU000A"
     }
   ],
   "k-10-sofflite": [
@@ -197,5 +213,5 @@ window.SHOP_TEST_PRODUCTS = [{
   image: '',
 }];
 
-window.CAFE24_PRODUCT_NO_REGISTERED = {"alpha-competition-standard": 11, "alpha-jawz": 12, "z-disc-competition-standard": 13, "z-disc-hyperflex": 14, "z-disc-jawz": 15, "z-disc-x-comp": 16, "cs": 17, "k-10-frostbite": 18, "hyperflex": 19, "jawz": 20, "k-10-sofflite": 21, "k-10-x-comp": 22, "maxq-competition-standard": 23, "maxq-jawz": 24, "z-pup-competition-standard": 25, "z-pup-hyperflex": 26, "z-pup-jawz": 27, "z-pup-sofflite": 28, "pup": 29, "pup-frostbite": 30, "pup-hyperflex": 31, "pup-jawz": 32, "pup-sofflite": 33, "pup-x-comp": 34, "macro-competition-standard": 35, "macro-hyperflex": 36, "macro-jawz": 37, "nano-competition-standard": 38, "nano-hyperflex": 39, "nano-jawz": 40, "goods-tshirt-2026": 41, "goods-keyring": 42, "k-10-midnight-sun": 44};
+window.CAFE24_PRODUCT_NO_REGISTERED = {"alpha-competition-standard": 11, "alpha-jawz": 12, "z-disc-competition-standard": 13, "z-disc-hyperflex": 14, "z-disc-jawz": 15, "z-disc-x-comp": 16, "cs": 17, "k-10-frostbite": 18, "hyperflex": 19, "jawz": 20, "k-10-jawz-glow": 46, "k-10-sofflite": 21, "k-10-x-comp": 22, "maxq-competition-standard": 23, "maxq-jawz": 24, "z-pup-competition-standard": 25, "z-pup-hyperflex": 26, "z-pup-jawz": 27, "z-pup-sofflite": 28, "pup": 29, "pup-frostbite": 30, "pup-hyperflex": 31, "pup-jawz": 32, "pup-sofflite": 33, "pup-x-comp": 34, "macro-competition-standard": 35, "macro-hyperflex": 36, "macro-jawz": 37, "nano-competition-standard": 38, "nano-hyperflex": 39, "nano-jawz": 40, "goods-tshirt-2026": 41, "goods-keyring": 42, "k-10-midnight-sun": 44};
 window.CAFE24_PRODUCT_NO = window.CAFE24_PRODUCT_NO || {};
