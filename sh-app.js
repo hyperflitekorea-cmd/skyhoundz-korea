@@ -584,7 +584,9 @@ modules.catalog = function (app) {
   // Keep previews out of real purchases, restock requests and comparisons.
   // Keep the original product objects so availability changes still reach the cards.
   const previews = (window.SHOP_PREVIEWS || []).filter(item => !getProduct(item.id));
-  const listings = [...previews.filter(item => item.isEvent), ...entries.filter(item => !item.hiddenInShop)];
+  const visibleFamilies = new Set(window.SHOP_MENU.map(series => series.id));
+  const listings = [...previews.filter(item => item.isEvent),
+    ...entries.filter(item => !item.hiddenInShop && (!item.formulation || visibleFamilies.has(item.family)))];
   const lastGood = listings.findIndex(item => item.id === 'goods-keyring');
   listings.splice(lastGood < 0 ? listings.length : lastGood, 0, ...previews.filter(item => item.isGoods));
 
@@ -2191,7 +2193,7 @@ modules.customDiscs = function (app) {
   };
 
   for (const [family, option] of Object.entries(options)) {
-    option.disc = app.catalog.products.find(p => p.family === family && p.formulation === 'competition-standard');
+    option.disc = app.catalog.listings.find(p => p.family === family && p.formulation === 'competition-standard');
     // Only offer models currently listed in the Korean SHOP.
     if (!option.disc) continue;
     model.add(new Option(option.disc.name, family));
