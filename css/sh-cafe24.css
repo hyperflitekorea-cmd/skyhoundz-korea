@@ -2207,6 +2207,85 @@ html:has([data-page="home"]:not([hidden])) {
   .custom-discs h3 { font-size: 19px; }
 }
 
+/* Custom artwork example, independent of the interactive preview. */.custom-example {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  align-items: center;
+  max-width: 1100px;
+  margin: var(--section-gap) auto;
+  overflow: hidden;
+  border-radius: 10px;
+  color: #fff;
+  background: radial-gradient(ellipse at 54% 25%, #3a5034, #0c1607 98%);
+  word-break: keep-all;
+}
+.custom-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.custom-example figcaption { padding: clamp(28px, 4vw, 62px); }
+.custom-example .custom-example-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ebcc82;
+  font-size: 15px;
+  font-weight: 650;
+}
+.custom-example-label::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.custom-example h3 {
+  margin: 8px 0 24px;
+  color: inherit;
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -.045em;
+  line-height: 1.3;
+}
+.custom-example dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 8px 32px;
+  padding-block: 18px;
+  margin: 0;
+  border-block: 1px solid rgb(255 255 255 / 23%);
+}
+.custom-example dt { font-size: 15px; color: #e4e8e7; }
+.custom-example dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 650;
+}
+.custom-example dd::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 48%);
+  background: white;
+}
+.custom-example dd:last-child::before { background: #17181b; }
+.custom-discs .custom-example p {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: #e4e8e7;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .custom-example { grid-template-columns: 1fr; max-width: 500px; }
+  .custom-example figcaption { padding: 24px clamp(18px, 6vw, 32px); }
+  .custom-example h3 { margin: 6px 0 18px; }
+  .custom-example dl { gap: 6px 26px; padding-block: 14px; }
+  .custom-discs .custom-example p { margin-top: 16px; font-size: 14px; }
+}
+
 /* Seasonal gold for the live shop, size guide and product comparison. */
 .shop-browse-groups a[data-shop-series="specials"],
 :is(#mobile-shop, #shop-desktop-categories) > a[href$="#shop/specials"] {
