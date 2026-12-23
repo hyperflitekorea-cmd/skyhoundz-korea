@@ -1999,6 +1999,7 @@ select:focus-visible {
   min-height: 0;
   object-fit: contain;
 }
+.club-logo img[src$="/clubs/hansol.png"] { scale: 1.21; }
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   .club-card .club-logo:hover,
   .club-card:has(.club-channel:focus-visible) .club-logo {
@@ -2180,6 +2181,7 @@ select:focus-visible {
   .club-directory .club-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .club-card { grid-template-columns: 25% minmax(0, 1fr); gap: 24px; }
   .club-card .club-logo { aspect-ratio: 1; }
+  .club-logo img[src$="/clubs/hansol.png"] { scale: 1.71; }
   .club-facts { grid-template-columns: 94px minmax(0, 1fr); gap: 9px 14px; }
   .club-studio { display: grid; grid-template-columns: auto 1fr; row-gap: 6px; }
   .club-studio .club-studio-art { grid-row: 1 / 3; }
