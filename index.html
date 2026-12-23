@@ -46,7 +46,7 @@
     }
   </script>
     <link rel="stylesheet" href="css/sh-styles.css?v=2cb50a8dabec">
-    <link rel="stylesheet" href="css/sh-pages.css?v=51045ff2f6e9">
+    <link rel="stylesheet" href="css/sh-pages.css?v=c82dbbc96234">
     <link rel="stylesheet" href="css/sh-tool-pages.css?v=ba2bbea958ec">
     <link rel="stylesheet" href="css/sh-guide.css?v=5b97318e903d">
     <link rel="stylesheet" href="css/sh-competition.css?v=2e092e858134">
@@ -55,11 +55,11 @@
 
   <link rel="stylesheet" href="css/flight.css?v=0690754918f3">
     <script src="sh-guide-data.js?v=432de2c1102d" defer></script>
-    <script src="sh-site-data.js?v=8e05ee30ddd1" defer></script>
+    <script src="sh-site-data.js?v=d965f5b36643" defer></script>
     <script src="sh-guide-images.js?v=552c35eb7cf1" defer></script>
     <script src="sh-shop-images.js?v=69f928efd1d1" defer></script>
     <script src="sh-guide.js?v=210badce7e6d" defer></script>
-    <script src="sh-app.js?v=3e2c646f181d" defer></script>
+    <script src="sh-app.js?v=098c6c00d080" defer></script>
     <script src="sh-competition.js?v=3a8e10c89de1" defer></script>
   <script src="intro-flight/flight.js?v=5789901f1d02" defer></script>
 </head>
@@ -893,14 +893,43 @@
           </div>
         </header>
         <section class="container section club-directory">
-          <div class="section-heading"><div><h2>클럽 · 팀 둘러보기</h2><p>클럽명이나 활동 지역으로 검색하세요.</p></div><span id="club-count" aria-live="polite"></span></div>
+          <div class="section-heading"><div><h2>클럽 · 팀 둘러보기</h2><p>지역이나 활동 분야를 선택하거나 클럽명으로 검색하세요.</p></div><span id="club-count" aria-live="polite"></span></div>
           <div class="club-filters">
             <div><label for="club-region">권역</label><select id="club-region"><option value="all">전체 지역</option></select></div>
             <div><label for="club-locality">활동 도시</label><select id="club-locality"><option value="all">전체 도시</option></select></div>
-            <div class="club-search"><label for="club-search">클럽 검색</label><input id="club-search" type="search" placeholder="클럽명 또는 도시명" autocomplete="off"></div>
+            <div><label for="club-activity">활동 분야</label><select id="club-activity"><option value="all">전체 분야</option></select></div>
+            <div class="club-search"><label for="club-search">클럽 검색</label><input id="club-search" type="search" placeholder="클럽명, 도시, 활동" autocomplete="off"></div>
           </div>
           <div id="club-list" aria-live="polite"></div>
         </section>
+        <aside class="club-studio container" aria-labelledby="club-studio-title">
+          <svg class="club-studio-art" aria-hidden="true" viewBox="0 0 152 102" fill="none" stroke="none">
+            <g transform="translate(10 27) rotate(-17 45 29)" stroke="none">
+              <rect width="90" height="58" rx="4" fill="#db5441"/>
+              <circle cx="19" cy="18" r="8" fill="#ffcf7b"/>
+              <path d="M11 34h44M11 39h36" stroke="#fff3d9" stroke-width="2"/>
+            </g>
+            <g transform="translate(40 13) rotate(9 47 30)" stroke="none">
+              <rect width="94" height="60" rx="4" fill="#202c40"/>
+              <g fill="#fff5dc" transform="translate(47 30) rotate(-12)">
+                <ellipse cx="-13" cy="-4" rx="3.6" ry="5.3" transform="rotate(-25 -13 -4)"/>
+                <ellipse cx="-5" cy="-11" rx="3.9" ry="5.6"/>
+                <ellipse cx="5" cy="-11" rx="3.9" ry="5.6"/>
+                <ellipse cx="13" cy="-4" rx="3.6" ry="5.3" transform="rotate(25 13 -4)"/>
+                <path d="M0-2c5 0 12 8 12 13 0 7-8 3-12 3s-12 4-12-3C-12 6-5-2 0-2Z"/>
+              </g>
+            </g>
+            <g transform="translate(106 74) rotate(-8)" stroke="none">
+              <circle r="20" fill="#f7c85e"/>
+              <path d="M0-13Q1-1 13 0 1 1 0 13-1 1-13 0-1-1 0-13" fill="#202c40"/>
+            </g>
+          </svg>
+          <div>
+            <h2 id="club-studio-title">반려견 브랜드와 클럽을 위한 디자인</h2>
+            <p>클럽 로고부터 교육센터 홈페이지, 팀 굿즈까지 디자인합니다.</p>
+          </div>
+          <a class="text-link" href="https://yumehwa.kr/index-ko.html" target="_blank" rel="noopener noreferrer" aria-label="유매화 스튜디오에 문의하기 (홈페이지 새 창)">유매화 스튜디오에 문의하기 <svg aria-hidden="true"><use href="#arrow-up"/></svg></a>
+        </aside>
         <div class="club-manifesto"><div class="container"><p><strong>디스크독 입문 가이드</strong></p><a class="text-link" href="#training">한국어 교육 자료 보기 <svg><use href="#arrow"/></svg></a></div></div>
     </section>
 <section data-page="notices" hidden aria-label="공지사항/이벤트">
