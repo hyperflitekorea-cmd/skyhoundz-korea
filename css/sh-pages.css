@@ -2123,6 +2123,15 @@ select:focus-visible {
   color: var(--club-green);
   vertical-align: middle;
 }
+.club-channels {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin-block: -9px;
+}
+.club-channels .club-channel {
+  margin-block: 0;
+}
 .club-channel.club-instagram {
   color: var(--accent);
 }

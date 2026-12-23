@@ -24,7 +24,7 @@ window.CLUBS = [
     activities: ['디스크독', '독스포츠', '기초 클래스', '대회 준비반'],
     channels: [
       { label: '센터', url: 'https://www.instagram.com/dogts_school' },
-      { label: '선수', url: 'https://www.instagram.com/kimdogts' },
+      { label: '센터', url: 'https://www.instagram.com/kimdogts' },
     ],
   },
   {
