@@ -1647,6 +1647,7 @@ modules.clubs = function (app) {
       }
       addClubField(facts, '교육 분야', club.activities.join(' · '));
       const channels = Array.isArray(club.channels) ? club.channels : [{ url: club.url }];
+      const linksByLabel = new Map();
       for (const channel of channels) {
         const clubUrl = safeUrl(channel?.url);
         if (!clubUrl) continue;
@@ -1665,7 +1666,18 @@ modules.clubs = function (app) {
         const role = channel.label ? channel.label + ' ' : '';
         link.setAttribute('aria-label', club.name + ' ' + role + (profile ? '인스타그램 ' : '') + link.textContent + ' (새 창)');
         link.insertAdjacentHTML('beforeend', arrow);
-        addClubField(facts, label, link);
+        if (!linksByLabel.has(label)) linksByLabel.set(label, []);
+        linksByLabel.get(label).push(link);
+      }
+      for (const [label, links] of linksByLabel) {
+        if (links.length === 1) {
+          addClubField(facts, label, links[0]);
+          continue;
+        }
+        const group = document.createElement('span');
+        group.className = 'club-channels';
+        group.append(...links);
+        addClubField(facts, label, group);
       }
       if (facts.childElementCount) body.append(facts);
       card.append(body);
