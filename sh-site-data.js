@@ -35,6 +35,19 @@ window.CLUBS = [
     activities: ['디스크독'],
     url: 'https://www.instagram.com/discdog_life',
   },
+  {
+    id: 'hansol',
+    name: '한솔 (Hansol Canine Center)',
+    city: '고양시',
+    logo: 'assets/clubs/hansol.png',
+    description: [
+      '경기도 고양시에 위치한 반려견 전문 훈련소 한솔케이나인센터입니다.',
+      '한상준 소장은 2013년 미국 스카이하운즈 월드챔피언십에서 반려견 방울이와 한국 팀 최초로 스포츠 부문 우승을 차지했습니다. 이후 2016년 스포츠 부문 준우승, 2019년 페어 거리·정확도 부문 우승을 기록했습니다.',
+      '반려견과 즐겁게 원반 놀이를 시작하고 싶은 분부터 디스크독 대회에 도전하고 싶은 분까지 편하게 문의해 주세요.',
+    ].join('\n'),
+    activities: ['디스크독', '반려견 훈련'],
+    url: 'https://www.instagram.com/hansol_canine_center/',
+  },
 ];
 
 // Keep the Korean storefront's registered series and formulation IDs.
