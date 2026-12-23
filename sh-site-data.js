@@ -1,13 +1,14 @@
-// User-requested preview data. Replace these samples with verified clubs before launch.
-// Schema: { id, name, region, description, url, logo?, image?, isSample? }
-// Set logo to a local image path (e.g. assets/clubs/team-a.png) or an official HTTPS URL. Empty logos show a placeholder. Samples have no real team logos or channels.
+// Public directory entries only. Contact details for applications stay private.
 window.CLUBS = [
-  { id: 'sample-a', name: '팀 A', regionGroup: '서울', city: '서울특별시', url: '', logo: '', isSample: true },
-  { id: 'sample-b', name: '팀 B', regionGroup: '경기', city: '고양시', url: '', logo: '', isSample: true },
-  { id: 'sample-c', name: '팀 C', regionGroup: '경기', city: '인천광역시', url: '', logo: '', isSample: true },
-  { id: 'sample-d', name: '팀 D', regionGroup: '경상', city: '부산광역시', url: '', logo: '', isSample: true },
-  { id: 'sample-e', name: '팀 E', regionGroup: '경상', city: '대구광역시', url: '', logo: '', isSample: true },
-  { id: 'sample-f', name: '팀 F', regionGroup: '충청', city: '대전광역시', url: '', logo: '', isSample: true }
+  {
+    id: 'neulpum',
+    name: '늘품',
+    city: '김해시',
+    logo: 'assets/clubs/neulpum.png',
+    description: '김해에서 반려견 유치원·호텔·교육을 운영하는 늘품 반려견 교육센터 입니다. 독스포츠, 문제행동, 일상생활교육 등 다양한 교육을 진행 중입니다.',
+    activities: ['독스포츠', '문제행동 교육', '일상생활 교육'],
+    url: 'https://www.instagram.com/neulpum_official',
+  },
 ];
 
 // Keep the Korean storefront's registered series and formulation IDs.

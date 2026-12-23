@@ -1446,6 +1446,7 @@ modules.clubs = function (app) {
   const { arrow } = app.ui;
   const clubRegion = document.querySelector('#club-region');
   const clubLocality = document.querySelector('#club-locality');
+  const clubActivity = document.querySelector('#club-activity');
   const clubSearch = document.querySelector('#club-search');
   const clubList = document.querySelector('#club-list');
   const clubCount = document.querySelector('#club-count');
@@ -1492,7 +1493,10 @@ modules.clubs = function (app) {
       const rawCity = listedCity || places.find((place) => place.endsWith('시')) || places[0];
       const city = metroCityNames.get(rawCity) || rawCity;
       const regionGroup = club.regionGroup || clubRegions.find((name) => clubCities[name].includes(city));
-      return { ...club, city, regionGroup };
+      const activities = Array.isArray(club.activities)
+        ? club.activities.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim())
+        : [];
+      return { ...club, city, regionGroup, activities };
     });
 
   function safeUrl(value, allowLocal = false) {
@@ -1507,6 +1511,10 @@ modules.clubs = function (app) {
   function initializeClubRegions() {
     if (!clubRegion) return;
     clubRegion.replaceChildren(new Option('전체 지역', 'all'), ...clubRegions.map((region) => new Option(regionLabel(region), region)));
+    if (clubActivity) {
+      const fields = new Set(clubs.flatMap((club) => club.activities));
+      clubActivity.replaceChildren(new Option('전체 분야', 'all'), ...Array.from(fields, (field) => new Option(field, field)));
+    }
     updateClubLocalities();
   }
 
@@ -1525,6 +1533,15 @@ modules.clubs = function (app) {
     clubLocality.value = 'all';
   }
 
+  function addClubField(list, label, value) {
+    if (!value) return;
+    const term = document.createElement('dt');
+    term.textContent = label;
+    const detail = document.createElement('dd');
+    detail.append(value);
+    list.append(term, detail);
+  }
+
   function renderClubs() {
     if (!clubList) return;
     const region = clubRegion?.value || 'all';
@@ -1532,8 +1549,9 @@ modules.clubs = function (app) {
     const matches = clubs.filter((club) => {
       if (region !== 'all' && club.regionGroup !== region) return false;
       if (clubLocality && clubLocality.value !== 'all' && club.city !== clubLocality.value) return false;
+      if (clubActivity && clubActivity.value !== 'all' && !club.activities.includes(clubActivity.value)) return false;
       const formerName = club.city === '광주특별시' ? '광주광역시 전남광주통합특별시' : '';
-      return [club.name, club.city, formerName, club.regionGroup, club.description].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query);
+      return [club.name, club.city, formerName, club.regionGroup, club.description, ...club.activities].filter(Boolean).join(' ').toLocaleLowerCase('ko-KR').includes(query);
     });
     if (clubCount) clubCount.textContent = `${matches.length}개 클럽`;
     clubList.replaceChildren();
@@ -1545,7 +1563,7 @@ modules.clubs = function (app) {
       const title = document.createElement('h3');
       title.textContent = clubs.length ? '검색 조건에 맞는 클럽이 없어요' : '클럽 정보를 준비하고 있어요';
       const description = document.createElement('p');
-      description.textContent = clubs.length ? '다른 지역이나 검색어로 다시 찾아보세요.' : '확인된 국내 디스크도그 클럽 정보를 이곳에 소개할 예정입니다.';
+      description.textContent = clubs.length ? '지역, 활동 분야 또는 검색어를 바꿔 보세요.' : '확인된 국내 디스크도그 클럽 정보를 이곳에 소개할 예정입니다.';
       empty.append(title, description);
       if (clubs.length) {
         const reset = document.createElement('button');
@@ -1596,6 +1614,14 @@ modules.clubs = function (app) {
       }
       const body = document.createElement('div');
       body.className = 'club-card-body';
+      const heading = document.createElement('div');
+      heading.className = 'club-identity';
+      if (club.regionGroup) {
+        const area = document.createElement('span');
+        area.className = 'club-region';
+        area.textContent = regionLabel(club.regionGroup);
+        heading.append(area);
+      }
       const name = document.createElement('h3');
       name.textContent = club.name;
       if (club.isSample === true) {
@@ -1604,30 +1630,31 @@ modules.clubs = function (app) {
         badge.textContent = '샘플';
         name.append(badge);
       }
-      body.append(name);
-      if (club.city) {
-        const location = document.createElement('p');
-        location.className = 'club-region';
-        location.textContent = club.city;
-        body.append(location);
-      }
-      if (typeof club.description === 'string' && club.description.trim()) {
-        const description = document.createElement('p');
-        description.textContent = club.description;
-        body.append(description);
-      }
+      heading.append(name);
+      body.append(heading);
+      const facts = document.createElement('dl');
+      facts.className = 'club-facts';
+      addClubField(facts, '활동 지역', club.city);
+      if (typeof club.description === 'string') addClubField(facts, '소개', club.description.trim());
+      addClubField(facts, '교육 분야', club.activities.join(' · '));
       const clubUrl = safeUrl(club.url);
       if (clubUrl) {
         const link = document.createElement('a');
         link.href = clubUrl;
-        link.className = 'text-link';
+        link.className = 'club-channel';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = '클럽 채널 방문';
-        link.setAttribute('aria-label', `${club.name} 클럽 채널 방문 (새 창)`);
+        const profile = clubUrl.match(/^https:\/\/(?:www\.)?instagram\.com\/([\w.]+)\/?$/i);
+        link.textContent = profile ? '@' + profile[1] : new URL(clubUrl).hostname;
+        if (profile) {
+          link.classList.add('club-instagram');
+          link.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true"><use href="#instagram"/></svg>');
+        }
+        link.setAttribute('aria-label', club.name + ' ' + (profile ? '인스타그램 ' : '') + link.textContent + ' (새 창)');
         link.insertAdjacentHTML('beforeend', arrow);
-        body.append(link);
+        addClubField(facts, profile ? '인스타그램' : '홈페이지', link);
       }
+      if (facts.childElementCount) body.append(facts);
       card.append(body);
       clubList.append(card);
     });
@@ -1959,6 +1986,7 @@ modules.bindEvents = function (app) {
   const inquiryDialog = document.querySelector('#inquiry-dialog');
   const clubRegion = document.querySelector('#club-region');
   const clubLocality = document.querySelector('#club-locality');
+  const clubActivity = document.querySelector('#club-activity');
   const clubSearch = document.querySelector('#club-search');
   const menuToggle = document.querySelector('#menu-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
@@ -2051,6 +2079,7 @@ modules.bindEvents = function (app) {
     if (target.closest('[data-reset-clubs]')) {
       if (clubRegion) clubRegion.value = 'all';
       updateClubLocalities();
+      if (clubActivity) clubActivity.value = 'all';
       if (clubSearch) clubSearch.value = '';
       renderClubs();
       clubSearch?.focus();
@@ -2082,6 +2111,7 @@ modules.bindEvents = function (app) {
   searchInput?.closest('form')?.addEventListener('submit', (event) => event.preventDefault());
   clubRegion?.addEventListener('change', () => { updateClubLocalities(); renderClubs(); });
   clubLocality?.addEventListener('change', renderClubs);
+  clubActivity?.addEventListener('change', renderClubs);
   clubSearch?.addEventListener('input', renderClubs);
   clubSearch?.closest('form')?.addEventListener('submit', (event) => event.preventDefault());
 
