@@ -9,6 +9,24 @@ window.CLUBS = [
     activities: ['독스포츠', '문제행동 교육', '일상생활 교육'],
     url: 'https://www.instagram.com/neulpum_official',
   },
+  {
+    id: 'dogts-school',
+    name: '독츠스쿨 (DOGTS SCHOOL)',
+    city: '파주시',
+    logo: 'assets/clubs/dogts-school.png',
+    description: [
+      '경기도 파주에 위치한 400평대 운동장을 갖춘 디스크독·독스포츠 전문 교육기관 ‘독츠스쿨(DOGTS SCHOOL)’입니다.',
+      '아시아 최초 2관왕(스포츠·오픈 부문)이자 세계 4번째, 세계기록 3위, 2026 스카이하운즈 월드챔피언쉽 우승자인 김희원 대표가 직접 지도합니다.',
+      '반려견이 안전하고 즐겁게 원반을 배울 수 있는 기초 클래스부터 실전 피드백, 대회 준비반까지 수준별 맞춤 트레이닝을 운영합니다.',
+      '처음 원반을 접하는 반려견과 보호자분들도 부담 없이 시작하실 수 있도록 기본기(그립·던지기·착지 안전·놀이 동기부여)부터 탄탄하게 함께합니다.',
+      '독스포츠가 처음이거나 우리 아이의 넘치는 에너지를 건강하고 멋지게 풀어주고 싶다면 언제든 편하게 문의해 주세요! (애견유치원·호텔 24시간 상주 케어 병행)',
+    ].join('\n'),
+    activities: ['디스크독', '독스포츠', '기초 클래스', '대회 준비반'],
+    channels: [
+      { label: '센터', url: 'https://www.instagram.com/dogts_school' },
+      { label: '선수', url: 'https://www.instagram.com/kimdogts' },
+    ],
+  },
 ];
 
 // Keep the Korean storefront's registered series and formulation IDs.

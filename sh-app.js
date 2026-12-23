@@ -1635,10 +1635,20 @@ modules.clubs = function (app) {
       const facts = document.createElement('dl');
       facts.className = 'club-facts';
       addClubField(facts, '활동 지역', club.city);
-      if (typeof club.description === 'string') addClubField(facts, '소개', club.description.trim());
+      if (typeof club.description === 'string' && club.description.trim()) {
+        const introduction = document.createDocumentFragment();
+        for (const paragraph of club.description.trim().split('\n')) {
+          const line = document.createElement('p');
+          line.textContent = paragraph;
+          introduction.append(line);
+        }
+        addClubField(facts, '소개', introduction);
+      }
       addClubField(facts, '교육 분야', club.activities.join(' · '));
-      const clubUrl = safeUrl(club.url);
-      if (clubUrl) {
+      const channels = Array.isArray(club.channels) ? club.channels : [{ url: club.url }];
+      for (const channel of channels) {
+        const clubUrl = safeUrl(channel?.url);
+        if (!clubUrl) continue;
         const link = document.createElement('a');
         link.href = clubUrl;
         link.className = 'club-channel';
@@ -1650,9 +1660,11 @@ modules.clubs = function (app) {
           link.classList.add('club-instagram');
           link.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true"><use href="#instagram"/></svg>');
         }
-        link.setAttribute('aria-label', club.name + ' ' + (profile ? '인스타그램 ' : '') + link.textContent + ' (새 창)');
+        const label = channel.label || (profile ? '인스타그램' : '홈페이지');
+        const role = channel.label ? channel.label + ' ' : '';
+        link.setAttribute('aria-label', club.name + ' ' + role + (profile ? '인스타그램 ' : '') + link.textContent + ' (새 창)');
         link.insertAdjacentHTML('beforeend', arrow);
-        addClubField(facts, profile ? '인스타그램' : '홈페이지', link);
+        addClubField(facts, label, link);
       }
       if (facts.childElementCount) body.append(facts);
       card.append(body);
