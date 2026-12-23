@@ -27,6 +27,14 @@ window.CLUBS = [
       { label: '선수', url: 'https://www.instagram.com/kimdogts' },
     ],
   },
+  {
+    id: 'discdog-life',
+    name: '디스크독 라이프',
+    city: '평택시',
+    logo: 'assets/clubs/discdog-life.jpg',
+    activities: ['디스크독'],
+    url: 'https://www.instagram.com/discdog_life',
+  },
 ];
 
 // Keep the Korean storefront's registered series and formulation IDs.

@@ -1497,7 +1497,8 @@ modules.clubs = function (app) {
         ? club.activities.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim())
         : [];
       return { ...club, city, regionGroup, activities };
-    });
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'ko-KR'));
 
   function safeUrl(value, allowLocal = false) {
     if (typeof value !== 'string' || !value.trim()) return null;
