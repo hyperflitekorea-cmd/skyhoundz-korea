@@ -1425,6 +1425,7 @@ button:disabled {
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
 }
+#product-dialog[data-product-id="event-winter-package"] .dialog-close,
 #product-dialog[data-product-id="cs"] .dialog-close {
   position: sticky;
   right: auto;
@@ -1444,6 +1445,50 @@ button:disabled {
   width: 100%;
   height: auto;
 }
+.winter-package-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 50px;
+}
+.winter-service {
+  padding: 0 4% 5%;
+  color: #21242a;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.winter-service section { padding: clamp(18px, 4vw, 36px); }
+.winter-service .winter-inspection { background: #eff6fc; }
+.winter-service .winter-inspection img { display: block; width: 48%; height: auto; margin: 0 auto; }
+.winter-service h3, .winter-service h4 { color: #60666b; line-height: 1.45; }
+.winter-service .winter-inspection h3 {
+  margin: 0.6em 0 1.2em;
+  color: #4276c8;
+  text-align: center;
+  font-size: clamp(19px, 4vw, 36px);
+  letter-spacing: -0.04em;
+}
+.winter-service h4 { font-size: 1.1em; margin: 1.6em 0 0.3em; }
+.winter-service p { margin: 0; }
+.winter-service p + p { margin-top: 1em; }
+.winter-support {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  margin-top: 4%;
+  font-size: 0.94em;
+}
+.winter-support h3 { margin: 0 0 1em; font-size: 1.35em; }
+.winter-support section:first-child { background: #eee; }
+.winter-support ul { list-style: disc; margin: 1.3em 0; padding-left: 1.2em; }
+.winter-support a { display: inline-block; margin-top: 1em; text-decoration: underline; }
+@media (max-width: 700px) {
+  .winter-package-detail { row-gap: 16px; }
+  .winter-service { padding-inline: 0; }
+  .winter-support { grid-template-columns: minmax(0, 1fr); font-size: 15px; }
+}
+
 .product-detail-summary {
   padding: 20px clamp(16px, 4vw, 32px) 28px;
   border-top: 1px solid var(--line);
