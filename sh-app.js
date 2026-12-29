@@ -677,8 +677,8 @@ const previewPrices = {
 };
 const chargedJawzPhoto = 'assets/shop/colors/k-10-jawz-glow-charged.png';
 const winterOptions = [
-  { variantCode: 'basic', label: '기본 구성 · 원반 4장', price: 74000 },
-  { variantCode: 'with-jawz', label: 'Jawz 추가 · 원반 5장', price: 111000 },
+  { variantCode: 'basic', label: '기본 구성 · 원반 4장', price: 72800 },
+  { variantCode: 'with-jawz', label: 'Jawz 추가 · 원반 5장', price: 109800 },
 ];
 const won = amount => amount.toLocaleString('ko-KR') + '원';
 
@@ -1142,10 +1142,53 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-cs-glow-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
   ];
 
+  function winterServiceInfo() {
+    return `<div class="winter-service">
+      <section class="winter-inspection">
+        <img src="assets/hyperflite-logo.webp" width="1280" height="153" loading="lazy" alt="Hyperflite">
+        <h3>미국 본사의 검수를 마친<br>정상품만 수입합니다</h3>
+        <p>검수 단계에서 미스프린트(Misprint)나 어글리(Ugly)로 분류된 원반은 한국으로 발송하지 않습니다.</p>
+        <p>플라스틱 성형 과정에서 옅은 소용돌이 무늬나 얼룩처럼 보이는 자국, 작은 색점이 생길 수 있습니다. 이런 흔적은 비행 성능과 내구성에 영향을 주지 않습니다.</p>
+        <h4>원반이 살짝 휘어 있다면</h4>
+        <p>배송이나 보관 중 원반이 눌려 살짝 휘기도 합니다. 포장을 풀고 평평한 곳에 두면 자연스럽게 펴질 수 있습니다.</p>
+        <p>원반 모양이 다르거나 테두리 일부가 덜 채워진 경우, 또는 주문하신 색상과 뚜렷이 다른 경우에는 원반 전체와 해당 부분을 사진으로 찍어 문의해 주세요.</p>
+      </section>
+      <div class="winter-support">
+        <section>
+          <h3>배송 안내</h3>
+          <p>기본 배송비는 3,000원이며, 상품 합계 50,000원 이상 구매 시 무료로 배송합니다.</p>
+          <p><strong>단순 변심에 따른 교환 및 반품 배송비는 고객님 부담입니다.</strong></p>
+          <ul>
+            <li>교환 시 왕복 배송비 6,000원</li>
+            <li>반품 시 편도 배송비 3,000원</li>
+            <li>반품 후 무료배송 조건 미충족 시 최초 배송비를 포함하여 6,000원</li>
+          </ul>
+          <p>제품 불량 또는 오배송으로 인한 교환 및 반품 배송비는 <strong>하이퍼플라이트 코리아</strong>에서 부담합니다.</p>
+        </section>
+        <section>
+          <h3 lang="en">CUSTOMER SERVICE</h3>
+          <p>제품 불량 및 오배송의 경우 교환 및 환불 처리를 도와드리겠습니다.</p>
+          <p>훈련소, 동호회 등 대량 구매를 원하시는 경우 모델명과 색상별 수량, 희망 수령일을 적어 이메일로 문의해 주세요.</p>
+          <a href="mailto:hyperflitekorea@gmail.com">hyperflitekorea@gmail.com</a>
+        </section>
+      </div>
+    </div>`;
+  }
+
+  const winterPackagePanels = [
+    ['assets/products/winter-package-detail/01.png', '하이퍼플라이트 겨울 특별 할인 패키지 20% 할인', 0],
+    ['assets/products/winter-package-detail/02.png', '재오픈 기념 겨울 한정 상품입니다. K-10 원반 3종에 CS 1장을 더해 총 4장을 72,800원에 무료로 배송합니다. 준비한 수량이 소진되면 판매를 종료합니다.', 0],
+    ['assets/products/winter-package-detail/03.png', '원반을 살살 물거나 놀이를 처음 배우는 반려견에게는 말랑한 SofFlite가 좋습니다. HyperFlex는 테두리가 부드럽게 휘고 세게 물어도 쉽게 뚫리지 않습니다.', 0],
+    ['assets/products/winter-package-detail/04.png', 'FrostBite는 영하에서도 유연하고 눈밭에서 형광 주황색이 눈에 잘 띕니다. 스카이하운즈 세계선수권 공식 원반인 K-10 CS 1장(12,000원 상당)을 증정합니다.', 0],
+    ['assets/products/winter-package-detail/05.png', '행사 기간에는 K-10 Jawz를 43,000원에서 할인한 37,000원에 추가할 수 있습니다. 한정 수량이며 반려견이 무는 습관에 따라 내구성이 달라질 수 있습니다.', 0],
+    ['assets/products/winter-package-detail/06.png', '기본 구성은 FrostBite 105g, SofFlite 115g, HyperFlex 150g, 증정용 Competition Standard 110g입니다. 추가 옵션인 Jawz는 150g이며 원반 지름은 모두 약 22.23cm입니다.', 0],
+  ];
+
   function dialog(model) {
     const { product, visualHtml, selectable } = model;
     const panels = product.id === 'k-10-cs-glow' ? csGlowPanels
       : product.id === 'k-10-frostbite' ? frostBitePanels
+      : product.id === 'event-winter-package' ? winterPackagePanels
       : product.id === 'k-10-sofflite' ? sofFlitePanels : null;
     const hasSpecs = Boolean(product.formulation);
     return `
@@ -1176,8 +1219,9 @@ modules.shopView = function (components, arrow) {
         </div>
         <img src="assets/products/k10-cs-detail/16.png" alt="미국 본사 검수를 마친 정상품 안내. 원반의 성형 흔적과 휨, 배송비 3,000원과 50,000원 이상 무료 배송, 교환·반품 및 대량 구매 문의 hyperflitekorea@gmail.com" width="860" height="1100" loading="lazy" decoding="async">
       </section>` : ''}
-      ${panels ? `<section class="product-detail-panels" aria-label="${escape(product.name)} 상품 상세정보">
+      ${panels ? `<section class="product-detail-panels${panels === winterPackagePanels ? ' winter-package-detail' : ''}" aria-label="${escape(product.name)} 상품 상세정보">
         ${panels.map(([src, alt, gap]) => `<img src="${src}" alt="${escape(alt)}" width="860" height="1100" loading="lazy" decoding="async" style="margin-bottom:${gap}px">`).join('')}
+        ${panels === winterPackagePanels ? winterServiceInfo() : ''}
       </section>` : ''}
     `;
   }
