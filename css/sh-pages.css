@@ -381,6 +381,79 @@
     right: 5px;
   }
 }
+.goods-preview {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  background: #f4f5f2;
+  pointer-events: none;
+}
+.goods-art,
+.goods-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+.goods-art {
+  position: relative;
+}
+.goods-question {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 800 28cqi/1 var(--body);
+  color: var(--gold);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .goods-question {
+    background-image: linear-gradient(110deg, transparent 39%, #ffefae 48%, white 50%, #ffefae 52%, transparent 61%),
+                      var(--gold-foil);
+    background-size: 320% 100%, 100% 100%;
+    background-position: 100% 0, center;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 1.3cqi rgb(238 189 75 / 30%));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .goods-question { animation: goods-gold-shine 3.8s ease-in-out infinite; }
+    [data-product="goods-hoodie-2027"] .goods-question { animation-delay: .32s; }
+    [data-product="goods-keyring"] .goods-question { animation-delay: .64s; }
+  }
+}
+@keyframes goods-gold-shine {
+  0% { background-position: 100% 0, center; }
+  32%, 100% { background-position: 0 0, center; }
+}
+[data-product="goods-keyring"] .goods-question {
+  left: 54%;
+  top: 41.5%;
+  font-size: 16.5cqi;
+}
+.goods-soon {
+  position: absolute;
+  bottom: 2%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  fill: var(--brand-green);
+  stroke: none;
+  font: 800 44px/1 var(--display);
+}
+.goods-preview + .product-open-icon {
+  top: 4%;
+  right: 4%;
+  bottom: auto;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .goods-art { transition: transform .55s var(--ease); }
+  .product-image-button:is(:hover, :focus-visible) .goods-art {
+    transform: translateY(-1%) scale(1.035);
+  }
+}
 .product-photo-placeholder {
   display: flex;
   align-items: center;
