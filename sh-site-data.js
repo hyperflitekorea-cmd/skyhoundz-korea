@@ -98,7 +98,7 @@ window.SHOP_PREVIEWS = [
     family: 'specials',
     keywords: '이벤트 2027 붉은양띠 Hyperflite CS Competition Standard',
   },
-  { id: 'goods-hoodie-2027', name: 'Skyhoundz Korea 2027 후드티', material: '후드티', family: 'goods', keywords: '굿즈 후드 후디 후드 티셔츠 hoodie 스카이하운즈 코리아' },
+  { id: 'goods-hoodie-2027', name: 'Hyperflite 2027 후드티', material: '후드티', family: 'goods', keywords: '굿즈 후드 후디 후드 티셔츠 hoodie 하이퍼플라이트' },
 ].map(product => ({
   ...product,
   name: product.nameLines?.join(' ') ?? product.name,
@@ -109,8 +109,8 @@ window.SHOP_PREVIEWS = [
 
 // Registered goods retain the original numbers and restock eligibility.
 window.GOODS_PRODUCTS = [
-  { id: 'goods-tshirt-2026', name: 'Skyhoundz Korea 2027 티셔츠', material: '티셔츠', keywords: '굿즈 티셔츠 티 T-shirt tshirt 스카이하운즈 코리아' },
-  { id: 'goods-keyring', name: 'Skyhoundz Korea 키링', material: '키링', keywords: '굿즈 키링 열쇠고리 keyring keychain 스카이하운즈 코리아' },
+  { id: 'goods-tshirt-2026', name: 'Hyperflite 2027 티셔츠', material: '티셔츠', keywords: '굿즈 티셔츠 티 T-shirt tshirt 하이퍼플라이트' },
+  { id: 'goods-keyring', name: 'Hyperflite 2027 키링', material: '키링', keywords: '굿즈 키링 열쇠고리 keyring keychain 하이퍼플라이트' },
 ].map((product) => ({
   ...product,
   family: 'goods',
