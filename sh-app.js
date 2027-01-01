@@ -1197,7 +1197,6 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-sofflite-detail/01.png', '하이퍼플라이트 K-10 SofFlite 소프트플라이트 원반. 노란색 원반과 파란색 원반을 보여 주는 제품 사진', 0],
     ['assets/products/k10-sofflite-detail/02.png', '어린 강아지, 이갈이 중인 강아지, 부드러운 감촉을 좋아하거나 원반을 처음 접하는 성견을 위해 물었을 때 유연하게 휘는 소재로 만들었습니다.', 0],
     ['assets/products/k10-cs-glow-detail/15.png', '미국 본사의 검수를 마친 정상품만 수입합니다. 원반 관리와 교환·반품 안내. 기본 배송비 3,000원, 50,000원 이상 무료 배송. 문의 hyperflitekorea@gmail.com', 24],
-    ['assets/products/k10-cs-glow-detail/04.png', '스카이하운즈 세계선수권 시리즈 공식 원반 K-10 Competition Standard', 24],
     ['assets/products/k10-cs-glow-detail/05.png', '디스크독 세계 챔피언 피터 블룸과 제프 페리가 K-10 원반을 설계한 이유', 24],
     ['assets/products/k10-cs-glow-detail/06.png', '2000년 하이퍼플라이트 설립과 K-10 Competition Standard 개발 과정', 24],
     ['assets/products/k10-cs-glow-detail/07.png', '반려견을 위해 설계한 K-10 CS 원반', 24],
