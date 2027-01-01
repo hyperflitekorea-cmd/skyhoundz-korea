@@ -1209,6 +1209,24 @@ modules.shopView = function (components, arrow) {
     ['assets/products/k10-cs-glow-detail/14.png', 'CS, SofFlite, FrostBite, Jawz, HyperFlex, X-Comp의 특징과 추천 용도', 0],
   ];
 
+  const jawzPanels = [
+    ['assets/products/k10-jawz-detail/01.png', '하이퍼플라이트 K-10 Jawz 자우즈 원반', 0],
+    ['assets/products/k10-jawz-detail/02.png', '원반을 세게 물어 자주 구멍을 내는 반려견을 위해 개발한 자우즈', 0],
+    ['assets/products/k10-jawz-detail/03.png', '반복해서 던지고 받는 훈련에 적합한 자우즈. 이빨에 잘 뚫리지 않는 소재와 약 150g의 무게', 24],
+    ['assets/products/k10-jawz-detail/04.png', '제프 페리와 피터 블룸이 여러 소재를 1년 넘게 시험해 자우즈를 개발한 계기', 24],
+    ['assets/products/k10-jawz-detail/05.png', '2000년 하이퍼플라이트 설립과 K-10 기본형에서 내구성을 높인 자우즈의 개발 과정', 24],
+    ['assets/products/k10-jawz-detail/06.png', '반려견 마코가 자우즈 한 장을 2,000회 이상 잡았다는 보호자 크리스 블랙스톤의 사용 후기', 24],
+    ['assets/products/k10-jawz-detail/07.png', '치아 마모를 고려해 낮게 배치한 양면 그립과 햇빛 반사를 줄이는 X-Flash 표면 처리', 24],
+    ['assets/products/k10-jawz-detail/08.png', '미국에서 만드는 K-10 자우즈. 양면 그립, 눈부심을 줄이는 X-Flash 표면과 반려견이 물기 편한 구조', 24],
+    ['assets/products/k10-jawz-detail/09.png', '반려견이 선호하는 감촉과 무는 습관에 따른 원반 선택 가이드', 24],
+    ['assets/products/k10-jawz-detail/10.png', '스카이하운즈 세계선수권 시리즈 공식 원반 K-10 Jawz', 24],
+    ['assets/products/k10-jawz-detail/11.png', '반려견 체고와 원반 지름 비교표. 체고가 약 43~53cm인 반려견에게 권장하는 K-10은 지름이 약 22.23cm입니다.', 0],
+    ['assets/products/k10-jawz-detail/12.png', '모델별 무게, 감촉, 내구성과 부력 비교. 자우즈는 탄탄하고 이빨에 잘 뚫리지 않으며 물에 가라앉습니다.', 0],
+    ['assets/products/k10-jawz-detail/13.png', 'K-10 원반 6종 비교. 자우즈는 CS보다 약 40g 더 무겁습니다.', 24],
+    ['assets/products/k10-jawz-detail/14.png', 'K-10 자우즈 제품 정보. 선택한 색상의 원반 1장, 지름 약 22.23cm, 무게 약 150g, 미국 Hyperflite 제조. 야광 모델은 별도 상품입니다.', 24],
+    ['assets/products/k10-jawz-detail/15.png', '미국 본사 검수와 원반 관리 안내. 기본 배송비 3,000원, 50,000원 이상 무료 배송. 교환·반품 및 대량 구매 문의 hyperflitekorea@gmail.com', 0],
+  ];
+
   function winterServiceInfo() {
     return `<div class="winter-service">
       <section class="winter-inspection">
@@ -1256,6 +1274,7 @@ modules.shopView = function (components, arrow) {
     const panels = product.id === 'k-10-cs-glow' ? csGlowPanels
       : product.id === 'k-10-frostbite' ? frostBitePanels
       : product.id === 'event-winter-package' ? winterPackagePanels
+      : product.id === 'jawz' ? jawzPanels
       : product.id === 'k-10-sofflite' ? sofFlitePanels : null;
     const hasSpecs = Boolean(product.formulation);
     return `
